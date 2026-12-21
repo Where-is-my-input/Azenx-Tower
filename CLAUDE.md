@@ -1,0 +1,85 @@
+# Azenx Tower: notes for working in this repo
+
+A 2D top-down, turn-based tower climber: every step, attack, spell or teleport
+is a turn, then the enemies act. Made in September 2024 for Godot Wild Jam 73
+(theme: Tower; its cards are in `assets/GWJ/`). Keyboard only, GL
+Compatibility, one export preset (Web). No milestone is set: the owner ranks
+[ROADMAP.md](ROADMAP.md) and answers [QUESTIONS.md](QUESTIONS.md) first.
+
+## How the game is put together
+
+- `code/system/global.gd` (autoload `Global`): the signal bus, game mode, seed,
+  floor number, run timer, and the one player instance, which is moved from
+  scene to scene.
+- **The normal floor is `code/debug/debug.tscn`**, despite its name: it spawns
+  the player, enemies, items, spikes and the exit.
+  `code/tile_set/autotile.gd` generates the map from noise.
+- `Global.changeFloor()` picks the next scene: every 10th floor is the boss
+  (`code/boss/`), prime floors (and floor 1) are a campfire that heals, the
+  rest are normal. Arcade starts at floor 0 and is won by beating the floor 10
+  boss; Endless goes on from the highest floor reached.
+- A turn: the player emits `Global.nextTurn`; `debug.gd`, the boss or the
+  campfire plays the enemies and emits `Global.enemyTurn`, which unblocks the
+  player.
+- Tiles are 64 px, and actors stand at tile centres (32 px in).
+- Controls (`project.godot`): move WASD/arrows; attack Z/I/numpad 4; teleport
+  X/O/numpad 5, its range Q/E; spell C/P/numpad 6; pick up V/numpad 8.
+- `code/main.tscn` and `code/system/debugger.tscn` are leftover debug tools:
+  nothing in the game opens them.
+
+## Running Godot
+
+- Godot 4.8 (Steam build), not on PATH:
+  `G:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe`.
+  From Git Bash, use `"/g/SteamLibrary/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe"`.
+- The project is still marked 4.3. Opening or importing it on 4.8 may rewrite
+  files, so until N1 lands try things in a scratch copy (no `.git`, no
+  `.godot`).
+- **Run Godot from bash only.** Godot started from PowerShell can pop
+  blocking "Entry Point Not Found" dialogs on the desktop when a
+  GDExtension's DLL fails to load.
+- **Always pass `--log-file <path under build/ or the scratchpad>`.** Without
+  it, runs push the developer's own logs out of user://logs. (`build/` isn't in
+  `.gitignore` yet: N1.)
+- Run `--headless --import` after adding or renaming a `class_name`.
+- A script error inside a `--script` coroutine never quits the process, so
+  always run with a timeout.
+- Other sessions may be running Godot. Never kill Godot processes you didn't
+  start.
+- Visual work is checked by a windowed screenshot that you then look at. A
+  clean log is not proof.
+
+## Tests
+
+None yet; N2 brings in `wimi_test`. After that:
+
+```
+bash addons/wimi_test/run_tests.sh                 # import + compile check + every suite
+bash addons/wimi_test/run_tests.sh --test=<name>   # one suite
+```
+
+- Suites are `tests/*_test.gd` extending `WimiTestCase`.
+- A SCRIPT ERROR or timeout fails the test.
+- Tests never read or write the player's real saves or settings.
+
+## Shared modules
+
+None installed yet. `addons/wimi_*` come from the shared library at
+`J:\GitHub Repositories\wimi-components`:
+
+```
+bash ../wimi-components/tools/wimi.sh status "../Azenx-Tower"
+bash ../wimi-components/tools/wimi.sh install "../Azenx-Tower" wimi_x
+```
+
+Reusable work goes back to the library (the `share-back` skill).
+
+## Rules
+
+- No Python, including throwaway scripts. Use GDScript, bash, awk, sed or
+  PowerShell.
+- Every third-party asset or addon is listed with its licence in `CREDITS.md`
+  (not written yet: N14; the in-game credits screen has names, no licences).
+  Packs whose licence forbids redistribution never go into a public repo.
+- Git: commit and push finished, tested work to `main` without asking; ask
+  first for experimental changes. Work on `main` unless told otherwise.
