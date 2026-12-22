@@ -61,6 +61,11 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 - N19 (S) - a smaller browser build (needs an export, so not while the PC is busy)
 
 **Tier C**
+- N20 (M) - the tower is made of stone (being built: Claude)
+- N21 (M) - fights that read at a glance
+- N22 (M) - a HUD of one piece
+- N23 (M) - menus and screens in the same look (after N22)
+- N24 (M) - characters and items in one style (waits on your answer)
 
 **Tier D**
 
@@ -106,7 +111,30 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
   - **Done when:** the exported game runs without them.
 
 #### C. Bigger improvements
-None for now: N15 and N16 moved to E with your answer.
+The five below split one request: **"Rework all the visuals, make them release ready"**
+(22 December 2026, 14:36). Each can be played and judged alone. No downloaded art: only what is
+in the repo, or drawn by the game.
+
+- <a id="n20"></a>N20. **The tower is made of stone (M).** Added 22 December 2026.
+  - Normal floors, campfires and the boss room get paved floors, brick walls and torches, instead of flat
+    blue on black. The tiles are the ones already in `assets/tilesets/dungeon_tiles.png` (CC0).
+  - What is wall and what is floor stays exactly as it is.
+  - **Done when:** the three kinds of floor look like one place, in screenshots before and after.
+- <a id="n21"></a>N21. **Fights that read at a glance (M, after N20).** Added 22 December 2026.
+  - A clear mark for where a teleport lands, in place of the red square; tiles about to be hit are marked;
+    hits flash; health bars only on hurt enemies; swords that no longer float faintly over the player.
+  - **Done when:** every danger is seen a turn before it hurts, in a screenshot of the boss.
+- <a id="n22"></a>N22. **A HUD of one piece (M, after N20).** Added 22 December 2026.
+  - Health, mana, XP, weapon, spell and floor in stone panels with icons; the messages in a tidy log.
+  - **Done when:** nothing overlaps the edges, at 1152x648 and in a wide window.
+- <a id="n23"></a>N23. **Menus and screens in the same look (M, after N22).** Added 22 December 2026.
+  - Main menu, options, pause, credits, win and game over share one theme.
+  - **Done when:** each has a screenshot beside its old one.
+- <a id="n24"></a>N24. **Characters and items in one style (M, waits on your answer).** Added 22 December 2026.
+  - The climber and the boss are pixel art, the wolf and the zombie are painted, and the items are both.
+  - Your answer decides it: which ones to redraw, and who draws them.
+  - **Done when:** they look drawn by one hand.
+
 
 #### D. New features (last)
 None: the game is being polished, not grown. Any feature is yours to add.
