@@ -31,6 +31,8 @@ var solid: Node2D = Node2D.new()
 
 func _init() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	z_index = -2   # under the danger marks
+	add_to_group("stone")
 	add_child(solid)
 	solid.draw.connect(drawSolid)
 

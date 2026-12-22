@@ -20,9 +20,11 @@ var flying: int = DIRECTIONS.size()
 var parent: Node2D = null
 var exploded: bool = false
 var enemyBomb: bool = false
+var danger: Danger = Danger.new()
 
 func _ready() -> void:
 	Global.nextTurn.connect(turnEnd)
+	add_child(danger)
 	parent = get_parent()
 	# It lies on the floor, not on who dropped it, and goes when the floor goes.
 	var dropper: Node = parent if enemyBomb else parent.get_parent()
@@ -36,12 +38,19 @@ func turnEnd() -> void:
 	match turnsLeft:
 		1:
 			as_bomb.play("1")
+			if enemyBomb: markBlast()
 		0:
 			as_bomb.play("2")
 	if turnsLeft <= 0 && !exploded:
 		as_bomb.visible = false
 		exploded = true
+		danger.clear()
 		explode()
+
+## The explosions fly until a wall.
+func markBlast() -> void:
+	var stone: Node2D = get_tree().get_first_node_in_group("stone")
+	for towards: Vector2 in DIRECTIONS: danger.markLine(Danger.cellOf(global_position), Vector2i(towards), stone)
 
 func explode() -> void:
 	for towards: Vector2 in DIRECTIONS:

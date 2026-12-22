@@ -61,7 +61,6 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 - N19 (S) - a smaller browser build (needs an export, so not while the PC is busy)
 
 **Tier C**
-- N21 (M) - fights that read at a glance
 - N22 (M) - a HUD of one piece
 - N23 (M) - menus and screens in the same look (after N22)
 - N24 (M) - characters and items in one style (waits on your answer)
@@ -115,10 +114,7 @@ The five below split one request: **"Rework all the visuals, make them release r
 in the repo, or drawn by the game.
 
 - <a id="n20"></a>N20. The tower is made of stone. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n20-the-tower-is-made-of-stone)).
-- <a id="n21"></a>N21. **Fights that read at a glance (M, after N20).** Added 22 December 2026.
-  - A clear mark for where a teleport lands, in place of the red square; tiles about to be hit are marked;
-    hits flash; health bars only on hurt enemies; swords that no longer float faintly over the player.
-  - **Done when:** every danger is seen a turn before it hurts, in a screenshot of the boss.
+- <a id="n21"></a>N21. Fights that read at a glance. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n21-fights-that-read-at-a-glance)).
 - <a id="n22"></a>N22. **A HUD of one piece (M, after N20).** Added 22 December 2026.
   - Health, mana, XP, weapon, spell and floor in stone panels with icons; the messages in a tidy log.
   - **Done when:** nothing overlaps the edges, at 1152x648 and in a wide window.

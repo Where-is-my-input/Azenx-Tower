@@ -4,13 +4,23 @@ extends Node2D
 
 var turnsUntilAttack: int = 1
 var damage: int = 1
+var danger: Danger = Danger.new()
 
 func _ready() -> void:
 	Global.nextTurn.connect(nextTurn)
+	add_child(danger)
+	for swing: Node2D in a_swings.get_children():
+		swing.marked = false
+		swing.spr_swipe.modulate = Color(1, 0.45, 0.4, 0.9)
+	markTiles.call_deferred()   # the boss puts it in its place after adding it
+
+func markTiles() -> void:
+	for swing: Node2D in a_swings.get_children(): danger.mark(Danger.cellOf(swing.global_position))
 
 func nextTurn() -> void:
 	turnsUntilAttack -= 1
 	if turnsUntilAttack > 0: return
+	danger.clear()
 	for swing: Node in a_swings.get_children():
 		swing.set_deferred("disabled", false)
 		swing.swipe()

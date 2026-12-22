@@ -35,9 +35,15 @@ func levelScale() -> void:
 func prepareAttack() -> void:
 	if attacking: return
 	nextAttack = randi_range(0, 2) as attacks
+	warn()
+
+## The rain gives no other sign: the bombs tick, and the swings wait a turn.
+func warn() -> void:
+	if !attacking && turnsStandBy == 1 && nextAttack == attacks.FIREHELL: get_parent().warnOfFire()
 
 func playTurn() -> void:
 	turnsStandBy -= 1
+	warn()
 	Global.enemyTurn.emit()
 	if turnsStandBy > 0: return
 	attacking = true
@@ -62,4 +68,5 @@ func getHit(damage: int = 1) -> bool:
 		get_parent().floorOver()
 		return true
 	animation_player.play("getHit")
+	Danger.flash(as_boss)
 	return false

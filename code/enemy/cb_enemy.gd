@@ -17,7 +17,12 @@ const SPEED: float = 64.0
 
 var facing: int = 1
 var previousPosition: Vector2 = Vector2.ZERO
-var attackTurn: bool = false
+## Close enough to hit: it attacks instead of walking.
+var attackTurn: bool = false:
+	set(value):
+		attackTurn = value
+		alert.visible = value
+var alert: Node2D = Node2D.new()
 ## Who is close enough to hit, and who is seen and walked to.
 var target: Node2D = null
 var goTo: Node2D = null
@@ -27,6 +32,18 @@ func _ready() -> void:
 	pb_hp.value = hp
 	previousPosition = global_position
 	spr_enemy.visible = true
+	pb_hp.visible = false
+	alert.visible = false
+	alert.z_index = 6
+	alert.draw.connect(drawAlert)
+	add_child(alert)
+
+## A red ! over whoever is about to attack.
+func drawAlert() -> void:
+	for grow: float in [3.0, 0.0]:
+		var color: Color = Color(1, 0.25, 0.22) if grow == 0.0 else Color(0.08, 0.06, 0.1)
+		alert.draw_rect(Rect2(-4, -56, 8, 16).grow(grow), color)
+		alert.draw_rect(Rect2(-4, -36, 8, 7).grow(grow), color)
 
 func levelScale() -> void:
 	atk += level
@@ -96,7 +113,9 @@ func getHit(damage: int = 1) -> bool:
 	if hp <= 0: return false
 	hp -= damage
 	pb_hp.value = hp
+	pb_hp.visible = true
 	animation_player.play("getHit")
+	Danger.flash(spr_enemy)
 	Global.damageAnimLog.emit(Global.logType.DAMAGE, str(damage), global_position)
 	Global.damageLog.emit(tr("%s was hit for %d damage") % [tr(enemyName), damage])
 	if hp <= 0:

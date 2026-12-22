@@ -8,7 +8,7 @@ const CORNER: Vector2 = Vector2(32, 32)
 
 @onready var animation_player: AnimationPlayer = $"../AnimationPlayer"
 @onready var camera_2d: Camera2D = $Camera2D
-@onready var aim: ColorRect = $aim
+@onready var aim: Node2D = $aim
 @onready var asp_attack: AudioStreamPlayer2D = $aspAttack
 @onready var asp_spell: AudioStreamPlayer2D = $aspSpell
 @onready var asp_level_up: AudioStreamPlayer2D = $aspLevelUp
@@ -202,6 +202,7 @@ func getHit(damage: int = 1) -> void:
 	Global.damageAnimLog.emit(Global.logType.DAMAGE, str(damage), global_position)
 	Global.updateHUD.emit(self)
 	animation_player.play("getHit")
+	Danger.flash(as_player)
 	if hp <= 0:
 		hp = 0
 		Global.timing = false

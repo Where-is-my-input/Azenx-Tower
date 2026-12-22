@@ -8,6 +8,13 @@ const ONE_HUNDRED_SWINGS: PackedScene = preload("res://code/boss/one_hundred_swi
 @onready var cb_boss: CharacterBody2D = $cbBoss
 @onready var bombshelling: Node = $bombshelling
 
+var danger: Danger = Danger.new()
+## Where fire falls next.
+var fires: Array[Node2D] = []
+
+func _ready() -> void:
+	add_child(danger)
+
 func floorOver() -> void:
 	get_parent().floorOver()
 
@@ -16,14 +23,27 @@ func spellFinished() -> void:
 	cb_boss.prepareAttack()
 	Global.enemyTurn.emit()
 
-func spawnFirehell() -> void:
+func pickFires() -> void:
+	fires.clear()
 	for place: Node2D in firehell.get_children():
-		if randi_range(0, 2) == 0: continue
+		if randi_range(0, 2) != 0: fires.append(place)
+
+## Shows a turn ahead where the fire will fall.
+func warnOfFire() -> void:
+	pickFires()
+	var stone: Node2D = get_tree().get_first_node_in_group("stone")
+	for place: Node2D in fires: danger.markLine(Danger.cellOf(place.global_position), Vector2i.DOWN, stone)
+
+func spawnFirehell() -> void:
+	if fires.is_empty(): pickFires()
+	danger.clear()
+	for place: Node2D in fires:
 		var fire: Node2D = ENEMY_SPELL.instantiate()
 		fire.direction = Vector2.DOWN
 		fire.damage = cb_boss.atk
 		add_child(fire)
 		fire.global_position = place.global_position
+	fires.clear()
 	spellFinished()
 
 func bombShelling() -> void:

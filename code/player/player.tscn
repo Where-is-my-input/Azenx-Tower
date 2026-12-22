@@ -1,5 +1,6 @@
 [gd_scene load_steps=33 format=3 uid="uid://dpcxciy8f7egt"]
 
+[ext_resource type="Script" path="res://code/player/aim.gd" id="99_aim"]
 [ext_resource type="Script" path="res://code/player/cb_2_player.gd" id="1_2deyc"]
 [ext_resource type="Script" path="res://code/player/player.gd" id="1_311vf"]
 [ext_resource type="PackedScene" uid="uid://cbc48nnocleha" path="res://code/weapon/weapon.tscn" id="3_1aakv"]
@@ -239,11 +240,9 @@ visible = false
 scale = Vector2(0.0949555, 0.0949555)
 texture = ExtResource("4_08wmr")
 
-[node name="aim" type="ColorRect" parent="cb2Player"]
-offset_top = -88.0
-offset_right = 8.0
-offset_bottom = -80.0
-color = Color(1, 0.26101, 0.191226, 1)
+[node name="aim" type="Node2D" parent="cb2Player"]
+position = Vector2(0, -128)
+script = ExtResource("99_aim")
 
 [node name="aspAttack" type="AudioStreamPlayer2D" parent="cb2Player"]
 stream = SubResource("AudioStreamRandomizer_dm3xa")

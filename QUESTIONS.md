@@ -19,6 +19,10 @@ taken in. So save, then say so.
   [the boss room](docs/references/n20/boss.png). Two choices:
   - Is this the look for the whole tower? The menus and the HUD (N22, N23) will follow it.
   - Is the light right, or should it be darker with stronger torches?
+- [N21](docs/roadmap-built.md#n21-fights-that-read-at-a-glance) (fights that read at a glance).
+  [Before and after](docs/references/n21/fights.png). Two choices:
+  - The boss gets easier when every attack is shown a turn ahead. Keep it so, or make her hit harder?
+  - Bombs mark most of the room, as their blasts fly until a wall. Keep that, or should they reach only a few tiles?
 - [N24](ROADMAP.md#n24) (characters and items in one style). The climber and the boss are pixel art; the wolf
   and the zombie are painted, as [this floor](docs/references/n20/floor.png) shows. Two choices:
   - Which ones change: only the enemies and items, to match the climber and the boss, or all of them?

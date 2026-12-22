@@ -271,3 +271,18 @@ Fixed with N8, since a run could not be played through without them:
   - The same seed gives the same floor, stones and torches (`tests/stone_test.gd`).
   - Checked: 42 game tests pass; the three kinds of floor looked at in windowed screenshots, before and after in
     `docs/references/n20/`. Not checked in a browser.
+
+### N21. Fights that read at a glance
+
+- N21. **Fights that read at a glance (M, after N20).** Added 22 December 2026.
+  - A clear mark for where a teleport lands, in place of the red square; tiles about to be hit are marked;
+    hits flash; health bars only on hurt enemies; swords that no longer float faintly over the player.
+  - **Done when:** every danger is seen a turn before it hurts, in a screenshot of the boss.
+  - **Built (22 December 2026, Claude Opus 5.6):** red tiles (`code/hazards/danger.gd`) show where the boss's
+    swings, fire and bombs hit next turn; the boss now picks its fire columns one turn earlier, at the same odds.
+    A red ! stands over an enemy in reach of the player. The teleport has its own marker (`code/player/aim.gd`):
+    blue lands, red is blocked, grey is recharging. Whoever is hit blinks, enemies show their health only once hurt, and
+    the faint swords are now pale tiles showing the weapon's reach.
+  - Not covered: an enemy that comes into reach and strikes in the same turn has no ! before that blow.
+  - Checked: 47 game tests pass (`tests/danger_test.gd` is new); looked at in windowed screenshots, before and
+    after in `docs/references/n21/fights.png`. Not checked in a browser, nor played by hand.
