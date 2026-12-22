@@ -15,7 +15,7 @@ What's waiting on you, then the work queue, ranked in tiers A to E.
 **Your decision (21 December 2026):** "A game to polish, the jam is over." So the work is tiers A and
 B: fix and finish what is there. The two big code changes (N15, N16) wait in tier E.
 
-**You said to start (21 December 2026),** so the queue is worked in the drafted order. Every item comes from a
+**You said to start (21 December 2026),** so the queue is worked in the drafted order. N1 to N14 were built the same day. Every item comes from a
 survey on 21 December 2026: the code was read, and the game was run on Godot 4.8 in a scratch copy
 by a script (nobody played it by hand).
 
@@ -56,7 +56,7 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 **Tier A**
 
 **Tier B**
-- N14 (S) - a tidy repo with a CREDITS.md
+- N14a (S) - delete the unused files (waits on your answer)
 
 **Tier C**
 
@@ -91,15 +91,11 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 - <a id="n11"></a>N11. Options and the Endless floor are forgotten on exit. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n11-options-and-the-endless-floor-are-forgotten-on-exit)).
 - <a id="n12"></a>N12. The run timer shows wrong digits. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n12-the-run-timer-shows-wrong-digits)).
 - <a id="n13"></a>N13. A white glare beside small maps. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n13-a-white-glare-beside-small-maps)).
-- <a id="n14"></a>N14. **A tidy repo with a CREDITS.md (S).** Added 21 December 2026, from the survey.
-  - The credits screen names the authors, but no file lists the licences. The voice pack's readme
-    states none: its page has to be checked. The `qubodup` pack (CC BY-SA 3.0) is not credited, and
-    not used either.
-  - Editor leftovers are committed: four `.tmp` files and a `.DS_Store`.
-  - A 52 MB WAV of "Approaching the Tower" is never used; the game plays the MP3. Removing it makes
-    a checkout smaller, not the history.
-  - **Done when:** `CREDITS.md` lists every third-party asset with its licence, and the unused
-    files are gone.
+- <a id="n14"></a>N14. A tidy repo with a CREDITS.md. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n14-a-tidy-repo-with-a-creditsmd)).
+
+- <a id="n14a"></a>N14a. **Delete the unused files (S, waits on your answer).** Added 21 December 2026, split from N14.
+  - The 52 MB WAV of "Approaching the Tower" (the game plays the MP3), the `qubodup` sounds and the jam cards.
+  - **Done when:** they are gone, and `CREDITS.md` no longer lists them.
 
 #### C. Bigger improvements
 None for now: N15 and N16 moved to E with your answer.

@@ -178,3 +178,19 @@ Fixed with N8, since a run could not be played through without them:
 - **The boss room after a very small floor** could put the player in the corner instead of before the boss.
 - **Every door and every death logged an engine error on 4.8.** N1's check had not walked through a door, so its "clean log" was too early.
 - A second hit in the same moment as the killing one no longer logs a script error.
+
+### N14. A tidy repo with a CREDITS.md
+
+- N14. **A tidy repo with a CREDITS.md (S).** Added 21 December 2026, from the survey.
+  - The credits screen names the authors, but no file lists the licences. The voice pack's readme
+    states none: its page has to be checked. The `qubodup` pack (CC BY-SA 3.0) is not credited, and
+    not used either.
+  - Editor leftovers are committed: four `.tmp` files and a `.DS_Store`.
+  - A 52 MB WAV of "Approaching the Tower" is never used; the game plays the MP3. Removing it makes
+    a checkout smaller, not the history.
+  - **Done when:** `CREDITS.md` lists every third-party asset with its licence, and the unused
+    files are gone.
+  - ✅ **Built (21 December 2026).** `CREDITS.md` lists every third-party asset, its author, page and licence. The four `.tmp` files and the `.DS_Store` are gone and ignored.
+    - The voice pack is CC0. "Approaching the Tower" and "Spell 4 (fire)" need the credit the game already gives.
+    - **Not verified:** OpenGameArt's pages could not be opened, so its licences come from search results about them. The boss music's licence was not found.
+    - The unused files wait for your answer: N14a.

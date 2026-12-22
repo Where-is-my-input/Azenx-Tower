@@ -13,14 +13,21 @@ taken in. So save, then say so.
   - The browser only, as in the jam, or also Windows and Steam?
 
 **Tier A**
-- [N6](ROADMAP.md#n6) (the seed). Your choice:
-  - Should one seed fix the whole floor, enemies and items included? The draft says yes; the alternative is walls, size and exit only.
-- [N7](ROADMAP.md#n7) (a new run keeps the last run's level and gear). Your choice:
-  - Is that a bug, or did you mean the player to grow from run to run? The draft treats it as a bug.
+- [N6](docs/roadmap-built.md#n6-the-same-seed-gives-a-different-floor) (the same seed gives the same floor). Your choice:
+  - The seed fixes the enemies and items too, not only the map: fine?
+- [N7](docs/roadmap-built.md#n7-a-new-run-keeps-the-last-runs-level-and-gear) (each run starts over). Your choices:
+  - Arcade starts at level 1, bare-handed: fine?
+  - Endless goes on from the highest floor with the climber who got there. The alternative is to start it over too: fine?
+- [N8](docs/roadmap-built.md#n8-play-on-a-controller) (controller play). Your choice:
+  - A attack, X spell, B teleport, LB/RB its range, Y pick up, Start pause: fine?
 
 **Tier B**
-- [N14](ROADMAP.md#n14) (unused files). Your choice:
-  - May the unused 52 MB WAV and the uncredited, unused `qubodup` sounds be deleted from the repo?
+- [N14](docs/roadmap-built.md#n14-a-tidy-repo-with-a-creditsmd) (the credits). Your choice:
+  - "Highly Volcanic Stakes", the boss music by EggsAndBakeyGJ: its licence was not found. Do you know it, or should the track be replaced?
+- [N14a](ROADMAP.md#n14a) (unused files). Your choice:
+  - May the unused 52 MB WAV, the unused `qubodup` sounds and the jam cards be deleted from the repo?
+- [Loose ends](ROADMAP.md#loose-ends) (the Endless boss). Your choice:
+  - It is as strong on floor 30 as on floor 10. Should it grow with the floors, as the other enemies do?
 
 **Tier C**
 

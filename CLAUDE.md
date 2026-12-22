@@ -2,7 +2,7 @@
 
 A 2D top-down, turn-based tower climber: every step, attack, spell or teleport
 is a turn, then the enemies act. Made in September 2024 for Godot Wild Jam 73
-(theme: Tower; its cards are in `assets/GWJ/`). Keyboard only, GL
+(theme: Tower; its cards are in `assets/GWJ/`). Keyboard and pad, GL
 Compatibility, one export preset (Web). The jam is over and the owner wants the
 game polished, not grown (21 December 2026): the queue is
 [ROADMAP.md](ROADMAP.md), the open questions [QUESTIONS.md](QUESTIONS.md).
@@ -83,7 +83,7 @@ Reusable work goes back to the library (the `share-back` skill).
 - No Python, including throwaway scripts. Use GDScript, bash, awk, sed or
   PowerShell.
 - Every third-party asset or addon is listed with its licence in `CREDITS.md`
-  (not written yet: N14; the in-game credits screen has names, no licences).
+  and on the in-game credits screen.
   Packs whose licence forbids redistribution never go into a public repo.
 - Git: commit and push finished, tested work to `main` without asking; ask
   first for experimental changes. Work on `main` unless told otherwise.
