@@ -64,7 +64,7 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 **Tier D**
 
 **Tier E**
-- N16 (L) - the turn rules in a model of their own
+- N16 (L) - the turn rules in a model of their own (waiting on your answer: build it or drop it?)
 
 #### Added, by date
 
