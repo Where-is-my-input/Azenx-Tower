@@ -32,6 +32,7 @@ var currentGameMode = gameMode.ARCADE
 var seed = "azenx"
 var floor = 0
 var endlessFloor = 0
+var endlessClimber: Dictionary = {}
 
 var player:Node2D = null
 var soundTrack = null
@@ -47,8 +48,24 @@ func _exit_tree() -> void:
 	if is_instance_valid(player) && !player.is_inside_tree():
 		player.free()
 
-func healPlayer():
-	player.fullHeal()
+## Arcade starts with a new climber on floor 0. Endless goes on from the highest
+## floor reached, with the climber who got there.
+func startRun(mode: gameMode) -> void:
+	currentGameMode = mode
+	if is_instance_valid(player): player.queue_free()
+	instantiatePlayer()
+	floor = 0
+	if mode == gameMode.ENDLESS:
+		floor = endlessFloor
+		player.get_child(0).becomeClimber(endlessClimber)
+	resetIGT()
+
+## Called when a run ends, however it ends.
+func rememberClimb() -> void:
+	var further: bool = floor > endlessFloor || (currentGameMode == gameMode.ENDLESS && floor == endlessFloor)
+	if !further || !is_instance_valid(player): return
+	endlessFloor = floor
+	endlessClimber = player.get_child(0).climber()
 
 func _input(event: InputEvent) -> void:
 	return

@@ -18,9 +18,5 @@ func dead():
 	get_parent().remove_child(self)
 	Global.player = self
 
-func fullHeal():
-	if cb_2_player != null:
-		cb_2_player.heal(cb_2_player.maxHP)
-
 func setCameraOffset(v = 0):
 	camera_2d.drag_vertical_offset = v

@@ -54,7 +54,6 @@ test-only changes don't bump.
 The queue at a glance, in its order. "after N..." items wait for that one to land first.
 
 **Tier A**
-- N7 (S) - a new run keeps the last run's level and gear
 - N8 (M) - play on a controller
 - N9 (S) - no way to pause or leave a run (after N8)
 - N10 (S) - the seed box traps the keyboard
@@ -89,11 +88,7 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 - <a id="n4"></a>N4. The boss's bombs outlive the fight. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n4-the-bosss-bombs-outlive-the-fight)).
 - <a id="n5"></a>N5. Some floors wall off the exit. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n5-some-floors-wall-off-the-exit)).
 - <a id="n6"></a>N6. The same seed gives a different floor. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n6-the-same-seed-gives-a-different-floor)).
-- <a id="n7"></a>N7. **A new run keeps the last run's level and gear (S).** Added 21 December 2026, from the survey.
-  - Starting Arcade again after winning or dying only heals the player: a level 7 player with a
-    sword starts floor 0 at level 7 with the sword.
-  - If you meant it, this item goes: see the question in [QUESTIONS.md](QUESTIONS.md).
-  - **Done when:** a new run starts at level 1, bare-handed, unless you say otherwise.
+- <a id="n7"></a>N7. A new run keeps the last run's level and gear. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n7-a-new-run-keeps-the-last-runs-level-and-gear)).
 - <a id="n8"></a>N8. **Play on a controller (M).** Added 21 December 2026, from the survey.
   - The d-pad moves through the menu, but A does nothing: the project's own "accept" and "cancel"
     have keys only. No game action has a pad button.

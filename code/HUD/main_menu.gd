@@ -7,27 +7,18 @@ func _ready() -> void:
 	Global.soundTrack.playMainMenu()
 	btn_arcade.grab_focus()
 	txt_seed.text = Global.seed
-	if Global.floor > Global.endlessFloor:
-		Global.endlessFloor = Global.floor
+	Global.rememberClimb()
+
+func start(mode: Global.gameMode) -> void:
+	Global.soundTrack.playRandom()
+	Global.startRun(mode)
+	get_tree().change_scene_to_file("res://code/debug/debug.tscn")
 
 func _on_btn_arcade_pressed() -> void:
-	Global.soundTrack.playRandom()
-	Global.currentGameMode = Global.gameMode.ARCADE
-	Global.floor = 0
-	Global.resetIGT()
-	Global.healPlayer()
-	#Global.instantiatePlayer()
-	get_tree().change_scene_to_file("res://code/debug/debug.tscn")
+	start(Global.gameMode.ARCADE)
 
 func _on_btn_endless_pressed() -> void:
-	Global.soundTrack.playRandom()
-	Global.healPlayer()
-	Global.resetIGT()
-	Global.currentGameMode = Global.gameMode.ENDLESS
-	Global.floor = Global.endlessFloor
-	#Global.instantiatePlayer()
-	get_tree().change_scene_to_file("res://code/debug/debug.tscn")
-
+	start(Global.gameMode.ENDLESS)
 
 func _on_txt_seed_text_changed() -> void:
 	Global.seed = txt_seed.text

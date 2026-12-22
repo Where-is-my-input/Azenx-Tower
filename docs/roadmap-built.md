@@ -83,3 +83,16 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
     - Floors of the seed "azenx" are not the ones of the jam version.
     - **Tests:** `tests/generation_test.gd` lays a floor twice and compares everything on it.
     - **For you to decide:** whether enemies and items should follow the seed too, as they do now, or only the map.
+
+### N7. A new run keeps the last run's level and gear
+
+- N7. **A new run keeps the last run's level and gear (S).** Added 21 December 2026, from the survey.
+  - Starting Arcade again after winning or dying only heals the player: a level 7 player with a
+    sword starts floor 0 at level 7 with the sword.
+  - If you meant it, this item goes: see the question in [QUESTIONS.md](QUESTIONS.md).
+  - **Done when:** a new run starts at level 1, bare-handed, unless you say otherwise.
+  - ✅ **Built (21 December 2026).** Arcade always starts with a new climber: level 1, bare-handed, no spell, on floor 0.
+    - Endless still goes on from the highest floor reached, and now with the level and gear of the climber who got there, whatever Arcade runs came after. A level 1 climber would have no chance on those floors.
+    - **Tests:** `tests/run_test.gd`.
+    - **Try by hand:** win or lose an Arcade run, start another; then start Endless.
+    - **For you to decide:** whether Endless should start over too.
