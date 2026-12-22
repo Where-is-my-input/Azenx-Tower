@@ -1,0 +1,53 @@
+[gd_resource type="Theme" load_steps=5 format=3]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.094, 0.086, 0.118, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.302, 0.349, 0.388, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 1
+shadow_offset = Vector2(4, 4)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="bar"]
+bg_color = Color(0.2, 0.19, 0.24, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.03, 0.03, 0.05, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.8, 0.8, 0.8, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.03, 0.03, 0.05, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="line"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.094, 0.086, 0.118, 0.72)
+anti_aliasing = false
+
+[resource]
+Label/colors/font_color = Color(0.88, 0.92, 0.92, 1)
+Label/colors/font_outline_color = Color(0.03, 0.03, 0.05, 1)
+Label/constants/outline_size = 4
+LogLine/base_type = &"Label"
+LogLine/styles/normal = SubResource("line")
+PanelContainer/styles/panel = SubResource("panel")
+ProgressBar/styles/background = SubResource("bar")
+ProgressBar/styles/fill = SubResource("fill")

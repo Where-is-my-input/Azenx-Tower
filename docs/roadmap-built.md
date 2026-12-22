@@ -286,3 +286,15 @@ Fixed with N8, since a run could not be played through without them:
   - Not covered: an enemy that comes into reach and strikes in the same turn has no ! before that blow.
   - Checked: 47 game tests pass (`tests/danger_test.gd` is new); looked at in windowed screenshots, before and
     after in `docs/references/n21/fights.png`. Not checked in a browser, nor played by hand.
+
+### N22. A HUD of one piece
+
+- N22. **A HUD of one piece (M, after N20).** Added 22 December 2026.
+  - Health, mana, XP, weapon, spell and floor in stone panels with icons; the messages in a tidy log.
+  - **Done when:** nothing overlaps the edges, at 1152x648 and in a wide window.
+  - **Built (22 December 2026, Claude Opus 5.6):** stone panels from one theme, `code/HUD/stone.tres`: level, attack,
+    health, mana and XP together at the top left, the floor at the bottom left, weapon, spell and teleport as slots
+    with pictures at the bottom right, and at most 12 lines of messages. Health is red everywhere, enemies included.
+  - Checked: 49 game tests pass (`tests/hud_test.gd`: true numbers, nothing off the edges or overlapping, with very long names and
+    numbers); looked at in windowed screenshots at 1152x648 and 1600x648, where the picture keeps its shape. Before and after in
+    `docs/references/n22/hud.png`. Not checked in a browser.

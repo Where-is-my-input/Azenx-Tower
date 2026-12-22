@@ -1,5 +1,6 @@
 [gd_scene load_steps=23 format=3 uid="uid://dub0lxn7o2p35"]
 
+[ext_resource type="Theme" path="res://code/HUD/stone.tres" id="98_stone"]
 [ext_resource type="Script" path="res://code/boss/boss.gd" id="1_bqu7r"]
 [ext_resource type="Script" path="res://code/boss/cb_boss.gd" id="1_clv7n"]
 [ext_resource type="Texture2D" uid="uid://dw066awwkvh4r" path="res://assets/sprites/cecilia/sprite_main.png" id="1_trapo"]
@@ -128,7 +129,13 @@ animations = [{
 }]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a4q2i"]
-bg_color = Color(0.41414, 0.721969, 3.85046e-07, 1)
+bg_color = Color(0.8, 0.22, 0.24, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.03, 0.03, 0.05, 1)
+anti_aliasing = false
 
 [sub_resource type="Animation" id="Animation_kn75c"]
 resource_name = "getHit"
@@ -209,9 +216,10 @@ frame_progress = 0.467847
 
 [node name="pbHp" type="ProgressBar" parent="cbBoss"]
 offset_left = -54.0
-offset_top = -88.0
+offset_top = -78.0
 offset_right = 54.0
-offset_bottom = -61.0
+offset_bottom = -62.0
+theme = ExtResource("98_stone")
 theme_override_styles/fill = SubResource("StyleBoxFlat_a4q2i")
 value = 50.0
 show_percentage = false

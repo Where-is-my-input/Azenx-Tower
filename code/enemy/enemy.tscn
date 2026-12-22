@@ -18,7 +18,7 @@ resource_local_to_scene = true
 size = Vector2(320, 320)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scpx6"]
-bg_color = Color(0, 0.718952, 0.352663, 1)
+bg_color = Color(0.8, 0.22, 0.24, 1)
 
 [sub_resource type="Animation" id="Animation_eewp8"]
 length = 0.001

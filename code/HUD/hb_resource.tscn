@@ -2,11 +2,27 @@
 
 [ext_resource type="Script" path="res://code/HUD/hb_resource.gd" id="1_oif7w"]
 
-[node name="hbResource" type="HBoxContainer"]
+[node name="hbResource" type="PanelContainer"]
 script = ExtResource("1_oif7w")
 
-[node name="lblName" type="Label" parent="."]
+[node name="row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="icon" type="TextureRect" parent="row"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="words" type="VBoxContainer" parent="row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = -2
+
+[node name="lblName" type="Label" parent="row/words"]
 layout_mode = 2
 
-[node name="lblAtk" type="Label" parent="."]
+[node name="lblAtk" type="Label" parent="row/words"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.66, 0.25, 1)

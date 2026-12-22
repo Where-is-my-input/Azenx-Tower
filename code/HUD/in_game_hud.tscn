@@ -1,189 +1,165 @@
-[gd_scene load_steps=10 format=3 uid="uid://cfofqdy6jgjoe"]
+[gd_scene load_steps=9 format=3 uid="uid://cfofqdy6jgjoe"]
 
-[ext_resource type="Script" path="res://code/HUD/in_game_hud.gd" id="1_s7na8"]
-[ext_resource type="Texture2D" uid="uid://cdmy05j5lnhk3" path="res://assets/sprites/dashUpgrade.png" id="2_7takp"]
-[ext_resource type="StyleBox" uid="uid://d30p504o6g18j" path="res://code/HUD/in_game_hud.tres" id="2_yi6h1"]
-[ext_resource type="StyleBox" uid="uid://e0h5xy8wlvwl" path="res://code/HUD/in_game_hud2.tres" id="3_1mj26"]
-[ext_resource type="PackedScene" uid="uid://bgp0runia386e" path="res://code/HUD/hb_resource.tscn" id="5_uiim1"]
+[ext_resource type="Script" path="res://code/HUD/in_game_hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dashUpgrade.png" id="2_dash"]
+[ext_resource type="Theme" path="res://code/HUD/stone.tres" id="3_stone"]
+[ext_resource type="PackedScene" uid="uid://bgp0runia386e" path="res://code/HUD/hb_resource.tscn" id="5_slot"]
 [ext_resource type="PackedScene" path="res://code/HUD/pause_menu.tscn" id="6_pause"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xoo2"]
-bg_color = Color(0.342494, 0.401906, 0.516298, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(3.85046e-07, 0.572867, 0.623377, 1)
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u51yw"]
-bg_color = Color(9.62615e-08, 0.278899, 0.72904, 1)
+[sub_resource type="StyleBoxFlat" id="fill_hp"]
+bg_color = Color(0.76, 0.2, 0.22, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
+border_color = Color(0.03, 0.03, 0.05, 1)
+anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3nojn"]
-bg_color = Color(0.690196, 0.831373, 1, 0.443137)
+[sub_resource type="StyleBoxFlat" id="fill_mana"]
+bg_color = Color(0.2, 0.42, 0.82, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.03, 0.03, 0.05, 1)
+anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjgpi"]
-bg_color = Color(0, 0.21923, 0.552684, 1)
-border_width_left = 1
-border_width_right = 1
-border_width_bottom = 1
+[sub_resource type="StyleBoxFlat" id="fill_xp"]
+bg_color = Color(0.85, 0.66, 0.25, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.03, 0.03, 0.05, 1)
+anti_aliasing = false
 
 [node name="in_game_HUD" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_s7na8")
+script = ExtResource("1_hud")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="topHUD" type="VBoxContainer" parent="CanvasLayer"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -125.0
-offset_right = 125.0
-offset_bottom = 54.0
-grow_horizontal = 2
-alignment = 1
+[node name="status" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 16.0
+theme = ExtResource("3_stone")
 
-[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/topHUD"]
-custom_minimum_size = Vector2(250, 25)
+[node name="rows" type="VBoxContainer" parent="CanvasLayer/status"]
 layout_mode = 2
-theme_override_styles/background = ExtResource("2_yi6h1")
-theme_override_styles/fill = ExtResource("3_1mj26")
-value = 50.0
+theme_override_constants/separation = 5
+
+[node name="heads" type="HBoxContainer" parent="CanvasLayer/status/rows"]
+layout_mode = 2
+
+[node name="level" type="Label" parent="CanvasLayer/status/rows/heads"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="attack" type="Label" parent="CanvasLayer/status/rows/heads"]
+layout_mode = 2
+
+[node name="hp" type="ProgressBar" parent="CanvasLayer/status/rows"]
+custom_minimum_size = Vector2(240, 26)
+layout_mode = 2
+theme_override_styles/fill = SubResource("fill_hp")
 show_percentage = false
 
-[node name="lblHP" type="Label" parent="CanvasLayer/topHUD/ProgressBar"]
-layout_mode = 0
-offset_left = 107.0
-offset_right = 153.0
-offset_bottom = 23.0
-text = "100"
-horizontal_alignment = 1
-
-[node name="pbMana" type="ProgressBar" parent="CanvasLayer/topHUD"]
-layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_8xoo2")
-theme_override_styles/fill = SubResource("StyleBoxFlat_u51yw")
-value = 50.0
-show_percentage = false
-
-[node name="lblMana" type="Label" parent="CanvasLayer/topHUD/pbMana"]
-layout_mode = 0
-offset_left = 109.0
-offset_top = -12.0
-offset_right = 152.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 10
-text = "100
-"
+[node name="label" type="Label" parent="CanvasLayer/status/rows/hp"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="downHUD" type="HBoxContainer" parent="CanvasLayer"]
+[node name="mana" type="ProgressBar" parent="CanvasLayer/status/rows"]
+custom_minimum_size = Vector2(240, 20)
+layout_mode = 2
+theme_override_styles/fill = SubResource("fill_mana")
+show_percentage = false
+
+[node name="label" type="Label" parent="CanvasLayer/status/rows/mana"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="xp" type="ProgressBar" parent="CanvasLayer/status/rows"]
+custom_minimum_size = Vector2(240, 10)
+layout_mode = 2
+theme_override_styles/fill = SubResource("fill_xp")
+show_percentage = false
+
+[node name="floorPanel" type="PanelContainer" parent="CanvasLayer"]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = -84.0
-offset_right = 108.0
-offset_bottom = -34.0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = -16.0
 grow_vertical = 0
-size_flags_horizontal = 0
+theme = ExtResource("3_stone")
 
-[node name="lblFloor" type="Label" parent="CanvasLayer/downHUD"]
+[node name="floor" type="Label" parent="CanvasLayer/floorPanel"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
-text = "Floor: "
+theme_override_font_sizes/font_size = 24
 
-[node name="lblFloorNumber" type="Label" parent="CanvasLayer/downHUD"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 25
-text = "0"
-
-[node name="downRightHUD" type="HBoxContainer" parent="CanvasLayer"]
+[node name="slots" type="HBoxContainer" parent="CanvasLayer"]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -85.0
-offset_top = -104.0
-offset_right = -15.0
-offset_bottom = -34.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = -16.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
+theme = ExtResource("3_stone")
+theme_override_constants/separation = 10
 
-[node name="tpTeleport" type="TextureProgressBar" parent="CanvasLayer/downRightHUD"]
+[node name="weapon" parent="CanvasLayer/slots" instance=ExtResource("5_slot")]
+layout_mode = 2
+
+[node name="spell" parent="CanvasLayer/slots" instance=ExtResource("5_slot")]
+visible = false
+layout_mode = 2
+
+[node name="teleport" type="PanelContainer" parent="CanvasLayer/slots"]
+layout_mode = 2
+
+[node name="tpTeleport" type="TextureProgressBar" parent="CanvasLayer/slots/teleport"]
+custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 max_value = 5.0
-value = 3.0
-texture_under = ExtResource("2_7takp")
-texture_progress = ExtResource("2_7takp")
-tint_under = Color(0.277528, 0.277528, 0.277528, 1)
+value = 5.0
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("2_dash")
+texture_progress = ExtResource("2_dash")
+tint_under = Color(0.28, 0.28, 0.28, 1)
 
-[node name="topLeftHUD" type="VBoxContainer" parent="CanvasLayer"]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="pbXP" type="ProgressBar" parent="CanvasLayer/topLeftHUD"]
-custom_minimum_size = Vector2(250, 5)
-layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_3nojn")
-theme_override_styles/fill = SubResource("StyleBoxFlat_cjgpi")
-value = 50.0
-show_percentage = false
-
-[node name="hbLevel" type="HBoxContainer" parent="CanvasLayer/topLeftHUD"]
-layout_mode = 2
-alignment = 1
-
-[node name="lblLevel" type="Label" parent="CanvasLayer/topLeftHUD/hbLevel"]
-layout_mode = 2
-text = "Level: "
-
-[node name="lblCurrentLvl" type="Label" parent="CanvasLayer/topLeftHUD/hbLevel"]
-layout_mode = 2
-text = "1"
-horizontal_alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/topLeftHUD"]
-layout_mode = 2
-
-[node name="lblAtk" type="Label" parent="CanvasLayer/topLeftHUD/HBoxContainer"]
-layout_mode = 2
-text = "Atk: "
-
-[node name="lblCurrentAtk" type="Label" parent="CanvasLayer/topLeftHUD/HBoxContainer"]
-layout_mode = 2
-text = "1"
-
-[node name="hbWeapon" parent="CanvasLayer/topLeftHUD" instance=ExtResource("5_uiim1")]
-layout_mode = 2
-
-[node name="hbSpell" parent="CanvasLayer/topLeftHUD" instance=ExtResource("5_uiim1")]
-layout_mode = 2
-
-[node name="topRightHUD" type="VBoxContainer" parent="CanvasLayer"]
+[node name="log" type="VBoxContainer" parent="CanvasLayer"]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -53.0
-offset_top = 12.0
-offset_right = -13.0
-offset_bottom = 52.0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 16.0
 grow_horizontal = 0
+theme = ExtResource("3_stone")
+theme_override_constants/separation = 2
 
 [node name="pause_menu" parent="." instance=ExtResource("6_pause")]

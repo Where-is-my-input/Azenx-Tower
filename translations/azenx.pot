@@ -28,7 +28,7 @@ msgstr ""
 msgid "Arcade Mode"
 msgstr ""
 
-msgid "Atk: "
+msgid "Attack %d"
 msgstr ""
 
 msgid "Axe"
@@ -55,6 +55,9 @@ msgstr ""
 msgid "Fireball"
 msgstr ""
 
+msgid "Floor %d"
+msgstr ""
+
 msgid "Floor: "
 msgstr ""
 
@@ -73,10 +76,10 @@ msgstr ""
 msgid "Legendary %s"
 msgstr ""
 
-msgid "Level up!"
+msgid "Level %d"
 msgstr ""
 
-msgid "Level: "
+msgid "Level up!"
 msgstr ""
 
 msgid "Leveled up to level %d"
