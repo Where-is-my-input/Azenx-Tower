@@ -55,3 +55,31 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
   - ✅ **Built (21 December 2026).** The boss's bombs lie in its room and go when the room does. An exploded bomb is removed; before, it stayed, unseen.
     - **Tests:** `tests/boss_test.gd` checks that nothing lands outside the room and that all bombs are gone once they went off.
     - **Try by hand:** beat the boss in Endless while bombs are on the floor, then climb on.
+
+### N5. Some floors wall off the exit
+
+- N5. **Some floors wall off the exit (M).** Added 21 December 2026, from the survey.
+  - In 200 generated floors, 15 (7.5%) had no walkable path from the player to the exit. Teleport
+    may cross some of those walls; how many was not measured.
+  - In 1 of the 200 the player started off the tile grid (`floorGenerated` uses a tile number as a
+    pixel position).
+  - **Done when:** a test finds a walkable exit and a player on the grid in every one of 1,000
+    floors.
+  - ✅ **Built (21 December 2026).** The start and the exit are always in the floor's largest open area, never on the same tile, and the player always starts on the grid.
+    - The top left corner, where the game puts a player who gets stuck, is joined to that area: walls in between are dug out.
+    - Closed pockets still exist elsewhere; teleport reaches them.
+    - **The numbers:** 0 of 1,000 generated floors are blocked (15 of 200 were), about 3 ms each.
+    - **Tests:** `tests/generation_test.gd`.
+    - **Try by hand:** a few small floors, to see that they still feel right.
+
+### N6. The same seed gives a different floor
+
+- N6. **The same seed gives a different floor (S, after N5).** Added 21 December 2026, from the survey.
+  - The menu lets the player type a seed, but only the wall pattern follows it. The floor's size,
+    the start, the exit, the enemies and the items are drawn at random each time: 25 visits to
+    floor 0 with the seed "azenx" gave 25 sizes.
+  - **Done when:** a test generates a floor twice from one seed and gets the same floor.
+  - ✅ **Built (21 December 2026).** The same seed and floor number give the same floor: size, walls, start, exit, enemies, spikes and items. Fights still roll their own dice.
+    - Floors of the seed "azenx" are not the ones of the jam version.
+    - **Tests:** `tests/generation_test.gd` lays a floor twice and compares everything on it.
+    - **For you to decide:** whether enemies and items should follow the seed too, as they do now, or only the map.

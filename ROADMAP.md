@@ -54,8 +54,6 @@ test-only changes don't bump.
 The queue at a glance, in its order. "after N..." items wait for that one to land first.
 
 **Tier A**
-- N5 (M) - some floors wall off the exit
-- N6 (S) - the same seed gives a different floor (after N5)
 - N7 (S) - a new run keeps the last run's level and gear
 - N8 (M) - play on a controller
 - N9 (S) - no way to pause or leave a run (after N8)
@@ -89,18 +87,8 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 - <a id="n2"></a>N2. A test runner and the first tests. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n2-a-test-runner-and-the-first-tests)).
 - <a id="n3"></a>N3. The boss gets stuck on one attack. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n3-the-boss-gets-stuck-on-one-attack)).
 - <a id="n4"></a>N4. The boss's bombs outlive the fight. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n4-the-bosss-bombs-outlive-the-fight)).
-- <a id="n5"></a>N5. **Some floors wall off the exit (M).** Added 21 December 2026, from the survey.
-  - In 200 generated floors, 15 (7.5%) had no walkable path from the player to the exit. Teleport
-    may cross some of those walls; how many was not measured.
-  - In 1 of the 200 the player started off the tile grid (`floorGenerated` uses a tile number as a
-    pixel position).
-  - **Done when:** a test finds a walkable exit and a player on the grid in every one of 1,000
-    floors.
-- <a id="n6"></a>N6. **The same seed gives a different floor (S, after N5).** Added 21 December 2026, from the survey.
-  - The menu lets the player type a seed, but only the wall pattern follows it. The floor's size,
-    the start, the exit, the enemies and the items are drawn at random each time: 25 visits to
-    floor 0 with the seed "azenx" gave 25 sizes.
-  - **Done when:** a test generates a floor twice from one seed and gets the same floor.
+- <a id="n5"></a>N5. Some floors wall off the exit. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n5-some-floors-wall-off-the-exit)).
+- <a id="n6"></a>N6. The same seed gives a different floor. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n6-the-same-seed-gives-a-different-floor)).
 - <a id="n7"></a>N7. **A new run keeps the last run's level and gear (S).** Added 21 December 2026, from the survey.
   - Starting Arcade again after winning or dying only heals the player: a level 7 player with a
     sword starts floor 0 at level 7 with the sword.
