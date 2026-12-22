@@ -11,8 +11,6 @@ taken in. So save, then say so.
 **The game**
 - [Where it is played](ROADMAP.md#n1) (the game is being polished, your answer of 21 December 2026). Your choice:
   - The browser only, as in the jam, or also Windows and Steam?
-- [The draft order](ROADMAP.md#open-items) (16 items, ranked by Claude). Your choices:
-  - Is the order right, and does anything go? Nothing is built until you say.
 
 **Tier A**
 - [N6](ROADMAP.md#n6) (the seed). Your choice:

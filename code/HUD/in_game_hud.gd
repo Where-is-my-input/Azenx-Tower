@@ -8,7 +8,6 @@ extends Control
 @onready var pb_xp: ProgressBar = $CanvasLayer/topLeftHUD/pbXP
 @onready var pb_mana: ProgressBar = $CanvasLayer/topHUD/pbMana
 @onready var lbl_mana: Label = $CanvasLayer/topHUD/pbMana/lblMana
-@onready var tp_spell: TextureProgressBar = $CanvasLayer/downRightHUD/tpSpell
 const LBL_LOG = preload("res://code/HUD/lbl_log.tscn")
 @onready var top_right_hud: VBoxContainer = $CanvasLayer/topRightHUD
 @onready var lbl_current_lvl: Label = $CanvasLayer/topLeftHUD/hbLevel/lblCurrentLvl

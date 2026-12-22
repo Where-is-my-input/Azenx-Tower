@@ -57,11 +57,11 @@ func playTurn():
 func getHit(damage = 1):
 	hp -= damage
 	pb_hp.value = hp
-	animation_player.play("getHit")
 	Global.damageAnimLog.emit(0, damage, global_position)
 	Global.damageLog.emit("Cecilia was hit for " + str(damage) + " damage")
 	if hp <= 0:
 		queue_free()
 		get_parent().floorOver()
 		return true
+	animation_player.play("getHit")
 	return false

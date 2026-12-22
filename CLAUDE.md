@@ -33,15 +33,12 @@ game polished, not grown (21 December 2026): the queue is
 - Godot 4.8 (Steam build), not on PATH:
   `G:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe`.
   From Git Bash, use `"/g/SteamLibrary/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe"`.
-- The project is still marked 4.3. Opening or importing it on 4.8 may rewrite
-  files, so until N1 lands try things in a scratch copy (no `.git`, no
-  `.godot`).
+- The project is on 4.8 since 21 December 2026.
 - **Run Godot from bash only.** Godot started from PowerShell can pop
   blocking "Entry Point Not Found" dialogs on the desktop when a
   GDExtension's DLL fails to load.
 - **Always pass `--log-file <path under build/ or the scratchpad>`.** Without
-  it, runs push the developer's own logs out of user://logs. (`build/` isn't in
-  `.gitignore` yet: N1.)
+  it, runs push the developer's own logs out of user://logs.
 - Run `--headless --import` after adding or renaming a `class_name`.
 - A script error inside a `--script` coroutine never quits the process, so
   always run with a timeout.
