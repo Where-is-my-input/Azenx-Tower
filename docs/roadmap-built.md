@@ -217,4 +217,5 @@ Fixed with N8, since a run could not be played through without them:
   - ✅ **Built (21 December 2026).** `CREDITS.md` lists every third-party asset, its author, page and licence. The four `.tmp` files and the `.DS_Store` are gone and ignored.
     - The voice pack is CC0. "Approaching the Tower" and "Spell 4 (fire)" need the credit the game already gives.
     - **Not verified:** OpenGameArt's pages could not be opened, so its licences come from search results about them. The boss music's licence was not found.
+  - **Your answer (21 December 2026):** keep the boss music, "Highly Volcanic Stakes".
     - The unused files wait for your answer: N14a.

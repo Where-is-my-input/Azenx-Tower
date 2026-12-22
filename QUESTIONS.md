@@ -11,8 +11,6 @@ taken in. So save, then say so.
 **Tier A**
 
 **Tier B**
-- [N14](docs/roadmap-built.md#n14-a-tidy-repo-with-a-creditsmd) (the credits). Your choice:
-  - "Highly Volcanic Stakes", the boss music by EggsAndBakeyGJ: its licence was not found. Do you know it, or should the track be replaced?
 
 **Tier C**
 
