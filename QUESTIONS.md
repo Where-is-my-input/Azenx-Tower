@@ -31,6 +31,7 @@ taken in. So save, then say so.
   - "Highly Volcanic Stakes", the boss music by EggsAndBakeyGJ: its licence was not found. Do you know it, or should the track be replaced?
 - [Loose ends](ROADMAP.md#loose-ends) (the Endless boss). Your choice:
   - It is as strong on floor 30 as on floor 10. Should it grow with the floors, as the other enemies do?
+    - **Your answer (21 December 2026):** it should grow stronger
 
 **Tier C**
 
