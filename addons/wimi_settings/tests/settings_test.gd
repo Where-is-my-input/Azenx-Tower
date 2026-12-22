@@ -170,6 +170,20 @@ func test_swap_hands_the_other_action_the_old_input() -> void:
 	check_eq(settings.binding_label("wt_move_forward", PAD), "Left stick up / A / Cross", "the swapped input takes the clash's place")
 
 
+func test_swap_last_hands_the_old_input_only_to_an_action_left_with_none() -> void:
+	var settings := _make(WimiSettings.ConflictPolicy.SWAP_LAST)
+	settings.set_binding("wt_jump", PAD, _pad(JOY_BUTTON_DPAD_UP))
+	check_eq(settings.binding_label("wt_move_forward", PAD), "Left stick up", "an action with another input left just loses this one")
+	settings.set_binding("wt_jump", KB, WimiInputEvents.key(KEY_E))
+	check(InputMap.event_is_action(_pressed_key(KEY_SPACE), "wt_interact"), "one left with none gets the old input")
+	check(not InputMap.event_is_action(_pressed_key(KEY_E), "wt_interact"), "in place of the one it lost")
+	# W walks and drives: taking E for walking leaves W with driving, so interacting can't have it.
+	settings.set_binding("wt_interact", KB, WimiInputEvents.key(KEY_E))
+	settings.set_binding("wt_move_forward", KB, WimiInputEvents.key(KEY_E))
+	check(settings.get_binding("wt_interact", KB) == null, "an input another action still has is not handed over")
+	check(InputMap.event_is_action(_pressed_key(KEY_W), "wt_drive"), "which keeps it")
+
+
 func test_unbind_takes_the_input_away_from_the_other_action() -> void:
 	var settings := _make(WimiSettings.ConflictPolicy.UNBIND)
 	settings.set_binding("wt_jump", KB, WimiInputEvents.key(KEY_E))
@@ -678,6 +692,36 @@ func test_window_size_is_held_to_the_presets_and_round_trips() -> void:
 	check_eq(_with_sizes_and_languages().window_size, 0, "text is the first preset")
 
 
+func test_the_default_window_size_is_the_games_choice() -> void:
+	var made: Array[WimiSettings] = []
+	for index: int in [1, 9]:
+		var settings := WimiSettings.new()
+		settings.file_path = _path
+		settings.use_profile_arg = false
+		settings.save_on_quit = false
+		settings.manage_window = false
+		settings.audio_buses = PackedStringArray()
+		settings.window_sizes = [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
+		settings.default_window_size = index
+		add_node(settings)
+		made.append(settings)
+	var picky := made[0]
+	check_eq(picky.window_size, 1, "a player who never picked one has the game's own")
+	check_eq(made[1].window_size, 2, "held to the presets")
+	picky.set_window_size(0)
+	picky.reset_all()
+	check_eq(picky.window_size, 1, "a reset goes back to it")
+	picky.set_window_size(0)
+	picky.save()
+	check(picky.load_settings(), "saved and read")
+	check_eq(picky.window_size, 0, "the first preset picked on purpose is kept")
+	var config := WimiStorage.read_config(_path)
+	config.set_value("display", "window_size", 99)
+	WimiStorage.write_config(_path, config)
+	picky.load_settings()
+	check_eq(picky.window_size, 1, "a preset that is not there is the default")
+
+
 func test_without_presets_or_languages_nothing_about_them_is_saved() -> void:
 	var settings := _make()
 	settings.set_window_size(2)
@@ -824,3 +868,88 @@ func test_a_settings_file_that_was_cut_short_reads_the_backup() -> void:
 		file_again.store_string(whole)
 		file_again.close()
 		FileAccess.open(_path + ".bak", FileAccess.WRITE).store_buffer(good_backup)
+
+
+# --- Alt+Enter, reserved inputs and a broken file (from Delivery Desimulator's N15) ---
+
+func _alt_enter(key: Key = KEY_ENTER, alt: bool = true) -> InputEventKey:
+	var event := _pressed_key(key)
+	event.keycode = key
+	event.alt_pressed = alt
+	return event
+
+
+func test_alt_enter_goes_to_the_last_fullscreen_mode_and_back() -> void:
+	var settings := WimiSettings.new()
+	settings.file_path = _path
+	settings.use_profile_arg = false
+	settings.manage_window = false
+	settings.alt_enter_fullscreen = true
+	settings.audio_buses = PackedStringArray()
+	settings.bindable_groups = GROUPS
+	add_node(settings)
+	# A button with the focus would take the Enter for itself.
+	var button := Button.new()
+	var presses := [0]
+	button.pressed.connect(func() -> void: presses[0] += 1)
+	add_node(button)
+	button.grab_focus()
+	Input.parse_input_event(_alt_enter())
+	Input.flush_buffered_events()
+	check_eq(settings.window_mode, WimiSettings.WindowMode.BORDERLESS, "to fullscreen")
+	check_eq(WimiStorage.read_config(_path).get_value("display", "window_mode"), int(WimiSettings.WindowMode.BORDERLESS), "saved at once")
+	var up := _alt_enter()
+	up.pressed = false
+	Input.parse_input_event(up)
+	Input.parse_input_event(_alt_enter(KEY_KP_ENTER))
+	Input.flush_buffered_events()
+	check_eq(settings.window_mode, WimiSettings.WindowMode.WINDOWED, "the other Enter goes back")
+	check_eq(presses[0], 0, "the focused button was not pressed")
+	settings.set_window_mode(WimiSettings.WindowMode.FULLSCREEN)
+	settings._input(_alt_enter())
+	settings._input(_alt_enter())
+	check_eq(settings.window_mode, WimiSettings.WindowMode.FULLSCREEN, "back to the fullscreen mode used last")
+	settings._input(_alt_enter(KEY_ENTER, false))
+	var held := _alt_enter()
+	held.echo = true
+	settings._input(held)
+	check_eq(settings.window_mode, WimiSettings.WindowMode.FULLSCREEN, "Enter alone, or held down, does nothing")
+	settings.alt_enter_fullscreen = false
+	settings._input(_alt_enter())
+	check_eq(settings.window_mode, WimiSettings.WindowMode.FULLSCREEN, "nor does it when the game doesn't want it")
+
+
+func test_a_reserved_input_cannot_be_bound() -> void:
+	var settings := _make(WimiSettings.ConflictPolicy.SWAP)
+	settings.reserved_actions = ["wt_drive", "no_such_action"]
+	InputMap.action_erase_events("wt_drive")
+	InputMap.action_add_event("wt_drive", WimiInputEvents.key(KEY_UP))
+	InputMap.action_add_event("wt_drive", WimiInputEvents.pad_axis(JOY_AXIS_RIGHT_Y, -1.0))
+	check_eq(settings.reserved_by(_pressed_key(KEY_UP)), "wt_drive", "whose it is")
+	check_eq(settings.reserved_by(_pressed_key(KEY_DOWN)), "", "nobody's")
+	settings.set_binding("wt_jump", KB, _pressed_key(KEY_UP))
+	settings.set_binding("wt_jump", PAD, WimiInputEvents.pad_axis(JOY_AXIS_RIGHT_Y, -1.0))
+	check_eq(settings.binding_label("wt_jump", KB), "Space", "refused on the keyboard")
+	check(InputMap.event_is_action(_pad(JOY_BUTTON_A), "wt_jump"), "and on the pad")
+	check(InputMap.event_is_action(_pressed_key(KEY_UP), "wt_drive"), "the reserved action keeps it")
+	var printed := InputEventKey.new() # the way Godot's own ui_cancel has Esc
+	printed.keycode = KEY_ESCAPE
+	InputMap.action_add_event("wt_drive", printed)
+	settings.set_binding("wt_jump", KB, WimiInputEvents.key(KEY_ESCAPE))
+	check_eq(settings.binding_label("wt_jump", KB), "Space", "a key reserved by its name, not its place")
+	settings.set_binding("wt_jump", PAD, WimiInputEvents.pad_axis(JOY_AXIS_RIGHT_Y, 1.0))
+	check_eq(settings.binding_label("wt_jump", PAD), "Right stick down", "the stick's other way is free")
+
+
+func test_a_file_that_cannot_be_read_is_kept_beside_the_new_one() -> void:
+	var broken := "[audio]\n\nMaster=0.4\n[input\nbindings={{{".to_utf8_buffer()
+	FileAccess.open(_path, FileAccess.WRITE).store_buffer(broken)
+	var settings := _make()
+	check_eq(settings.get_volume("Master"), 1.0, "the shipped settings")
+	check_eq(FileAccess.get_file_as_bytes(_path + ".broken"), broken, "the file as it was, byte for byte")
+	check_eq(settings.save(), OK, "a save writes over the broken one")
+	check_eq(FileAccess.get_file_as_bytes(_path + ".broken"), broken, "and not over its copy")
+	WimiStorage.delete(_path + ".broken")
+	WimiStorage.delete(_path)
+	add_node(_old_layout())
+	check(not FileAccess.file_exists(_path + ".broken"), "no file, no copy")

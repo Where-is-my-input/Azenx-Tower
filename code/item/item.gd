@@ -1,15 +1,17 @@
 extends Node2D
 
-var player = null
-@export var itemType:Global.weaponType = Global.weaponType.AXE
+const AXE: PackedScene = preload("res://code/weapon/axe.tscn")
+const SWORD: PackedScene = preload("res://code/weapon/sword.tscn")
+
+@export var itemType: Global.weaponType = Global.weaponType.AXE
+@export var SPELL: PackedScene
+@export var BOMB: PackedScene
+
 @onready var as_item: AnimatedSprite2D = $asItem
 
-var weaponName = "Axe"
-
-const AXE = preload("res://code/weapon/axe.tscn")
-const SWORD = preload("res://code/weapon/sword.tscn")
-@export var SPELL:PackedScene
-@export var BOMB:PackedScene
+var weaponName: String = "Axe"
+## The player standing on it.
+var player: Node2D = null
 
 func _ready() -> void:
 	match itemType:
@@ -27,27 +29,21 @@ func _on_a_item_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		Global.manaLog.emit(tr("Press %s to pick up the %s") % [Settings.prompt("collect"), tr(weaponName)])
 		player = body
-		body.connect("collectItem", collect)
+		body.collectItem.connect(collect)
 
 func _on_a_item_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		player.disconnect("collectItem", collect)
+		body.collectItem.disconnect(collect)
 		player = null
 
-func collect():
-	var weapon = null
-	var spell = null
+func collect() -> void:
 	match itemType:
 		Global.weaponType.AXE:
-			weapon = AXE.instantiate()
+			player.equipWeapon(AXE.instantiate())
 		Global.weaponType.FIREBALL:
-			spell = SPELL
+			player.equipSpell(SPELL)
 		Global.weaponType.BOMB:
-			spell = BOMB
+			player.equipSpell(BOMB)
 		_:
-			weapon = SWORD.instantiate()
-	if weapon != null:
-		player.equipWeapon(weapon)
-	else:
-		player.equipSpell(spell)
+			player.equipWeapon(SWORD.instantiate())
 	queue_free()

@@ -1,7 +1,7 @@
 extends Control
 @onready var btn_arcade: Button = $BoxContainer/VBoxContainer/btnArcade
 @onready var txt_seed: LineEdit = $BoxContainer/VBoxContainer/txtSeed
-const CREDITS = preload("res://code/HUD/credits.tscn")
+const CREDITS: PackedScene = preload("res://code/HUD/credits.tscn")
 
 func _ready() -> void:
 	Global.soundTrack.playMainMenu()
@@ -11,7 +11,7 @@ func _ready() -> void:
 func start(mode: Global.gameMode) -> void:
 	Global.soundTrack.playRandom()
 	Global.startRun(mode)
-	get_tree().change_scene_to_file("res://code/debug/debug.tscn")
+	get_tree().change_scene_to_file("res://code/world/floor.tscn")
 
 func _on_btn_arcade_pressed() -> void:
 	start(Global.gameMode.ARCADE)

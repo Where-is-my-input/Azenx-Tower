@@ -1,53 +1,42 @@
 extends CharacterBody2D
 
-enum attacks { FIREHELL, BOMBSHELLING, ONEHUNDREDSWINGS}
+enum attacks { FIREHELL, BOMBSHELLING, ONEHUNDREDSWINGS }
+
 @onready var as_boss: AnimatedSprite2D = $asBoss
 @onready var pb_hp: ProgressBar = $pbHp
 @onready var animation_player: AnimationPlayer = $"../AnimationPlayer"
 
-@export var xp = 50
-@export var maxHP = 50
-@export var atk = 5
-var hp = maxHP
+@export var xp: int = 50
+@export var maxHP: int = 50
+@export var atk: int = 5
 
-var turnsStandBy = 2
-
-var odds:Array = [3, 6, 9]
-var nextAttack:attacks = attacks.FIREHELL
-
-var attacking = false
-
-## Grows as the other enemies do (debug.gd), counted from floor 10, whose boss
-## is the one Arcade is won by.
-func levelScale() -> void:
-	var growth: int = roundi(maxf(0.0, enemyLevel(Global.floor) - enemyLevel(10)))
-	atk += growth
-	maxHP += growth * 2
-	hp = maxHP
-	xp += roundi(sqrt(xp) * growth)
-
-func enemyLevel(number: int) -> float:
-	return number - sqrt(number) * 2 + 1
+var hp: int = maxHP
+var turnsStandBy: int = 2
+var nextAttack: attacks = attacks.FIREHELL
+var attacking: bool = false
 
 func _ready() -> void:
 	levelScale()
 	pb_hp.max_value = maxHP
 	pb_hp.value = hp
-	Global.connect("nextTurn", playTurn)
+	Global.nextTurn.connect(playTurn)
 	prepareAttack()
 	as_boss.play("down")
 
-func prepareAttack():
-	if attacking: return
-	var nextMove = randi_range(1,9)
-	if nextMove <= odds[0]:
-		nextAttack = attacks.FIREHELL
-	elif nextMove <= odds[1]:
-		nextAttack = attacks.BOMBSHELLING
-	elif nextMove <= odds[2]:
-		nextAttack = attacks.ONEHUNDREDSWINGS
+## Grows as the other enemies do (floor.gd), counted from floor 10, whose boss
+## is the one Arcade is won by.
+func levelScale() -> void:
+	var growth: int = roundi(maxf(0.0, Global.enemyLevel(Global.floor) - Global.enemyLevel(10)))
+	atk += growth
+	maxHP += growth * 2
+	hp = maxHP
+	xp += roundi(sqrt(xp) * growth)
 
-func playTurn():
+func prepareAttack() -> void:
+	if attacking: return
+	nextAttack = randi_range(0, 2) as attacks
+
+func playTurn() -> void:
 	turnsStandBy -= 1
 	Global.enemyTurn.emit()
 	if turnsStandBy > 0: return
@@ -61,11 +50,13 @@ func playTurn():
 			get_parent().oneHundredSwings()
 	turnsStandBy = 2
 
-func getHit(damage = 1):
+## True when it was the last hit.
+func getHit(damage: int = 1) -> bool:
+	if hp <= 0: return false
 	hp -= damage
 	pb_hp.value = hp
-	Global.damageAnimLog.emit(0, damage, global_position)
-	Global.damageLog.emit("Cecilia was hit for " + str(damage) + " damage")
+	Global.damageAnimLog.emit(Global.logType.DAMAGE, str(damage), global_position)
+	Global.damageLog.emit(tr("%s was hit for %d damage") % ["Cecilia", damage])
 	if hp <= 0:
 		queue_free()
 		get_parent().floorOver()

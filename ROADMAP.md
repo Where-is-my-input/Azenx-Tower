@@ -37,7 +37,7 @@ Fixes and improvements come first; new features come last.
 **Claiming.** Before starting an item, add `(being built: <name>)` to its line under **Open
 items**, commit and push. Skip items already marked.
 
-**The version** (project.godot's `application/config/version`, not set yet: N1 adds it) goes up
+**The version** (project.godot's `application/config/version`) goes up
 with every landing on main: a new feature raises the middle number and sets the last to 0
 (0.1.48 → 0.2.0); a fix or a small change raises the last (0.2.0 → 0.2.1). Docs-only and
 test-only changes don't bump.
@@ -58,14 +58,14 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 **Tier A**
 
 **Tier B**
+- N19 (S) - a smaller browser build (needs an export, so not while the PC is busy)
 
 **Tier C**
 
 **Tier D**
 
 **Tier E**
-- N15 (M) - text ready for translation, typed code
-- N16 (L) - the turn rules in a model of their own (after N15)
+- N16 (L) - the turn rules in a model of their own
 
 #### Added, by date
 
@@ -99,6 +99,12 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 
 - <a id="n17"></a>N17. **The Endless boss grows with the floors.** ✅ Built (21 December 2026), [notes](docs/roadmap-built.md#n17-the-endless-boss-grows-with-the-floors).
 
+- <a id="n18"></a>N18. What the review found. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n18-what-the-review-found)).
+- <a id="n19"></a>N19. **A smaller browser build (S).** Added 22 December 2026, from the review.
+  - The export ships everything: the tests, the modules' tests and demos, and 9 MB of voices the game never plays.
+  - Leave those out in `export_presets.cfg`, then export and play a floor in the browser.
+  - **Done when:** the exported game runs without them.
+
 #### C. Bigger improvements
 None for now: N15 and N16 moved to E with your answer.
 
@@ -106,12 +112,7 @@ None for now: N15 and N16 moved to E with your answer.
 None: the game is being polished, not grown. Any feature is yours to add.
 
 #### E. Lower priority for now
-- <a id="n15"></a>N15. **Text ready for translation, typed code (M, after N8).** Added 21 December 2026, from the survey.
-  - The text built in code is fixed English. Pass it through `tr()`, in one file per language.
-  - Type the scripts, and remove the code that is commented out or never reached.
-  - Give the floor scene a name that isn't `debug`.
-  - **Done when:** no player-facing text skips `tr()`, and the scripts compile with untyped code
-    treated as an error.
+- <a id="n15"></a>N15. Text ready for translation, typed code. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n15-text-ready-for-translation-typed-code)).
 - <a id="n16"></a>N16. **The turn rules in a model of their own (L, after N2, N15).** Added 21 December 2026, from the survey.
   - Turns run on physics overlaps and short waits, so what happens in a turn can depend on the
     frame rate and is hard to test. A model on the grid would decide moves, hits, spells and
@@ -123,8 +124,7 @@ None: the game is being polished, not grown. Any feature is yours to add.
 ### Loose ends
 Found in the survey, not ranked.
 
-- Two directions held together aim diagonally but walk only sideways, and a fireball's picture
-  points the wrong way on some diagonals. Read in the code, not played.
+- Two directions held together aim diagonally but walk only sideways. Read in the code, not played.
 - The Web export was not tried on 4.8.
 
 ## Later

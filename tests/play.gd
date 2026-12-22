@@ -14,7 +14,7 @@ static func open_floor(suite: WimiNodeTestCase, number: int) -> Node:
 		Global.player.queue_free()
 	Global.instantiatePlayer()
 	Global.floor = number
-	return await enter(suite, Global.floorScene(number) if number > 0 else "res://code/debug/debug.tscn")
+	return await enter(suite, Global.floorScene(number) if number > 0 else "res://code/world/floor.tscn")
 
 
 static func enter(suite: WimiNodeTestCase, path: String) -> Node:

@@ -1,137 +1,121 @@
 extends CharacterBody2D
 
-const SPEED = 64
+const SPEED: float = 64.0
+
 @onready var animation_player: AnimationPlayer = $"../AnimationPlayer"
 @onready var spr_enemy: Sprite2D = $sprEnemy
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
 @onready var pb_hp: ProgressBar = $pbHP
 
-@export var hp = 25
-@export var atk = 1
-@export var level:int = 1
-@export var enemyType:Global.enemyType = Global.enemyType.CHUPA_CU
-@export var xp = 10
-@export var enemyName = "Zombie"
+@export var hp: int = 25
+@export var atk: int = 1
+@export var level: int = 1
+@export var enemyType: Global.enemyType = Global.enemyType.CHUPA_CU
+@export var xp: int = 10
+@export var enemyName: String = "Zombie"
+@export var spell: PackedScene
 
-@export var spell:PackedScene
-
-var facing = 1
-var pos
-var previousPosition
-
-var attackTurn = false
-
-var target = null
-var goTo = null
+var facing: int = 1
+var previousPosition: Vector2 = Vector2.ZERO
+var attackTurn: bool = false
+## Who is close enough to hit, and who is seen and walked to.
+var target: Node2D = null
+var goTo: Node2D = null
 
 func _ready() -> void:
 	pb_hp.max_value = hp
 	pb_hp.value = hp
-	#Global.connect("nextTurn", playTurn)
-	pos = global_position
 	previousPosition = global_position
 	spr_enemy.visible = true
-	#levelScale()
 
-func levelScale():
-	atk = atk + level
-	hp = hp + (level * 2)
-	xp = xp + sqrt(xp) * level
+func levelScale() -> void:
+	atk += level
+	hp += level * 2
+	xp += int(sqrt(xp) * level)
 
-func playTurn():
-	#await get_tree().create_timer(0.07).timeout
+func playTurn() -> void:
 	if attackTurn:
 		attack()
-	else:
-		var moveTo = Vector2(randi_range(-1,1), randi_range(-1,1))
-		if goTo != null:
-			navigation_agent_2d.target_position = goTo.global_position
-			var targetPosition = navigation_agent_2d.get_next_path_position()
-			var x
-			var y
-			moveTo = Vector2(evaluateCoordinate(targetPosition.x, global_position.x), evaluateCoordinate(targetPosition.y, global_position.y))
-			#moveTo = to_local(navigation_agent_2d.get_next_path_position().normalized())
-		move(moveTo)
+		return
+	var moveTo: Vector2 = Vector2(randi_range(-1, 1), randi_range(-1, 1))
+	if goTo != null:
+		navigation_agent_2d.target_position = goTo.global_position
+		moveTo = towards(navigation_agent_2d.get_next_path_position())
+	move(moveTo)
 
-func evaluateCoordinate(t, v):
-	if t > v:
-		return 1
-	elif t < v:
-		return -1
-	return 0
+## One step at most on each axis.
+func towards(there: Vector2) -> Vector2:
+	return (there - global_position).sign()
 
-func attack():
-	if target != null:
-		if enemyType == Global.enemyType.GOBLIN:
-			var newSpell = spell.instantiate()
-			#var x = 1 if target.global_position.x > global_position.x elif target.global_position.x > global_position.x -1 else 0
-			var x = evaluateCoordinate(target.global_position.x, global_position.x)
-			if x != facing: flip(x)
-			newSpell.direction = Vector2(x, evaluateCoordinate(target.global_position.y, global_position.y))
-			newSpell.damage = atk
-			add_child(newSpell)
-			#newSpell.scale.x *= facing
-		else:
-			target.getHit(atk + randi_range(0, sqrt(atk)))
-			if target == null: return
-			match Vector2(evaluateCoordinate(target.global_position.x, global_position.x), evaluateCoordinate(target.global_position.y, global_position.y)):
-				Vector2(1,0):
-					animation_player.play("attack")
-				Vector2(-1,0):
-					animation_player.play("attackLeft")
-				Vector2(0,1):
-					animation_player.play("attackDown")
-				Vector2(0,-1):
-					animation_player.play("attackUp")
+func attack() -> void:
+	if target == null: return
+	var side: Vector2 = towards(target.global_position)
+	if enemyType == Global.enemyType.GOBLIN:
+		if side.x != 0:
+			side.y = 0
+			if int(side.x) != facing: flip(int(side.x))
+		var newSpell: Node2D = spell.instantiate()
+		newSpell.direction = side
+		newSpell.damage = atk
+		add_child(newSpell)
+		return
+	target.getHit(atk + randi_range(0, int(sqrt(atk))))
+	match side:
+		Vector2.RIGHT:
+			animation_player.play("attack")
+		Vector2.LEFT:
+			animation_player.play("attackLeft")
+		Vector2.DOWN:
+			animation_player.play("attackDown")
+		Vector2.UP:
+			animation_player.play("attackUp")
 
-func flip(v = -1):
+func flip(v: int = -1) -> void:
 	spr_enemy.scale.x *= -1
 	facing = v
 
-func move(direction):
+func move(direction: Vector2) -> void:
 	if direction:
-		pos = global_position
 		previousPosition = global_position
-		
 		if direction.x != 0:
-			if direction.x != facing:
-				flip(direction.x)
+			if int(direction.x) != facing:
+				flip(int(direction.x))
 			position.x += SPEED * direction.x
 		else:
 			position.y += SPEED * direction.y
 	else:
-		velocity = Vector2(0,0)
+		velocity = Vector2.ZERO
 	if move_and_slide():
 		global_position = previousPosition
 		if direction.x != 0:
 			move(Vector2(0, direction.y))
 			global_position = snapped(global_position, Vector2(32, 32))
-	if snapped(pos, Vector2(1,1)) != snapped(global_position, Vector2(1,1)):
-		pos = global_position
 
-func getHit(damage:int = 1):
+## True when it was the last hit.
+func getHit(damage: int = 1) -> bool:
+	if hp <= 0: return false
 	hp -= damage
 	pb_hp.value = hp
 	animation_player.play("getHit")
-	Global.damageAnimLog.emit(0, damage, global_position)
-	Global.damageLog.emit(enemyName + " was hit for " + str(damage) + " damage")
+	Global.damageAnimLog.emit(Global.logType.DAMAGE, str(damage), global_position)
+	Global.damageLog.emit(tr("%s was hit for %d damage") % [tr(enemyName), damage])
 	if hp <= 0:
 		queue_free()
 		return true
 	return false
 
 func _on_detection_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player"): 
+	if body.is_in_group("Player"):
 		attackTurn = true
 		target = body
 
 func _on_detection_body_exited(body: Node2D) -> void:
-	if body.is_in_group("Player"): 
+	if body.is_in_group("Player"):
 		attackTurn = false
 		target = null
 
 func _on_detect_player_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player"): 
+	if body.is_in_group("Player"):
 		goTo = body
 
 func _on_detect_player_body_exited(body: Node2D) -> void:

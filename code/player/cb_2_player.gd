@@ -1,90 +1,76 @@
 extends CharacterBody2D
 
+signal dead
+signal collectItem
+
+const SPEED: float = 64.0
+const CORNER: Vector2 = Vector2(32, 32)
+
 @onready var animation_player: AnimationPlayer = $"../AnimationPlayer"
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var aim: ColorRect = $aim
 @onready var asp_attack: AudioStreamPlayer2D = $aspAttack
 @onready var asp_spell: AudioStreamPlayer2D = $aspSpell
 @onready var asp_level_up: AudioStreamPlayer2D = $aspLevelUp
-
-signal dead
-signal collectItem
-
-const SPEED = 64.0
-const JUMP_VELOCITY = -400.0
-@onready var tmr_movement_cooldown = $"../tmrMovement"
-#@onready var audio_move: AudioStreamPlayer2D = $audioMove
-#@onready var audio_death: AudioStreamPlayer2D = $audioDeath
+@onready var tmr_movement_cooldown: Timer = $"../tmrMovement"
 @onready var as_player: AnimatedSprite2D = $asPlayer
 
-@export var spell:PackedScene
-@export var weapon:Node2D
-@export var hp:int = 25
-@export var maxHP:int = 25
-@export var level:int = 1
-@export var atk:int = 2
-@export var mana:int = 50
-@export var maxMana:int = 50
+@export var spell: PackedScene
+@export var weapon: Node2D
+@export var hp: int = 25
+@export var maxHP: int = 25
+@export var level: int = 1
+@export var atk: int = 2
+@export var mana: int = 50
+@export var maxMana: int = 50
 
-var xp:int = 0
-var xpNeeded:int = level + ((25 + level) * level) + sqrt(level)
-var teleportCooldown = 0
-var teleportRange = 2
-var blockMovement = false
+var xp: int = 0
+var xpNeeded: int = 0
+var teleportCooldown: int = 0
+var teleportRange: int = 2
+## True from the player's action until the enemies have acted.
+var blockMovement: bool = false
+var pos: Vector2 = Vector2.ZERO
+var previousPosition: Vector2 = Vector2.ZERO
+var direction: Vector2 = Vector2.ZERO
+var dirLooking: Vector2 = Vector2.UP
 
-# Get the gravity from the project settings to be synced with RigidBody nodes.
-var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
-var move = false
-var pos = global_position
-var previousPosition = global_position
-
-var direction = Vector2(0,0)
-var dirLooking = Vector2(0,-1)
-
-func _ready():
+func _ready() -> void:
 	calculateXpNeeded()
 	weapon.global_position.x += 64
-	#Global.connect("topdownFinished", finished)
 	pos = global_position
+	previousPosition = global_position
 	Global.updateHUD.emit(self)
-	Global.connect("nextTurn", nextTurn)
-	Global.connect("limitCamera", limitCamera)
-	Global.connect("enemyTurn", startTurn)
+	Global.nextTurn.connect(nextTurn)
+	Global.limitCamera.connect(limitCamera)
+	Global.enemyTurn.connect(startTurn)
 	Global.updateHUDLevel.emit(self)
 	Global.updateHUDxp.emit(self)
 	if testOutsideBoundaries():
-		global_position = Vector2(32, 32)
+		global_position = CORNER
 
-func limitCamera(limitLeft, limitRight, limitTop, limitBottom):
+func limitCamera(limitLeft: int, limitRight: int, limitTop: int, limitBottom: int) -> void:
 	camera_2d.limit_left = limitLeft if limitRight != 0 else -10000000
 	camera_2d.limit_right = limitRight if limitRight != 0 else 10000000
 	camera_2d.limit_top = limitTop if limitBottom != 0 else -10000000
 	camera_2d.limit_bottom = limitBottom if limitBottom != 0 else 10000000
 
-func startTurn():
+func startTurn() -> void:
 	blockMovement = false
 
-func nextTurn():
+func nextTurn() -> void:
 	teleportCooldown -= 1
 
-func passiveManaRegen():
-	regenMana(level + sqrt(level))
+func passiveManaRegen() -> void:
+	regenMana(int(level + sqrt(level)))
 
-func finished(value):
-	#set_script(null)
-	queue_free()
-
-func _physics_process(delta):
+func _physics_process(_delta: float) -> void:
 	direction = steer(Input.get_axis("left", "right"), Input.get_axis("up", "down"))
 	if direction && tmr_movement_cooldown.is_stopped() && !blockMovement:
-		if direction == dirLooking:
-			move = true
-		else:
-			move = false
 		pos = global_position
 		previousPosition = global_position
-		
-		if move:
+		# The first press only turns.
+		if direction == dirLooking:
 			if direction.x != 0:
 				position.x += SPEED * direction.x
 			else:
@@ -92,39 +78,26 @@ func _physics_process(delta):
 		tmr_movement_cooldown.start(0.25)
 		dirLooking = direction
 	else:
-		velocity = Vector2(0,0)
+		velocity = Vector2.ZERO
 		if direction:
 			dirLooking = direction
-	#if move:
 	if move_and_slide() || testOutsideBoundaries():
 		if testOutsideBoundaries():
-			global_position = Vector2(32, 32)
+			global_position = CORNER
 			return
-		if !Global.godMode:
-			#if global_position == previousPosition:
-				#position.x += SPEED * 1
-				#position.y += SPEED * 1
-				#move_and_slide()
-			if global_position != previousPosition: 
-				global_position = previousPosition
-				blockMovement = false
-				if dirLooking:
-					flip()
-				if move_and_slide():
-					global_position = Vector2(32, 32) #+ Vector2(64, 64)
+		if !Global.godMode && global_position != previousPosition:
+			global_position = previousPosition
+			blockMovement = false
+			flip()
+			if move_and_slide():
+				global_position = CORNER
 	else:
 		playAnimation(dirLooking)
-		if dirLooking:
-			flip()
-		#if direction != Vector2(0,0): weapon.global_position = (direction * Vector2(64, 64)) + global_position
-		#if direction != Vector2(0,0) && !tmr_movement_cooldown.is_stopped(): Global.nextTurn.emit()
-	if snapped(pos, Vector2(1,1)) != snapped(global_position, Vector2(1,1)):
+		flip()
+	if pos.round() != global_position.round():
 		blockMovement = true
 		Global.nextTurn.emit()
-		#move = false
 		pos = global_position
-		#audio_move.play()
-		#swap = false
 
 ## Whole steps only: keys and the d-pad may hold two directions, a stick goes
 ## where it leans most.
@@ -133,30 +106,24 @@ static func steer(x: float, y: float) -> Vector2:
 	if x == 0.0 && y == 0.0: return Vector2.ZERO
 	return Vector2(signf(x), 0) if absf(x) >= absf(y) else Vector2(0, signf(y))
 
-func flip():
-	aim.global_position = global_position + (Vector2(64, 64) * teleportRange ) * dirLooking
-	weapon.global_position = (dirLooking * Vector2(64, 64)) + global_position
+func flip() -> void:
+	aim.global_position = global_position + SPEED * teleportRange * dirLooking
+	weapon.global_position = global_position + SPEED * dirLooking
 	weapon.flip(dirLooking)
 
-#func die():
-	#audio_death.play()
-	#Global.restart.emit()
-
-func playAnimation(direction):
-	match direction:
-		Vector2(0,1):
+func playAnimation(towards: Vector2) -> void:
+	match towards:
+		Vector2.DOWN:
 			as_player.play("down")
-		Vector2(0,-1):
+		Vector2.UP:
 			as_player.play("up")
-		Vector2(1,0):
+		Vector2.RIGHT:
 			as_player.play("right")
-		Vector2(-1,0):
+		Vector2.LEFT:
 			as_player.play("left")
 
-func testOutsideBoundaries():
-	if position.x > camera_2d.limit_right || position.x < camera_2d.limit_left || position.y > camera_2d.limit_bottom || position.y < camera_2d.limit_top:
-		return true
-	return false
+func testOutsideBoundaries() -> bool:
+	return Global.mapArea.has_area() && !Global.mapArea.has_point(position)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack") && tmr_movement_cooldown.is_stopped() && !blockMovement:
@@ -165,66 +132,74 @@ func _input(event: InputEvent) -> void:
 		asp_attack.play()
 		tmr_movement_cooldown.start(0.15)
 	elif event.is_action_pressed("teleport") && !blockMovement:
-		if testOutsideBoundaries():
-			global_position = Vector2(32, 32)
-		var manaRequired:int = (maxMana * 0.05) * (teleportRange - 1)
-		if teleportCooldown <= 0 && mana >= manaRequired:
-			previousPosition = global_position
-			position += dirLooking * (SPEED * teleportRange)
-			if move_and_slide() || testOutsideBoundaries():
-				Global.manaLog.emit("Path obstructed")
-				global_position = previousPosition
-				blockMovement = false
-			else:
-				Global.teleported.emit()
-				blockMovement = true
-				teleportCooldown = 5
-				useMana(manaRequired)
-				teleportRange = 2
-				Global.updateHUD.emit(self)
-				tmr_movement_cooldown.start(0.25)
-		elif mana < manaRequired:
-			Global.manaLog.emit("Not enough mana")
-			Global.manaLog.emit(str(manaRequired) + " required")
-		else:
-			Global.manaLog.emit("Teleport is in cooldown")
-			Global.manaLog.emit(str(teleportCooldown) + " turns left")
+		teleport()
 	elif event.is_action_pressed("spell") && !blockMovement && spell != null:
-		var manaRequired:int = maxMana * 0.25
-		if mana >= manaRequired:
-			asp_spell.play()
-			blockMovement = true
-			var usedSpell = spell.instantiate()
-			usedSpell.direction = dirLooking
-			usedSpell.manaDamage = mana
-			useMana(manaRequired)
-			add_child(usedSpell)
-			Global.updateHUD.emit(self)
-		else:
-			Global.manaLog.emit("Not enough mana")
-			Global.manaLog.emit(str(manaRequired) + " required")
-	elif event.is_action_pressed("collect"):
+		cast()
+	elif event.is_action_pressed("collect") && !blockMovement:
+		# Not in the middle of a swing: the turn ends with the weapon in hand.
 		collectItem.emit()
 	if event.is_action_pressed("tpRangeUp"):
-		teleportRange -= 1
-		if teleportRange < 2:
-			teleportRange = 2
+		teleportRange = maxi(2, teleportRange - 1)
 	elif event.is_action_pressed("tpRangeDown"):
-		teleportRange += 1
-		if teleportRange > 8 || mana < (maxMana * 0.05) * (teleportRange - 1):
-			teleportRange -= 1
+		if teleportRange < 8 && mana >= teleportMana(teleportRange + 1):
+			teleportRange += 1
 
-func spellFinished():
-	#blockMovement = false
+func teleportMana(tiles: int) -> int:
+	return int(maxMana * 0.05 * (tiles - 1))
+
+func teleport() -> void:
+	if testOutsideBoundaries():
+		global_position = CORNER
+	var manaRequired: int = teleportMana(teleportRange)
+	# The shortest one takes what is left, so nobody is walled in for good.
+	if teleportRange == 2: manaRequired = mini(manaRequired, mana)
+	if mana < manaRequired:
+		notEnoughMana(manaRequired)
+	elif teleportCooldown > 0:
+		Global.manaLog.emit(tr("Teleport is in cooldown"))
+		Global.manaLog.emit(tr("%d turns left") % teleportCooldown)
+	else:
+		previousPosition = global_position
+		position += dirLooking * (SPEED * teleportRange)
+		if move_and_slide() || testOutsideBoundaries():
+			Global.manaLog.emit(tr("Path obstructed"))
+			global_position = previousPosition
+			blockMovement = false
+		else:
+			Global.teleported.emit()
+			blockMovement = true
+			teleportCooldown = 5
+			useMana(manaRequired)
+			teleportRange = 2
+			Global.updateHUD.emit(self)
+			tmr_movement_cooldown.start(0.25)
+
+func cast() -> void:
+	var manaRequired: int = int(maxMana * 0.25)
+	if mana < manaRequired:
+		notEnoughMana(manaRequired)
+		return
+	asp_spell.play()
+	blockMovement = true
+	var usedSpell: Node2D = spell.instantiate()
+	usedSpell.direction = dirLooking
+	usedSpell.manaDamage = mana
+	useMana(manaRequired)
+	add_child(usedSpell)
+	Global.updateHUD.emit(self)
+
+func notEnoughMana(required: int) -> void:
+	Global.manaLog.emit(tr("Not enough mana"))
+	Global.manaLog.emit(tr("%d required") % required)
+
+func spellFinished() -> void:
 	Global.nextTurn.emit()
 
-#func _on_tmr_movement_timeout() -> void:
-	#as_player.stop()
-func getHit(damage:int = 1):
+func getHit(damage: int = 1) -> void:
 	if hp <= 0: return
 	if !Global.godMode: hp -= damage
-	Global.damageLog.emit("You were hit for " + str(damage) + " damage")
-	Global.damageAnimLog.emit(0, damage, global_position)
+	Global.damageLog.emit(tr("You were hit for %d damage") % damage)
+	Global.damageAnimLog.emit(Global.logType.DAMAGE, str(damage), global_position)
 	Global.updateHUD.emit(self)
 	animation_player.play("getHit")
 	if hp <= 0:
@@ -237,82 +212,76 @@ func die() -> void:
 	get_parent().dead()
 	dead.emit()
 
-func leaveFloor():
+func leaveFloor() -> void:
 	get_parent().process_mode = Node.PROCESS_MODE_DISABLED
 	get_parent().get_parent().remove_child(get_parent())
 	Global.player = get_parent()
 
-func heal(v:int = 1):
-	if hp < maxHP: 
-		Global.damageLog.emit("Healed for " + str(v) + " HP")
-		Global.damageAnimLog.emit(1, v, global_position)
-	hp += v
+func heal(v: int = 1) -> void:
+	if hp < maxHP:
+		Global.damageLog.emit(tr("Healed for %d HP") % v)
+		Global.damageAnimLog.emit(Global.logType.HEAL, str(v), global_position)
+	hp = mini(hp + v, maxHP)
 	Global.updateHUD.emit(self)
-	if hp > maxHP:
-		hp = maxHP
 
-func getXP(v:int = 1):
+func getXP(v: int = 1) -> void:
 	xp += v
-	Global.damageLog.emit("Gained " + str(v) + " XP")
+	Global.damageLog.emit(tr("Gained %d XP") % v)
 	Global.updateHUDxp.emit(self)
-	Global.damageAnimLog.emit(4, str(v) + " xp", global_position)
+	Global.damageAnimLog.emit(Global.logType.XP, tr("%d xp") % v, global_position)
 	levelUp()
 
-func calculateXpNeeded():
-	xpNeeded = level + ((25 + level) * level) + sqrt(level)
+func calculateXpNeeded() -> void:
+	xpNeeded = int(level + ((25 + level) * level) + sqrt(level))
 
-func levelUp():
-	if xp >= xpNeeded:
+func levelUp() -> void:
+	while xp >= xpNeeded:
 		asp_level_up.play()
 		level += 1
-		Global.damageLog.emit("Leveled up to level " + str(level))
-		Global.damageAnimLog.emit(2, "Level up!", global_position)
+		Global.damageLog.emit(tr("Leveled up to level %d") % level)
+		Global.damageAnimLog.emit(Global.logType.LEVEL_UP, tr("Level up!"), global_position)
 		xp -= xpNeeded
 		calculateXpNeeded()
 		scaleStats()
 		Global.updateHUDLevel.emit(self)
 		Global.updateHUD.emit(self)
-		levelUp()
 
-func useMana(v:int = 1):
+func useMana(v: int = 1) -> void:
 	mana -= v
-	Global.damageAnimLog.emit(3, -v, global_position)
-	Global.damageLog.emit(str(-v) + " mana used")
+	Global.damageAnimLog.emit(Global.logType.MANA, str(-v), global_position)
+	Global.damageLog.emit(tr("%d mana used") % v)
 
-func regenMana(v:int = 1):
+func regenMana(v: int = 1) -> void:
 	if mana < maxMana:
-		Global.damageLog.emit(str(v) + " mana regenerated")
-		Global.damageAnimLog.emit(3, v, global_position)
-	mana += v
-	if mana > maxMana:
-		mana = maxMana
+		Global.damageLog.emit(tr("%d mana regenerated") % v)
+		Global.damageAnimLog.emit(Global.logType.MANA, str(v), global_position)
+	mana = mini(mana + v, maxMana)
 	Global.updateHUD.emit(self)
 
-func scaleStats():
-	maxHP = maxHP + level + 2
-	maxMana = maxMana + level + sqrt(level)
+func scaleStats() -> void:
+	maxHP += level + 2
+	maxMana = int(maxMana + level + sqrt(level))
 	heal(maxHP / 2)
-	atk = atk + 1
+	atk += 1
 
-func equipWeapon(w):
-	if weapon.weaponType == Global.weaponType.AXE:
-		Global.spawnItem.emit(global_position, 1)
-	elif weapon.weaponType == Global.weaponType.SWORD:
-		Global.spawnItem.emit(global_position, 0)
+func equipWeapon(w: Node2D) -> void:
+	if weapon.weaponType != Global.weaponType.HANDS:
+		Global.dropItem.emit(global_position, weapon.weaponType)
 	weapon.queue_free()
 	weapon = w
 	add_child(weapon)
 	Global.updateHUDResources.emit(self)
 
-func equipSpell(s):
-	if spell != null: Global.spawnItem.emit(global_position, 4 if spell.resource_path == "res://code/spell/bomb.tscn" else 3)
+func equipSpell(s: PackedScene) -> void:
+	if spell != null:
+		var isBomb: bool = spell.resource_path == "res://code/spell/bomb.tscn"
+		Global.dropItem.emit(global_position, Global.weaponType.BOMB if isBomb else Global.weaponType.FIREBALL)
 	spell = s
 	Global.updateHUDResources.emit(self)
 
 func _on_turn_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemy"):
 		body.add_to_group("PlayTurn")
-
 
 func _on_turn_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Enemy"):

@@ -73,12 +73,6 @@ offset_bottom = 23.0
 text = "100"
 horizontal_alignment = 1
 
-[node name="doorCoordinates" type="Label" parent="CanvasLayer/topHUD"]
-visible = false
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "Door:"
-
 [node name="pbMana" type="ProgressBar" parent="CanvasLayer/topHUD"]
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_8xoo2")

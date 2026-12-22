@@ -16,7 +16,7 @@ extends Node
 ##   effect...), each in the file section its definition names;
 ## - input: rebinding of chosen InputMap actions in a keyboard/mouse column and
 ##   a pad column, with conflict handling, per-group stick deadzones, and reset
-##   to the shipped layout.
+##   to the shipped layout; inputs the game keeps for itself can be reserved.
 ##
 ## Bindings go straight into the InputMap, so every is_action_pressed() in the
 ## game follows them without knowing this node exists.
@@ -66,8 +66,11 @@ signal display_trial_ended(result: int)
 enum WindowMode { WINDOWED, BORDERLESS, FULLSCREEN }
 ## What set_binding() does to other actions that already use the new input:
 ## ALLOW keeps both, SWAP hands them the changed action's previous input,
-## UNBIND removes it from them.
-enum ConflictPolicy { ALLOW, SWAP, UNBIND }
+## UNBIND removes it from them. SWAP_LAST takes it from them like UNBIND, and
+## hands over the previous input only to an action left with nothing in that
+## column, and only when no other action it clashes with has that input: for
+## actions with several inputs (Enter and Space) and overlapping contexts.
+enum ConflictPolicy { ALLOW, SWAP, UNBIND, SWAP_LAST }
 ## How a display trial ended: the player kept the change, took it back, or the
 ## countdown ran out and it was taken back.
 enum TrialResult { KEPT, REVERTED, TIMED_OUT }
@@ -104,6 +107,10 @@ const SLOT_KEYS := {WimiInputEvents.Slot.KEYBOARD: "keyboard", WimiInputEvents.S
 ## `<file_path><old_file_suffix>` (".2", ".3"... after it when an older copy
 ## with other contents is already there). Empty: no copy.
 @export var old_file_suffix := ".old"
+## Where a file that nothing can be read from (and no backup stands in for) is
+## kept before the next save writes over it: `<file_path><broken_file_suffix>`,
+## numbered like the old copies. Empty: no copy.
+@export var broken_file_suffix := ".broken"
 ## A run started with a main script (`-s` / `--script`: test runners, tools,
 ## previews; see is_script_run()) is not the player's game: with this on it
 ## never reads or writes `file_path` but a file of its own beside it,
@@ -127,6 +134,9 @@ const SLOT_KEYS := {WimiInputEvents.Slot.KEYBOARD: "keyboard", WimiInputEvents.S
 ## Apply display settings to the window. Off for dedicated servers; always
 ## skipped when headless.
 @export var manage_window := true
+## Alt+Enter, anywhere in the game and paused or not, switches between a window
+## and fullscreen, and saves (see toggle_fullscreen()).
+@export var alt_enter_fullscreen := false
 ## Frame caps offered by menus; 0 means unlimited.
 @export var fps_choices: PackedInt32Array = [0, 30, 60, 120, 144, 240]
 ## The lowest 3D render scale allowed.
@@ -137,6 +147,9 @@ const SLOT_KEYS := {WimiInputEvents.Slot.KEYBOARD: "keyboard", WimiInputEvents.S
 ## smaller instead of off the edges. Empty: no presets; the window is left
 ## as the project or the player made it, and nothing about them is saved.
 @export var window_sizes: Array[Vector2i] = []
+## The preset a player who never picked one has (an index into `window_sizes`):
+## the one the project opens its window with, so nothing changes for them.
+@export var default_window_size := 0
 ## Room kept free of the usable screen area by a preset: width, height (a
 ## title bar and the taskbar edge, say).
 @export var window_fit_margin := Vector2i(32, 64)
@@ -196,6 +209,10 @@ const SLOT_KEYS := {WimiInputEvents.Slot.KEYBOARD: "keyboard", WimiInputEvents.S
 @export var conflict_policy := ConflictPolicy.SWAP
 ## Only actions in the same group clash (driving and walking can share keys).
 @export var conflicts_within_group := false
+## Actions the player can't rebind whose inputs no rebindable action may take:
+## the camera's stick, the key and pad button that open the menu. set_binding()
+## refuses them (reserved_by()). What a file already has is left as it is.
+@export var reserved_actions: PackedStringArray = []
 ## Stick deadzone groups: name -> actions sharing one deadzone setting, e.g.
 ## {"move": ["move_left", ...], "look": ["look_left", ...]}.
 @export var deadzone_groups: Dictionary = {}
@@ -235,6 +252,8 @@ static var _layout_db: Dictionary = {}
 var _dirty := false
 ## The player just picked a window size: bring back a maximized window too.
 var _refit_window := false
+## The fullscreen mode Alt+Enter goes to: the one used last.
+var _fullscreen_mode: WindowMode = WindowMode.BORDERLESS
 var _set_up := false
 ## The display settings as they were when a trial began, {} while none is on.
 var _trial: Dictionary = {}
@@ -253,7 +272,17 @@ func _ready() -> void:
 	if isolate_script_runs and is_script_run():
 		file_path = script_run_path(file_path)
 		_script_run_file = file_path
+	if alt_enter_fullscreen:
+		process_mode = Node.PROCESS_MODE_ALWAYS
 	setup()
+
+
+## _input, so that a focused button doesn't take the Enter for itself. A menu
+## waiting for a key to bind comes first: it is deeper in the tree.
+func _input(event: InputEvent) -> void:
+	if alt_enter_fullscreen and is_fullscreen_key(event):
+		toggle_fullscreen()
+		get_viewport().set_input_as_handled()
 
 
 func _notification(what: int) -> void:
@@ -418,9 +447,26 @@ func set_window_mode(mode: int) -> void:
 	var value := clampi(mode, 0, WINDOW_MODE_LABELS.size() - 1) as WindowMode
 	if value == window_mode:
 		return
+	if window_mode != WindowMode.WINDOWED:
+		_fullscreen_mode = window_mode
 	window_mode = value
 	apply_display()
 	_changed(DISPLAY, "window_mode", value)
+
+
+## From a window to the fullscreen mode used last (borderless until the player
+## has used the exclusive one), and back; saved at once, since no menu is about
+## to close and save it.
+func toggle_fullscreen() -> void:
+	set_window_mode(_fullscreen_mode if window_mode == WindowMode.WINDOWED else WindowMode.WINDOWED)
+	save()
+
+
+## Whether `event` is Alt+Enter (either Enter) going down.
+static func is_fullscreen_key(event: InputEvent) -> bool:
+	var key := event as InputEventKey
+	return key != null and key.pressed and not key.echo and key.alt_pressed \
+			and (key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER)
 
 
 ## Picks window size preset `index` of `window_sizes` (ignored without
@@ -621,21 +667,15 @@ func apply_render_resolution(window: Window, height: int) -> void:
 
 
 ## Puts the display settings on the root window, which outlives every scene.
-## Skipped when headless, out of the tree, or with `manage_window` off.
+## Skipped when headless, out of the tree, or with `manage_window` off. A game
+## embedded in the editor's window keeps the editor's size and mode: the
+## editor refuses the change, and the game would be drawn at a size it is not.
 func apply_display() -> void:
 	if not manage_window or DisplayServer.get_name() == "headless" or not is_inside_tree():
 		return
 	var window := get_tree().root
-	match window_mode:
-		WindowMode.BORDERLESS:
-			window.mode = Window.MODE_FULLSCREEN
-		WindowMode.FULLSCREEN:
-			window.mode = Window.MODE_EXCLUSIVE_FULLSCREEN
-		_:
-			if window.mode != Window.MODE_WINDOWED and (_refit_window or window.mode != Window.MODE_MAXIMIZED):
-				window.mode = Window.MODE_WINDOWED
-			if window.mode == Window.MODE_WINDOWED:
-				_fit_window(window)
+	if not Engine.is_embedded_in_editor():
+		_apply_window(window)
 	_refit_window = false
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = max_fps
@@ -647,6 +687,20 @@ func apply_display() -> void:
 	window.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if fsr else Viewport.SCALING_3D_MODE_BILINEAR
 	window.msaa_3d = msaa as Viewport.MSAA
 	window.screen_space_aa = screen_space_aa()
+
+
+## The window's mode, and in the windowed one its size.
+func _apply_window(window: Window) -> void:
+	match window_mode:
+		WindowMode.BORDERLESS:
+			window.mode = Window.MODE_FULLSCREEN
+		WindowMode.FULLSCREEN:
+			window.mode = Window.MODE_EXCLUSIVE_FULLSCREEN
+		_:
+			if window.mode != Window.MODE_WINDOWED and (_refit_window or window.mode != Window.MODE_MAXIMIZED):
+				window.mode = Window.MODE_WINDOWED
+			if window.mode == Window.MODE_WINDOWED:
+				_fit_window(window)
 
 
 ## Gives the windowed window the chosen preset's size, fitted to its screen,
@@ -992,7 +1046,7 @@ func _set_locale(code: String) -> void:
 
 
 func _reset_display_fields() -> void:
-	window_size = 0
+	window_size = _default_size()
 	window_mode = int(_display_defaults.get("window_mode", WindowMode.WINDOWED)) as WindowMode
 	vsync = bool(_display_defaults.get("vsync", true))
 	max_fps = int(_display_defaults.get("max_fps", 0))
@@ -1000,6 +1054,10 @@ func _reset_display_fields() -> void:
 	msaa = int(_display_defaults.get("msaa", Viewport.MSAA_DISABLED))
 	fxaa = bool(_display_defaults.get("fxaa", false))
 	render_height = 0
+
+
+func _default_size() -> int:
+	return clampi(default_window_size, 0, maxi(window_sizes.size() - 1, 0))
 
 
 # --- values ------------------------------------------------------------------
@@ -1246,8 +1304,41 @@ func conflicts_for(action: String, slot: int, event: InputEvent) -> PackedString
 	return out
 
 
+## The action of `reserved_actions` that has `event`, "" when none has: an input
+## that can't be bound.
+func reserved_by(event: InputEvent) -> String:
+	var wanted := WimiInputEvents.to_dict(event)
+	if wanted.is_empty():
+		return ""
+	for action in reserved_actions:
+		if not InputMap.has_action(action):
+			continue
+		for theirs in InputMap.action_get_events(action):
+			if WimiInputEvents.to_dict(theirs) == wanted or _same_key(theirs, event):
+				return action
+	return ""
+
+
+## Whether two keys are one, when one is given by its place on the keyboard, as
+## bindings are, and the other by what is printed on it, as Godot's ui_ actions are.
+static func _same_key(a: InputEvent, b: InputEvent) -> bool:
+	if not (a is InputEventKey and b is InputEventKey):
+		return false
+	var printed := _printed_key(a as InputEventKey)
+	return printed != KEY_NONE and printed == _printed_key(b as InputEventKey)
+
+
+static func _printed_key(event: InputEventKey) -> Key:
+	if event.physical_keycode == KEY_NONE:
+		return event.keycode
+	if DisplayServer.get_name() == "headless":
+		return event.physical_keycode
+	return DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
+
+
 ## Makes `event` the only input of `action` in `slot`; null clears the slot.
-## An input of the wrong kind for the slot is refused. Other actions that
+## An input of the wrong kind for the slot, or a reserved one (reserved_by()),
+## is refused. Other actions that
 ## used `event` are handled per `conflict_policy`; their names are returned.
 func set_binding(action: String, slot: int, event: InputEvent) -> PackedStringArray:
 	var clashes := PackedStringArray()
@@ -1257,19 +1348,20 @@ func set_binding(action: String, slot: int, event: InputEvent) -> PackedStringAr
 		clear_binding(action, slot)
 		return clashes
 	var data := WimiInputEvents.to_dict(event)
-	if data.is_empty() or WimiInputEvents.slot_of(event) != slot:
+	if data.is_empty() or WimiInputEvents.slot_of(event) != slot or not reserved_by(event).is_empty():
 		return clashes
 	var previous := _slot_dicts(action, slot)
 	clashes = conflicts_for(action, slot, event)
 	if conflict_policy != ConflictPolicy.ALLOW:
 		var handed: Variant = null
-		if conflict_policy == ConflictPolicy.SWAP and not previous.is_empty() and previous[0] != data:
+		if conflict_policy != ConflictPolicy.UNBIND and not previous.is_empty() and previous[0] != data:
 			handed = previous[0]
 		for other in clashes:
 			var theirs := _slot_dicts(other, slot)
 			var at := theirs.find(data)
 			theirs.remove_at(at)
-			if handed != null and not theirs.has(handed):
+			if handed != null and not theirs.has(handed) and (conflict_policy == ConflictPolicy.SWAP
+					or (theirs.is_empty() and _free_for(other, slot, handed, action))):
 				theirs.insert(at, handed)
 			_set_slot(other, slot, theirs)
 	_set_slot(action, slot, [data])
@@ -1351,6 +1443,17 @@ func _deadzone_actions(group: String) -> PackedStringArray:
 	return out
 
 
+## Whether no action `action` clashes with has `data` in `slot`, but for `leaving`.
+func _free_for(action: String, slot: int, data: Dictionary, leaving: String) -> bool:
+	for other in conflicts_for(action, slot, WimiInputEvents.from_dict(data)):
+		if other != leaving:
+			return false
+	return true
+
+
+## The actions `action` can't share an input with. A game whose actions never
+## act together (one round's key to hold, another's to confirm) overrides it
+## to leave those out: they may then share a key.
 func _conflict_pool(action: String) -> PackedStringArray:
 	if conflicts_within_group:
 		for group in action_groups():
@@ -1446,7 +1549,8 @@ func reset_all() -> void:
 ## Reads `file_path` (or its backup) over the defaults and applies it. Keys
 ## and actions the file does not mention keep their defaults, so a control
 ## added in a later build still arrives bound. Returns false, changing
-## nothing, when there is no usable file.
+## nothing, when there is no usable file; one that is there but can't be read is
+## copied first (`broken_file_suffix`), since the next save writes over it.
 ##
 ## A file from before this node (is_old_file()) goes through
 ## _convert_old_file() first; when that converts it, the file as it was is
@@ -1455,11 +1559,14 @@ func reset_all() -> void:
 func load_settings() -> bool:
 	var config := WimiStorage.read_config_or_null(file_path, true, 1024 * 1024, true, _is_complete)
 	if config == null:
+		if FileAccess.file_exists(file_path):
+			_keep_copy(file_path, broken_file_suffix)
 		return false
 	if is_old_file(config):
 		var converted := _convert_old_file(config)
 		if converted != null:
-			var copy := _keep_old_copy()
+			var source := file_path if WimiStorage.read_config_or_null(file_path, false) != null else file_path + ".bak"
+			var copy := _keep_copy(source, old_file_suffix)
 			from_config(converted)
 			save()
 			old_file_converted.emit(copy)
@@ -1493,18 +1600,16 @@ func _convert_old_file(_config: ConfigFile) -> ConfigFile:
 	return null
 
 
-## Copies the file load_settings() just read (`file_path`, or its backup when
-## that was unreadable) to `<file_path><old_file_suffix>`, or the first of
-## `.2`, `.3`... after it that is free or already holds the same bytes.
+## Copies `source` (`file_path` or its backup) to `<file_path><suffix>`, or the
+## first of `.2`, `.3`... after it that is free or already holds the same bytes.
 ## Returns the copy's path, "" when there is none.
-func _keep_old_copy() -> String:
-	if old_file_suffix.is_empty():
+func _keep_copy(source: String, suffix: String) -> String:
+	if suffix.is_empty():
 		return ""
-	var source := file_path if WimiStorage.read_config_or_null(file_path, false) != null else file_path + ".bak"
 	var bytes := FileAccess.get_file_as_bytes(source)
 	if bytes.is_empty():
 		return ""
-	var base := file_path + old_file_suffix
+	var base := file_path + suffix
 	var copy := base
 	var number := 1
 	while FileAccess.file_exists(copy):
@@ -1513,7 +1618,7 @@ func _keep_old_copy() -> String:
 		number += 1
 		copy = "%s.%d" % [base, number]
 	if WimiStorage.write_bytes(copy, bytes, false) != OK:
-		push_warning("WimiSettings: could not keep the old %s as %s" % [file_path, copy])
+		push_warning("WimiSettings: could not keep %s as %s" % [source, copy])
 		return ""
 	return copy
 
@@ -1579,9 +1684,9 @@ func from_config(config: ConfigFile) -> void:
 	_reset_display_fields()
 	window_mode = clampi(coerce(config.get_value(DISPLAY, "window_mode", int(window_mode)), 0), 0, WINDOW_MODE_LABELS.size() - 1) as WindowMode
 	if not window_sizes.is_empty():
-		var stored_size: int = coerce(config.get_value(DISPLAY, "window_size", 0), 0)
-		# A preset that is not there (a hand-edited file) is the first, like any unknown choice.
-		window_size = stored_size if stored_size >= 0 and stored_size < window_sizes.size() else 0
+		var stored_size: int = coerce(config.get_value(DISPLAY, "window_size", _default_size()), _default_size())
+		# A preset that is not there (a hand-edited file) is the default, like any unknown choice.
+		window_size = stored_size if stored_size >= 0 and stored_size < window_sizes.size() else _default_size()
 	var stored_language: Variant = config.get_value(LANGUAGE, "code", "")
 	language = coerce(stored_language, "")
 	if not language_codes.has(language):

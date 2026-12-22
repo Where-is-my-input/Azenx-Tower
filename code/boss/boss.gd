@@ -1,46 +1,43 @@
 extends Node2D
+
+const ENEMY_SPELL: PackedScene = preload("res://code/enemy/enemy_spell.tscn")
+const BOMB: PackedScene = preload("res://code/spell/bomb.tscn")
+const ONE_HUNDRED_SWINGS: PackedScene = preload("res://code/boss/one_hundred_swings.tscn")
+
 @onready var firehell: Node = $firehell
-const ENEMY_SPELL = preload("res://code/enemy/enemy_spell.tscn")
 @onready var cb_boss: CharacterBody2D = $cbBoss
 @onready var bombshelling: Node = $bombshelling
-const BOMB = preload("res://code/spell/bomb.tscn")
-const ONE_HUNDRED_SWINGS = preload("res://code/boss/one_hundred_swings.tscn")
 
-func floorOver():
+func floorOver() -> void:
 	get_parent().floorOver()
 
-func spellFinished():
+func spellFinished() -> void:
 	cb_boss.attacking = false
 	cb_boss.prepareAttack()
 	Global.enemyTurn.emit()
 
-func spawnFirehell():
-	for c in firehell.get_children():
-		if randi_range(0,2) == 0: continue
-		var newFireball = ENEMY_SPELL.instantiate()
-		newFireball.direction = Vector2(0, 1)
-		newFireball.damage = cb_boss.atk
-		add_child(newFireball)
-		newFireball.global_position = c.global_position
-	Global.enemyTurn.emit()
-	cb_boss.attacking = false
-	cb_boss.prepareAttack()
+func spawnFirehell() -> void:
+	for place: Node2D in firehell.get_children():
+		if randi_range(0, 2) == 0: continue
+		var fire: Node2D = ENEMY_SPELL.instantiate()
+		fire.direction = Vector2.DOWN
+		fire.damage = cb_boss.atk
+		add_child(fire)
+		fire.global_position = place.global_position
+	spellFinished()
 
-func bombShelling():
-	for c in bombshelling.get_children():
-		if randi_range(0,2) == 0: continue
-		var newFireball = BOMB.instantiate()
-		newFireball.enemyBomb = true
-		newFireball.damage = cb_boss.atk
-		add_child(newFireball)
-		newFireball.global_position = c.global_position
-	Global.enemyTurn.emit()
-	cb_boss.attacking = false
-	cb_boss.prepareAttack()
+func bombShelling() -> void:
+	for place: Node2D in bombshelling.get_children():
+		if randi_range(0, 2) == 0: continue
+		var bomb: Node2D = BOMB.instantiate()
+		bomb.enemyBomb = true
+		bomb.damage = cb_boss.atk
+		add_child(bomb)
+		bomb.global_position = place.global_position
+	spellFinished()
 
-func oneHundredSwings():
-	var swings = ONE_HUNDRED_SWINGS.instantiate()
+func oneHundredSwings() -> void:
+	var swings: Node2D = ONE_HUNDRED_SWINGS.instantiate()
 	swings.damage = cb_boss.atk
 	add_child(swings)
 	swings.global_position = cb_boss.global_position
-	cb_boss.prepareAttack()

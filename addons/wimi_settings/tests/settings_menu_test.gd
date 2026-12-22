@@ -426,3 +426,147 @@ func test_without_presets_or_languages_the_rows_are_not_there() -> void:
 	var menu := _menu(_settings())
 	check(menu.find_child("Language", true, false) == null, "no language row")
 	check(menu.find_child("WindowSize", true, false) == null, "no window size row")
+
+
+func test_a_wider_panel_gives_the_long_pad_names_room() -> void:
+	var widths: Array[float] = []
+	for panel_width: float in [820.0, 1060.0]:
+		var menu := _menu(_settings())
+		menu.panel_size.x = panel_width
+		menu._rebuild()
+		menu.open()
+		(menu.find_children("*", "TabContainer", true, false)[0] as TabContainer).current_tab = 3
+		await frames(3)
+		widths.append(menu.binding_button("wm_jump", PAD).size.x)
+	check_gt(widths[1], widths[0] + 150.0, "most of the extra width")
+
+
+# --- a game's own buttons and focus, reserved inputs (from Delivery Desimulator's N15) ---
+
+func test_a_games_own_button_sits_beside_back() -> void:
+	var settings := _settings()
+	var menu: WimiSettingsMenu = MenuScene.instantiate()
+	menu.settings = settings
+	var log_of: Array[String] = []
+	var in_match := [false]
+	menu.closed.connect(func() -> void: log_of.append("closed"))
+	check(menu.add_game_button("EndRound", "End round", func() -> void: log_of.append("ended"), func() -> bool: return in_match[0]) == null, "added before the menu is built")
+	add_node(menu)
+	var stays := menu.add_game_button("Credits", "Credits", func() -> void: log_of.append("credits"), Callable(), false)
+	menu.open()
+	var ends := menu.find_child("EndRound", true, false) as Button
+	if not check(ends != null and stays != null, "both are there"):
+		return
+	check(not ends.visible and stays.visible, "one waits for its time")
+	check_eq(stays.get_parent(), menu.back_button().get_parent(), "on Back's row, under every tab")
+	menu.close()
+	log_of.clear()
+	in_match[0] = true
+	menu.open()
+	check(ends.visible, "asked again at each opening")
+	check_lt(ends.get_index(), stays.get_index(), "in the order they were added")
+	check_lt(stays.get_index(), menu.back_button().get_index(), "before Back")
+	stays.pressed.emit()
+	check(menu.is_open(), "one that doesn't close the menu")
+	ends.pressed.emit()
+	check(not menu.is_open(), "one that does")
+	check_eq(log_of, ["credits", "closed", "ended"] as Array[String], "which closes it before it is called")
+	var other := _settings()
+	menu.settings = other
+	menu.open()
+	check((menu.find_child("EndRound", true, false) as Button).visible, "the menu built again keeps them")
+
+
+func test_a_pads_cancel_button_and_reserved_inputs_while_a_binding_waits() -> void:
+	var settings := _settings()
+	settings.reserved_actions = ["wm_interact"]
+	settings.bindable_groups = [{"title": "", "actions": [["wm_jump", "Jump"], ["wm_drop", "Drop"]]}]
+	var menu := _menu(settings)
+	menu.cancel_pad_buttons = [JOY_BUTTON_B]
+	var waits: Array[bool] = []
+	menu.capture_changed.connect(func(waiting: bool) -> void: waits.append(waiting))
+	for slot: int in [KB, PAD]:
+		menu.binding_button("wm_jump", slot).pressed.emit()
+		check_has(_hint(menu), "Esc or B", "the hint names the button")
+		menu._input(_pad(JOY_BUTTON_B))
+		check(not menu.is_capturing(), "B gives up in column %d" % slot)
+	check(InputMap.event_is_action(_pad(JOY_BUTTON_A), "wm_jump"), "A still jumps")
+	check_eq(waits, [true, false, true, false] as Array[bool], "whoever listens is told of each")
+	waits.clear()
+	menu.binding_button("wm_jump", PAD).pressed.emit()
+	menu._input(_pad(JOY_BUTTON_Y))
+	check(menu.is_capturing(), "a reserved button leaves it waiting")
+	check_has(_hint(menu), "Y", "and says which it was")
+	menu._input(_pad(JOY_BUTTON_LEFT_SHOULDER))
+	check_eq(settings.binding_label("wm_jump", PAD, WimiInputEvents.PadStyle.XBOX), "LB", "another one binds")
+	check_eq(waits, [true, false] as Array[bool], "one wait in all")
+	check(InputMap.event_is_action(_pad(JOY_BUTTON_Y), "wm_interact"), "the reserved one is where it was")
+
+
+## A menu shown by something of the game's own.
+class OwnPanelMenu:
+	extends WimiSettingsMenu
+
+	var calls: Array[String] = []
+
+	func _show_menu() -> void:
+		calls.append("show")
+		visible = true
+
+	func _hide_menu() -> void:
+		calls.append("hide")
+		visible = false
+
+
+func test_a_game_can_show_the_menu_its_own_way() -> void:
+	var menu := OwnPanelMenu.new()
+	menu.settings = _settings()
+	add_node(menu)
+	menu.tab_container().current_tab = 3
+	menu.open()
+	check(not menu.tab_container().get_tab_bar().has_focus(), "the focus is the game's to give")
+	check_has(_hint(menu), "Select a binding", "opened on Controls, it says how to change one")
+	menu.settings.alt_enter_fullscreen = true
+	menu.tab_container().current_tab = 2
+	check_has(_hint(menu), "Alt+Enter", "and on Display, what the keys do that switch to fullscreen")
+	menu.close()
+	check_eq(menu.calls, ["show", "hide"] as Array[String], "shown and hidden through it")
+
+
+## A pick of the row sets every option of its preset, and the row follows the options
+## back: "Custom" when they are none of the presets'.
+func test_the_quality_row() -> void:
+	var plain := MenuScene.instantiate() as WimiSettingsMenu
+	plain.settings = _settings()
+	add_node(plain)
+	check(plain.find_child("Quality", true, false) == null, "no presets, no row")
+
+	var settings := _settings()
+	settings.quality_presets = [
+		{"name": "Low", "values": {"shadows": false, "render_scale": 0.7}},
+		{"name": "High", "values": {"shadows": true, "render_scale": 1.0}},
+	]
+	settings.define_many({"shadows": {"default": true, "label": "Shadows", "tab": "Display"}})
+	var menu := MenuScene.instantiate() as WimiSettingsMenu
+	menu.settings = settings
+	add_node(menu)
+	menu.open()
+	var row := menu.find_child("Quality", true, false) as OptionButton
+	if not check(row != null, "a row with presets"):
+		return
+	check_eq([row.item_count, row.get_item_text(row.selected)], [3, "High"], "on what the options are")
+	check(row.is_item_disabled(2), "Custom can't be picked")
+	row.select(0)
+	row.item_selected.emit(0)
+	check_eq([settings.get_bool("shadows"), settings.render_scale], [false, 0.7], "Low sets both")
+	check(not (menu.find_child("Value_shadows", true, false) as CheckButton).button_pressed, "and their rows show it")
+	(menu.find_child("Value_shadows", true, false) as CheckButton).button_pressed = true
+	check_eq(row.get_item_text(row.selected), "Custom", "one of them changed: custom")
+	settings.set_render_scale(1.0)
+	check_eq(row.get_item_text(row.selected), "High", "all of them as High has them: High")
+
+	var hidden := MenuScene.instantiate() as WimiSettingsMenu
+	hidden.show_quality = false
+	hidden.settings = settings
+	add_node(hidden)
+	check(hidden.find_child("Quality", true, false) == null, "a game can leave the row out")

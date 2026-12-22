@@ -219,3 +219,40 @@ Fixed with N8, since a run could not be played through without them:
     - **Not verified:** OpenGameArt's pages could not be opened, so its licences come from search results about them. The boss music's licence was not found.
   - **Your answer (21 December 2026):** keep the boss music, "Highly Volcanic Stakes".
     - The unused files wait for your answer: N14a.
+
+### N15. Text ready for translation, typed code
+
+- N15. **Text ready for translation, typed code (M, after N8).** Added 21 December 2026, from the survey.
+  - The text built in code is fixed English. Pass it through `tr()`, in one file per language.
+  - Type the scripts, and remove the code that is commented out or never reached.
+  - Give the floor scene a name that isn't `debug`.
+  - **Done when:** no player-facing text skips `tr()`, and the scripts compile with untyped code
+    treated as an error.
+  - ✅ **Built (22 December 2026).** Every script is typed, and untyped code is now a compile error. Everything the player reads goes through `tr()` or is a scene's text.
+    - `translations/azenx.pot` lists every text; `tools/strings.gd` makes it. A language is a `<language>.po` made from it.
+    - The normal floor is `code/world/floor.tscn`. The leftover debug scenes and keys are gone, and so is the hidden door label.
+    - Shared modules updated: `wimi_input` 1.6.0, `wimi_settings` 1.10.0, `wimi_test` 1.11.1.
+    - Changed on the way: fireballs point where they fly, also diagonally, and the boss music repeats until the fight ends.
+    - **Tests:** `tests/strings_test.gd` (the list is up to date; the game's messages come out translated).
+    - **Built by** Opus 5.6.
+    - **For you to decide:** which languages, if any.
+
+### N18. What the review found
+
+- **What the review found (M).** Added 22 December 2026: a second agent read all of the code, and each finding was checked before it was fixed.
+  - ✅ **Built (22 December 2026).** For the player:
+    - Picking up a weapon during a swing no longer freezes the game.
+    - Nobody can teleport out of the map. On small floors, or in a wide browser window, a long teleport went over the walls.
+    - The shortest teleport always works, with whatever mana is left, so a walled-in climber can get out.
+    - The boss's hundred swings now hit a player who attacks that turn. They only hit those who moved or cast.
+    - The boss's bombs burst in eight directions. The diagonal blasts used to go sideways, so three hit at once left and right.
+    - A bomb pays an enemy's XP once, and beating the boss with a bomb climbs one floor, not up to three.
+    - A climber who dies as they win or reach the door is dead, instead of climbing on with 0 health that nothing could take.
+    - A diagonal fireball that touches two things is one turn, not two.
+    - Any seed can be typed: X and Backspace closed the box.
+    - Numbers float in the boss room and at campfires too. The level-up sound follows the effects volume. The health number no longer passes the maximum.
+    - The credits close with a click, and name the CC BY 3.0 licence where it's owed.
+    - Enemies stop with the pause, and goblins face the right way.
+  - **Tests:** `tests/rules_test.gd`, `tests/controls_test.gd`.
+  - **Not tested:** the pause in the middle of the enemies' turn, the swing cut short by the boss's death, and the goblin's facing.
+  - **Reviewed and built by** Opus 5.6.

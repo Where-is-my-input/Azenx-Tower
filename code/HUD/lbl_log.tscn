@@ -43,7 +43,7 @@ _data = {
 [node name="lblLog" type="Label"]
 offset_right = 40.0
 offset_bottom = 23.0
-text = "ISKIDSIKD"
+text = ""
 script = ExtResource("1_ukj64")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

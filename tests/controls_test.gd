@@ -58,7 +58,7 @@ func open_menu() -> void:
 func start_arcade() -> void:
 	await open_menu()
 	await pad(JOY_BUTTON_A)
-	await wait_until(func() -> bool: return scene() == "debug.tscn", 3.0)
+	await wait_until(func() -> bool: return scene() == "floor.tscn", 3.0)
 	await settle()
 	Global.godMode = true
 
@@ -87,7 +87,7 @@ func test_a_stick_walks_in_four_directions() -> void:
 
 func test_a_run_on_the_pad() -> void:
 	await start_arcade()
-	check_eq(scene(), "debug.tscn", "A starts Arcade")
+	check_eq(scene(), "floor.tscn", "A starts Arcade")
 	var body: CharacterBody2D = Play.body()
 	var turns: Array[int] = [0]
 	Global.nextTurn.connect(func() -> void: turns[0] += 1)
@@ -134,7 +134,7 @@ func test_pause_and_leave() -> void:
 	check(await wait_until(func() -> bool: return scene() == "main_menu.tscn", 3.0), "Main Menu leaves the run")
 	check(not get_tree().paused, "nothing stays paused")
 	await pad(JOY_BUTTON_A)
-	check(await wait_until(func() -> bool: return scene() == "debug.tscn", 3.0), "and a new run starts")
+	check(await wait_until(func() -> bool: return scene() == "floor.tscn", 3.0), "and a new run starts")
 
 
 func test_the_seed_box_lets_go() -> void:
@@ -176,3 +176,31 @@ func test_doors_lead_one_floor_up() -> void:
 		await physics_frames(6)
 		check_eq(Global.floor, number, "one floor up, not two")
 		check(Global.player.is_inside_tree(), "with the player")
+
+
+## Picking a weapon up in the middle of a swing took away the weapon the turn
+## was waiting for, and the player never moved again.
+func test_no_pick_up_in_the_middle_of_a_swing() -> void:
+	await start_arcade()
+	var body: CharacterBody2D = Play.body()
+	await wait_until(func() -> bool: return not body.blockMovement, 2.0)
+	var picked: Array[int] = [0]
+	body.collectItem.connect(func() -> void: picked[0] += 1)
+	await pad(JOY_BUTTON_A)
+	check(body.blockMovement, "the swing is on")
+	await pad(JOY_BUTTON_Y)
+	check_eq(picked[0], 0, "nothing is picked up yet")
+	check(await wait_until(func() -> bool: return not body.blockMovement, 2.0), "the turn comes back")
+	await pad(JOY_BUTTON_Y)
+	check_eq(picked[0], 1, "and then it is")
+
+
+func test_any_seed_can_be_typed() -> void:
+	await open_menu()
+	var box: LineEdit = get_tree().current_scene.txt_seed
+	box.grab_focus()
+	box.edit()
+	box.select_all()
+	for letter: Key in [KEY_A, KEY_Z, KEY_X, KEY_E, KEY_N, KEY_C, KEY_BACKSPACE]:
+		await key(letter)
+	check_eq(Global.seed, "AZXEN", "X and Backspace included")

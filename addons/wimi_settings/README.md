@@ -30,10 +30,14 @@ writes) is read as far as it can be, but never overwritten: `save()` returns
   `[graphics]`.
 - **Input**: rebinding of chosen actions in a keyboard/mouse column and a pad
   column, for one player (local multiplayer has WimiInputProfiles, below).
-  It finds conflicts and handles them with `ALLOW`, `SWAP` or `UNBIND`,
-  optionally only within a group. It also has per-group stick deadzones and
+  It finds conflicts and handles them with `ALLOW`, `SWAP`, `UNBIND` or
+  `SWAP_LAST` (the old input goes only to an action left with none, and only
+  where it is free: for actions with several inputs, Enter and Space),
+  optionally only within a group; override `_conflict_pool(action)` to let
+  actions that never act together share a key. It also has per-group stick deadzones and
   reset to the shipped layout (device-specific events are kept).
-  Bindings go straight into the InputMap.
+  Inputs a game keeps for itself (its camera, the button that opens the menu)
+  can be reserved. Bindings go straight into the InputMap.
 
 Depends on `wimi_storage` and `wimi_input`.
 
@@ -77,7 +81,10 @@ is the place for game-only helpers and for reading its own older file (below).
 
 `window_sizes` lists sizes the player can pick (`set_window_size(index)`,
 `window_size` is the index, `window_size_label(index)` says "1280 × 720");
-a file naming a preset that is not there reads as the first.
+a file naming a preset that is not there reads as the default one,
+`default_window_size` (the first, unless the game says otherwise: give the
+size the project opens with, so nothing changes for who never picked one).
+A game embedded in the editor's window keeps the editor's size and mode.
 In the windowed mode the window gets the chosen size, made smaller when the
 screen it is on cannot hold it with `window_fit_margin` (32 x 64 by default)
 to spare, keeping its shape (`fit_window_size()` is the static maths), and is
@@ -85,6 +92,13 @@ centred in the screen's usable area when that changes its size. This runs
 whenever the display settings are applied (a start-up, a vsync change...);
 a window the player maximized is left alone, except by picking a preset.
 Nothing happens with no presets, in the other window modes, or headless.
+
+### Alt+Enter
+
+With `alt_enter_fullscreen` on, Alt+Enter switches between a window and the
+fullscreen mode used last (borderless at first), wherever the game is, and saves.
+It is read in `_input`, so a focused button doesn't take the Enter; a binding that
+waits for a key does. The menu says so on its Display tab. `toggle_fullscreen()` is the same for a button of the game's.
 
 ### Render resolution
 
@@ -125,6 +139,7 @@ being one of `DISPLAY_KEYS` (`msaa`, `render_height`, `vsync`...) or a defined
 value. `apply_quality_preset(i)` sets each as the setter would. Nothing is
 stored: `quality_preset()` is the first preset whose values the options all
 have now, -1 for custom, and `quality_preset_name()` is its name or "Custom".
+The menu's Display tab has a Quality row for them (`show_quality`).
 
 ### Display trial: keep it or it goes back
 
@@ -192,6 +207,18 @@ it runs, for comparing an old column with what ships now. A bindings column
 in the converted config may list every input, not only changed ones: save()
 writes only what differs from the shipped layout.
 
+A file nothing can be read from, with no `.bak` to stand in for it, is copied to
+`<file_path><broken_file_suffix>` (`.broken`) before the shipped settings take over,
+since the next save writes over it.
+
+### Reserved inputs
+
+`reserved_actions` names actions the player can't rebind and whose inputs no
+rebindable action may take: the camera's stick, the key and pad button that open the
+menu, a debug key. They are read from the InputMap at each binding. `set_binding()`
+refuses such an input, `reserved_by(event)` says whose it is, and the menu says so
+and goes on waiting for another. A file that already has one keeps it.
+
 ### Tests and tools
 
 With `isolate_script_runs` on, a run started with `-s` / `--script` (GUT,
@@ -211,10 +238,12 @@ of its own leaves it off.
 | `load_on_ready`, `save_on_change`, `save_on_quit` | When it reads and writes. By default it saves on window close or when leaving the tree if dirty, and when the menu closes. |
 | `load_settings() -> bool`, `save() -> Error`, `is_dirty()` | File IO. A file entry that's missing or malformed keeps its default. |
 | `_convert_old_file(cfg)` (override), `old_file_suffix`, static `is_old_file(cfg)`, signal `old_file_converted` | A game's older file, converted once; see above |
+| `broken_file_suffix` | Where a file that can't be read is kept |
 | `to_config()` / `from_config(cfg)` | The same as a ConfigFile |
 | `apply_all()`, `reset_all()` | Apply everything / reset everything to defaults |
 | `set_volume(bus, linear)`, `get_volume(bus)`, `available_buses()`, `bus_label(bus)` | Audio |
 | `set_window_mode`, `set_vsync`, `set_max_fps`, `set_render_scale`, `set_msaa`, `set_fxaa`, `apply_display()`, `screen_space_aa()` | Display (`manage_window` off for servers). FXAA off keeps the project's own screen-space AA when that is not FXAA. |
+| `alt_enter_fullscreen`, `toggle_fullscreen()`, static `is_fullscreen_key(event)` | Alt+Enter; see above |
 | `window_sizes`, `window_fit_margin`, `window_size`, `set_window_size(i)`, `window_size_label(i)`, static `fit_window_size(size, usable, margin)` | Window size presets, fitted to the screen |
 | `render_heights`, `render_height`, `set_render_height(h)`, `available_render_heights()`, `effective_render_height()`, `render_height_label(h)`, `apply_render_resolution(window, h)`, static `render_size_for(h)`, `design_size()` | What the game is drawn at (see Render resolution) |
 | `quality_presets`, `apply_quality_preset(i)`, `quality_preset()`, `quality_preset_name()`, `quality_preset_names()`, `get_option(key)`, `set_option(key, v)` | Presets of options (see Quality presets) |
@@ -225,6 +254,7 @@ of its own leaves it off.
 | `action_groups()`, `bindable_actions()`, `action_label(action)` | What can be rebound |
 | `get_bindings(action, slot)`, `get_binding`, `binding_label(action, slot, style)` | Read bindings (`WimiInputEvents.Slot.KEYBOARD` / `PAD`) |
 | `set_binding(action, slot, event) -> PackedStringArray`, `clear_binding`, `conflicts_for` | Rebind. Returns the clashing actions, which `conflict_policy` has already handled. |
+| `reserved_actions`, `reserved_by(event) -> String` | Inputs no action can take; see above |
 | `reset_bindings()`, `reset_action(action)`, `is_rebound(action, slot)`, `default_bindings(action, slot)` | Back to the shipped layout, and what it is |
 | `set_deadzone(group, v)`, `get_deadzone(group)` | Stick deadzones (`min_deadzone`..`max_deadzone`) |
 | signals `setting_changed(section, key, value)`, `bindings_changed`, `refreshed`, `loaded`, `saved` | Changes. `refreshed` means many changed at once. |
@@ -256,8 +286,9 @@ It has four tabs, built from plain controls:
   instead, e.g. a graphics quality next to the render scale and MSAA.
 - **Audio**: one slider per bus.
 - **Display**: the display options above, with a window size drop-down (off
-  outside the windowed mode) when there are presets (`show_render_scale`, `show_msaa`
-  and `show_fxaa` hide their rows).
+  outside the windowed mode) when there are presets, and a Quality drop-down
+  when there are `quality_presets`, on "Custom" while the options are none of
+  them (`show_quality`, `show_render_scale`, `show_msaa` and `show_fxaa` hide their rows).
 - **Controls**: a keyboard/mouse button and a pad button per action, then
   deadzone sliders and a reset button.
 
@@ -267,9 +298,27 @@ Controls:
 - To rebind, activate a binding and press the new input. Esc cancels, and so
   does the other device (a pad button while a keyboard binding waits, a click
   while a pad one does).
+- `cancel_pad_buttons` (none by default; `[JOY_BUTTON_B]`, say) give up a waiting binding in
+  either column, so a player with only a pad can back out; the hint names them.
+- An input of the settings' `reserved_actions` is turned down and the binding waits on.
 - Right-click, Delete/Backspace or `clear_pad_button` (X) clears a binding.
 - Sticks bind past `axis_capture_threshold`.
 - Pad names follow the connected pad (`detect_pad_style`).
+
+`add_game_button(name, text, pressed, shown, closes)` puts a button of the game's own
+beside Back, on every tab. `shown` is asked at each `open()`, so End Round can be there
+only for the host of a match; pressed, it closes the menu first unless `closes` is off:
+
+```gdscript
+menu.add_game_button("EndRound", "End round", _end_round, func() -> bool: return multiplayer.is_server())
+```
+
+In a game whose panels are wired and focused by nodes of its own (`WimiFocus`), extend
+the menu: `_show_menu()` and `_hide_menu()` put it on and off the screen,
+`tab_container()` and `back_button()` are what the wiring needs, `pad_switches_tabs`
+off leaves LB/RB to it, and `capture_changed(waiting)` says when a binding waits, so
+those nodes leave the pad alone meanwhile (give the menu the game's `theme` under a
+CanvasLayer, which the window's theme doesn't reach through).
 
 All text goes through `tr()`. The menu runs while the game is paused. Toggle
 tabs with the `show_*` exports.
@@ -378,7 +427,7 @@ triggers), `mouse_buttons = false`, `cancel_buttons = [JOY_BUTTON_START]` and
 `demo/settings_demo.tscn` builds its own settings node, writing
 `user://wimi_settings_demo.cfg`, with demo actions, and opens the menu. It
 needs no autoloads.
-`tests/settings_display_test.gd` covers the render resolution (with the mouse), quality presets and the display trial. The ready-made menu does not offer them yet. `tests/settings_test.gd` and `tests/settings_menu_test.gd` were ported from
+`tests/settings_display_test.gd` covers the render resolution (with the mouse), quality presets and the display trial. The ready-made menu offers the presets (`show_quality`), not yet the other two. `tests/settings_test.gd` and `tests/settings_menu_test.gd` were ported from
 sTRAINded's GUT suites and extended; `tests/binding_capture_test.gd` covers
 the capture, `tests/input_profiles_test.gd` the profiles (and moving older profile names onto pads). They use files
 under `temp_dir()` only. They restore the InputMap and audio buses after each

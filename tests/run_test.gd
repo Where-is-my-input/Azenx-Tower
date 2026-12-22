@@ -20,7 +20,7 @@ func grow() -> void:
 
 func test_every_run_starts_over() -> void:
 	for mode: int in [Global.gameMode.ARCADE, Global.gameMode.ENDLESS]:
-		await Play.enter(self, "res://code/debug/debug.tscn")
+		await Play.enter(self, "res://code/world/floor.tscn")
 		grow()
 		check_gt(Play.body().level, 1, "the climber grew")
 		Global.floor = 6

@@ -1,29 +1,29 @@
 extends Label
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-@export var type = 0
-var value = 1
+var type: Global.logType = Global.logType.DAMAGE
+var value: String = ""
 
 func _ready() -> void:
-	text = str(value)
-	var anim = "damage"
+	text = value
 	match type:
-		0:
+		Global.logType.DAMAGE:
 			modulate = Color.RED
-		2:
-			anim = "levelUp"
-		3: #mana
-			anim = "mana"
-		4: #xp
-			anim = "xp"
-		_:
+			animation_player.play("damage")
+		Global.logType.HEAL:
 			modulate = Color.GREEN
-			anim = "heal"
-	animation_player.play(anim)
+			animation_player.play("heal")
+		Global.logType.LEVEL_UP:
+			animation_player.play("levelUp")
+		Global.logType.MANA:
+			animation_player.play("mana")
+		Global.logType.XP:
+			animation_player.play("xp")
 
-func setValues(t, v):
+func setValues(t: Global.logType, v: String) -> void:
 	type = t
 	value = v
 
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 	queue_free()

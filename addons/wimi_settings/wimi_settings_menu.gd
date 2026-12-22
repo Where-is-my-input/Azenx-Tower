@@ -18,13 +18,17 @@ extends Control
 ## pad A) and press the new input. Esc cancels, and so does a pad button while
 ## a keyboard binding waits or a mouse click while a pad one does (the wait is a
 ## WimiBindingCapture, which a game's own controls screen can use too). Right-click,
-## Delete/Backspace or `clear_pad_button` on a binding clears it.
+## Delete/Backspace or `clear_pad_button` on a binding clears it. An input of the
+## settings' `reserved_actions` is turned down, and the binding goes on waiting.
 ##
 ## All text is English through tr(); action, bus and value labels come from
 ## the settings node and are tr()'d here too.
 
 ## The menu closed (and saved, with `save_on_close`).
 signal closed
+## A binding started waiting for its new input (true), or stopped (false): a game
+## whose own nodes read the pad while the menu is up (WimiFocus, say) quiets them.
+signal capture_changed(waiting: bool)
 
 ## Tabs a value's definition may name with "tab"; anything else is General.
 const VALUE_TABS: PackedStringArray = ["General", "Audio", "Display"]
@@ -40,6 +44,8 @@ const VALUE_TABS: PackedStringArray = ["General", "Audio", "Display"]
 @export var show_general := true
 @export var show_audio := true
 @export var show_display := true
+## A row that picks one of the settings' `quality_presets` (when there are any).
+@export var show_quality := true
 @export var show_render_scale := true
 @export var show_msaa := true
 @export var show_fxaa := true
@@ -54,6 +60,9 @@ const VALUE_TABS: PackedStringArray = ["General", "Audio", "Display"]
 @export_range(0.1, 1.0) var axis_capture_threshold := 0.6
 ## Pad button that clears the focused binding; JOY_BUTTON_INVALID for none.
 @export var clear_pad_button: JoyButton = JOY_BUTTON_X
+## Pad buttons that give up a binding that waits, in either column (and so can
+## never be bound here): B, so that a player with only a pad can back out.
+@export var cancel_pad_buttons: Array[int] = []
 ## LB/RB switch tabs.
 @export var pad_switches_tabs := true
 @export_group("Look")
@@ -81,11 +90,15 @@ var _window_size: OptionButton
 var _language: OptionButton
 var _vsync: CheckButton
 var _fps: OptionButton
+var _quality: OptionButton
 var _render_scale: HSlider
 var _msaa: OptionButton
 var _fxaa: CheckButton
 ## The binding waiting for its new input, if any.
 var _capture := WimiBindingCapture.new()
+## The game's own buttons (add_game_button()), kept as the menu is built again.
+var _game_buttons: Array[Dictionary] = []
+var _button_row: HBoxContainer
 var _built := false
 
 
@@ -122,10 +135,10 @@ func set_settings(value: WimiSettings) -> void:
 func open() -> void:
 	_sync_from_settings()
 	_refresh_status()
-	_set_hint("")
-	visible = true
-	if _tabs != null:
-		_tabs.get_tab_bar().grab_focus()
+	for entry in _game_buttons:
+		_refresh_game_button(entry)
+	_show_tab_hint()
+	_show_menu()
 
 
 ## Hides the menu (saving with `save_on_close`) and emits `closed`.
@@ -135,8 +148,44 @@ func close() -> void:
 	_cancel_capture()
 	if save_on_close and settings != null:
 		settings.save()
-	visible = false
+	_hide_menu()
 	closed.emit()
+
+
+## How open() puts the menu on the screen and gives it the focus. Override this
+## and _hide_menu() for a game whose panels are shown by something of its own (one
+## that focuses the first row and gives the focus back afterwards, say).
+func _show_menu() -> void:
+	visible = true
+	if _tabs != null:
+		_tabs.get_tab_bar().grab_focus()
+
+
+## How close() takes the menu off the screen; see _show_menu().
+func _hide_menu() -> void:
+	visible = false
+
+
+## A button of the game's own beside Back, on every tab: End Round for the host of
+## a match, Leave... `text` is English, tr()'d here. `shown` (a func() -> bool)
+## says at each open() whether it is there; without one it always is. Pressed, it
+## closes the menu first (`closes`), then calls `pressed`. Returns the button,
+## which is made anew if the menu is built again (new settings): find it by its
+## name then (null before the menu is in the tree).
+func add_game_button(button_name: String, text: String, pressed: Callable, shown: Callable = Callable(), closes: bool = true) -> Button:
+	var entry := {"name": button_name, "text": text, "pressed": pressed, "shown": shown, "closes": closes}
+	_game_buttons.append(entry)
+	return _build_game_button(entry) if _built else null
+
+
+## The tabs, for a game's own focus wiring.
+func tab_container() -> TabContainer:
+	return _tabs
+
+
+## The button that closes the menu.
+func back_button() -> Button:
+	return _button_row.get_node(^"Back") as Button if _button_row != null else null
 
 
 func is_open() -> bool:
@@ -181,6 +230,7 @@ func _rebuild() -> void:
 	_language = null
 	_vsync = null
 	_fps = null
+	_quality = null
 	_render_scale = null
 	_msaa = null
 	_fxaa = null
@@ -238,17 +288,45 @@ func _rebuild() -> void:
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(0, 40)
 	column.add_child(_hint)
-	var buttons := HBoxContainer.new()
-	buttons.alignment = BoxContainer.ALIGNMENT_END
-	column.add_child(buttons)
+	_button_row = HBoxContainer.new()
+	column.add_child(_button_row)
+	# The game's buttons go before it, on the left; Back is on the right.
+	var gap := Control.new()
+	gap.name = "Gap"
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_button_row.add_child(gap)
 	var back := Button.new()
 	back.name = "Back"
 	back.text = tr("Back")
 	back.custom_minimum_size = Vector2(120, 0)
 	back.pressed.connect(close)
-	buttons.add_child(back)
+	_button_row.add_child(back)
+	for entry in _game_buttons:
+		_build_game_button(entry)
 	_built = true
 	_sync_from_settings()
+
+
+func _build_game_button(entry: Dictionary) -> Button:
+	var button := Button.new()
+	button.name = str(entry["name"])
+	button.text = tr(str(entry["text"]))
+	button.pressed.connect(func() -> void:
+		if bool(entry["closes"]):
+			close()
+		(entry["pressed"] as Callable).call())
+	_button_row.add_child(button)
+	_button_row.move_child(button, _button_row.get_node(^"Gap").get_index())
+	entry["button"] = button
+	_refresh_game_button(entry)
+	return button
+
+
+func _refresh_game_button(entry: Dictionary) -> void:
+	var shown: Callable = entry["shown"]
+	var button := entry.get("button") as Button
+	if button != null:
+		button.visible = not shown.is_valid() or bool(shown.call())
 
 
 func _add_tab(content: Control, tab_title: String) -> void:
@@ -261,6 +339,7 @@ func _add_tab(content: Control, tab_title: String) -> void:
 func _page(tab_title: String) -> GridContainer:
 	var scroll := ScrollContainer.new()
 	scroll.follow_focus = true
+	scroll.resized.connect(_keep_focus_in_sight.bind(scroll), CONNECT_DEFERRED)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_add_tab(scroll, tab_title)
 	var grid := GridContainer.new()
@@ -418,6 +497,17 @@ func _build_display() -> void:
 	_fill_fps()
 	_fps.item_selected.connect(func(index: int) -> void: settings.set_max_fps(_fps.get_item_id(index)))
 	_row(grid, "Frame rate limit", _fps)
+	if show_quality and not settings.quality_presets.is_empty():
+		# Right over the options it sets. "Custom" says none of them fits what the
+		# options are on; it is nothing to pick.
+		_quality = OptionButton.new()
+		_quality.name = "Quality"
+		for text in settings.quality_preset_names():
+			_quality.add_item(tr(text))
+		_quality.add_item(tr("Custom"))
+		_quality.set_item_disabled(_quality.item_count - 1, true)
+		_quality.item_selected.connect(func(index: int) -> void: settings.apply_quality_preset(index))
+		_row(grid, "Quality", _quality)
 	if show_render_scale:
 		_render_scale = _slider("RenderScale", settings.min_render_scale * 100.0, 100.0, 5.0)
 		var value := Label.new()
@@ -459,6 +549,7 @@ func _build_controls() -> void:
 	page.add_theme_constant_override("separation", 6)
 	var scroll := ScrollContainer.new()
 	scroll.follow_focus = true
+	scroll.resized.connect(_keep_focus_in_sight.bind(scroll), CONNECT_DEFERRED)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_add_tab(scroll, "Controls")
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -539,6 +630,10 @@ func _binding_row(text: String, cells: Array) -> HBoxContainer:
 			cell = heading
 		# The pad column is the wider: moving often has a stick and a d-pad.
 		cell.custom_minimum_size = Vector2(190 if i == 0 else 270, 32)
+		if i == 1:
+			# It also gets most of a wider panel.
+			cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cell.size_flags_stretch_ratio = 3.0
 		row.add_child(cell)
 	return row
 
@@ -589,6 +684,9 @@ func _sync_from_settings() -> void:
 		if _fps.get_item_index(settings.max_fps) < 0:
 			_fill_fps()
 		_fps.select(_fps.get_item_index(settings.max_fps))
+	if _quality != null:
+		var preset := settings.quality_preset()
+		_quality.select(preset if preset >= 0 else _quality.item_count - 1)
 	if _render_scale != null:
 		_set_range(_render_scale, roundf(settings.render_scale * 100.0))
 	if _msaa != null:
@@ -668,11 +766,26 @@ func _set_hint(text: String, warn: bool = false) -> void:
 		_hint.remove_theme_color_override("font_color")
 
 
+## A hint on more lines leaves the list less room: what has the focus stays in sight.
+func _keep_focus_in_sight(scroll: ScrollContainer) -> void:
+	if not scroll.is_visible_in_tree():
+		return
+	var focused := get_viewport().gui_get_focus_owner()
+	if focused != null and scroll.is_ancestor_of(focused):
+		scroll.ensure_control_visible(focused)
+
+
 func _on_tab_changed(_index: int) -> void:
 	_cancel_capture()
-	var page := _tabs.get_current_tab_control()
+	_show_tab_hint()
+
+
+func _show_tab_hint() -> void:
+	var page := _tabs.get_current_tab_control() if _tabs != null else null
 	if page != null and page.name == &"Controls":
 		_set_hint(tr("Select a binding, then press the new input."))
+	elif page != null and page.name == &"Display" and settings != null and settings.alt_enter_fullscreen:
+		_set_hint(tr("Alt+Enter switches between a window and fullscreen at any time."))
 	else:
 		_set_hint("")
 
@@ -709,20 +822,32 @@ func _begin_capture(action: String, slot: int) -> void:
 	if settings == null:
 		return
 	_capture.axis_threshold = axis_capture_threshold
+	_capture.cancel_buttons = cancel_pad_buttons
 	_capture.begin(action, slot)
 	var label := tr(settings.action_label(action))
-	if slot == WimiInputEvents.Slot.KEYBOARD:
-		_set_hint(tr("Press a key or mouse button for %s. Esc or a controller button cancels.") % label)
+	if cancel_pad_buttons.is_empty():
+		if slot == WimiInputEvents.Slot.KEYBOARD:
+			_set_hint(tr("Press a key or mouse button for %s. Esc or a controller button cancels.") % label)
+		else:
+			_set_hint(tr("Press a controller button, trigger or stick for %s. Esc or a mouse click cancels.") % label)
 	else:
-		_set_hint(tr("Press a controller button, trigger or stick for %s. Esc or a mouse click cancels.") % label)
+		var names := PackedStringArray()
+		for button in cancel_pad_buttons:
+			names.append(WimiInputEvents.label(WimiInputEvents.pad_button(button as JoyButton), current_pad_style()))
+		if slot == WimiInputEvents.Slot.KEYBOARD:
+			_set_hint(tr("Press a key or mouse button for %s. Esc or %s cancels.") % [label, ", ".join(names)])
+		else:
+			_set_hint(tr("Press a controller button, trigger or stick for %s. Esc or %s cancels.") % [label, ", ".join(names)])
 	_refresh_binding_buttons()
+	capture_changed.emit(true)
 
 
 func _cancel_capture() -> void:
 	if not _capture.cancel():
 		return
-	_set_hint("")
+	_show_tab_hint()
 	_refresh_binding_buttons()
+	capture_changed.emit(false)
 
 
 func _finish_capture(event: InputEvent) -> void:
@@ -762,10 +887,17 @@ func _input(event: InputEvent) -> void:
 		WimiBindingCapture.Result.IGNORED:
 			return
 		WimiBindingCapture.Result.BOUND:
-			_finish_capture(_capture.event)
+			if settings.reserved_by(_capture.event).is_empty():
+				_finish_capture(_capture.event)
+				capture_changed.emit(false)
+			else:
+				# Still waiting, for one the game doesn't keep for itself.
+				_set_hint(tr("%s is the game's own and can't be changed. Press another.") % WimiInputEvents.label(_capture.event, current_pad_style()), true)
+				_capture.begin(_capture.action, _capture.slot)
 		WimiBindingCapture.Result.CANCELLED:
-			_set_hint("")
+			_show_tab_hint()
 			_refresh_binding_buttons()
+			capture_changed.emit(false)
 	_handled()
 
 

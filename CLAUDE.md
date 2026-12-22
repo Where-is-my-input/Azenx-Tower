@@ -12,11 +12,11 @@ game polished, not grown (21 December 2026): the queue is
 - `code/system/global.gd` (autoload `Global`): the signal bus, game mode, seed,
   floor number, run timer, and the one player instance, which is moved from
   scene to scene.
-- **The normal floor is `code/debug/debug.tscn`**, despite its name: it spawns
-  the player, enemies, items, spikes and the exit.
+- `code/world/floor.tscn` is the normal floor: it spawns the player, enemies, items, spikes
+  and the exit.
   `code/tile_set/autotile.gd` generates the map from noise.
 - `Global.changeFloor()` picks the next scene: every 10th floor is the boss
-  (`code/boss/`), prime floors (and floor 1) are a campfire that heals, the
+  (`code/boss/`), odd prime floors (and floor 1) are a campfire that heals, the
   rest are normal. Arcade starts at floor 0 and is won by beating the floor 10
   boss; Endless has no end. Every run starts with a new climber on floor 0.
 - A turn: the player emits `Global.nextTurn`; `debug.gd`, the boss or the
@@ -29,8 +29,10 @@ game polished, not grown (21 December 2026): the queue is
   and `prompt(action)` for the key or button to show.
 - Nothing may leave the tree inside a collision signal: use `call_deferred`, as the
   doors do. Set the player's position, call `enterFloor()`, then `add_child`.
-- `code/main.tscn` and `code/system/debugger.tscn` are leftover debug tools:
-  nothing in the game opens them.
+- Text: everything the player reads goes through `tr()` or is a scene's text, and is listed in
+  `translations/azenx.pot`. After changing any, run `tools/strings.gd` (its head says how);
+  `tests/strings_test.gd` fails until then. A language is a `<language>.po` made from that file.
+- Untyped code is a compile error (`untyped_declaration` in `project.godot`).
 
 ## Running Godot
 

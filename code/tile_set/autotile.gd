@@ -44,7 +44,7 @@ func generate() -> void:
 	Global.spawnExit.emit(exit)
 	spawnRest()
 	randomize()
-	tile_set.setBorder(size)
+	tile_set.setBorder(Vector2i(size))
 	Global.floorGenerated.emit()
 
 func readNoise(floorSeed: int) -> void:

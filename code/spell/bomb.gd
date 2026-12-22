@@ -1,34 +1,37 @@
 extends Node2D
 
-@export var direction:Vector2 = Vector2(1,0)
-@export var speed:Vector2 = Vector2(16, 16)
-@export var damage:int = 5
-@export var spellName = "Bomb"
+const SPELL: PackedScene = preload("res://code/spell/spell.tscn")
+const ENEMY_SPELL: PackedScene = preload("res://code/enemy/enemy_spell.tscn")
+const DIRECTIONS: Array[Vector2] = [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1),
+		Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]
+
+@export var direction: Vector2 = Vector2.RIGHT
+@export var speed: Vector2 = Vector2(16, 16)
+@export var damage: int = 5
+@export var spellName: String = "Bomb"
+
 @onready var as_bomb: AnimatedSprite2D = $asBomb
 
-var directions = [Vector2(1,0), Vector2(-1,0), Vector2(0,1), Vector2(0,-1), Vector2(1,1), Vector2(-1,1), Vector2(1,-1), Vector2(-1,-1)]
-var manaDamage = 0
-var turnsLeft = 3
-var finished = 8
-const SPELL = preload("res://code/spell/spell.tscn")
-const ENEMY_SPELL = preload("res://code/enemy/enemy_spell.tscn")
-
-var parent = null
-var exploded = false
-var enemyBomb = false
+var manaDamage: int = 0
+var turnsLeft: int = 3
+## Explosions still on their way.
+var flying: int = DIRECTIONS.size()
+## Who dropped it: the player's body, or the boss.
+var parent: Node2D = null
+var exploded: bool = false
+var enemyBomb: bool = false
 
 func _ready() -> void:
-	Global.connect("nextTurn", turnEnd)
-	damage = damage
+	Global.nextTurn.connect(turnEnd)
 	parent = get_parent()
 	# It lies on the floor, not on who dropped it, and goes when the floor goes.
-	var dropper = parent if enemyBomb else parent.get_parent()
+	var dropper: Node = parent if enemyBomb else parent.get_parent()
 	parent.spellFinished()
 	parent.remove_child(self)
 	dropper.add_sibling(self)
 	global_position = parent.global_position
 
-func turnEnd():
+func turnEnd() -> void:
 	turnsLeft -= 1
 	match turnsLeft:
 		1:
@@ -40,20 +43,20 @@ func turnEnd():
 		exploded = true
 		explode()
 
-func explode():
-	for c in finished:
-		var explosion = SPELL.instantiate() if !enemyBomb else ENEMY_SPELL.instantiate()
-		explosion.direction = directions[c]
+func explode() -> void:
+	for towards: Vector2 in DIRECTIONS:
+		var explosion: Node2D = (ENEMY_SPELL if enemyBomb else SPELL).instantiate()
+		explosion.direction = towards
 		explosion.manaDamage = manaDamage
 		explosion.damage = damage
 		if enemyBomb: explosion.tree_exited.connect(spellFinished)
 		add_child(explosion)
 
-func spellFinished():
-	finished -= 1
-	if finished <= 0:
+func spellFinished() -> void:
+	flying -= 1
+	if flying <= 0:
 		queue_free()
 
-func getXP(xp = 1):
-	if parent == null: return
-	parent.getXP(xp + randi_range(0, sqrt(xp)))
+func getXP(xp: int = 1) -> void:
+	if !is_instance_valid(parent): return
+	parent.getXP(xp + randi_range(0, int(sqrt(xp))))

@@ -3,7 +3,7 @@ extends WimiNodeTestCase
 
 const BOSS: String = "res://code/boss/boss_phase_one.tscn"
 const CAMP: String = "res://code/world/camp_fire.tscn"
-const NORMAL: String = "res://code/debug/debug.tscn"
+const NORMAL: String = "res://code/world/floor.tscn"
 
 
 func after_each() -> void:
@@ -62,6 +62,7 @@ func test_nothing_happens_before_the_first_step() -> void:
 func test_the_boss_room_after_a_tiny_floor() -> void:
 	await Play.open_floor(self, 0)
 	Play.body().limitCamera(-128, 448, -128, 448)
+	Global.mapArea = Rect2(-128, -128, 576, 576)
 	var room: Node = (load("res://code/boss/boss_phase_one.tscn") as PackedScene).instantiate()
 	Global.player.get_parent().remove_child(Global.player)
 	add_child(room)
@@ -86,7 +87,7 @@ func test_the_old_place_opens_no_door() -> void:
 		await physics_frames(3)
 		Global.player.get_parent().remove_child(Global.player)
 		Global.floor = 0
-		await Play.enter(self, "res://code/debug/debug.tscn")
+		await Play.enter(self, "res://code/world/floor.tscn")
 		await physics_frames(3)
 		check_eq(Global.floor, 0, "still on the floor just entered (%s)" % Global.seed)
 		await Play.leave(self)
