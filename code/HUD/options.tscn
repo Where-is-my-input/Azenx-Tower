@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://addons/wimi_settings/wimi_settings_menu.tscn" id="20_menu"]
 [ext_resource type="Script" path="res://code/HUD/options.gd" id="1_m3uou"]
 [ext_resource type="AudioStream" uid="uid://ddcw3xxey6gxd" path="res://assets/swishes/swish-1.wav" id="2_7ghcn"]
-[ext_resource type="Texture2D" uid="uid://b3fx8j4wl8d8d" path="res://assets/backgrounds/forge.png" id="2_nsqp6"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forge.png" id="2_nsqp6"]
 [ext_resource type="AudioStream" uid="uid://cxdmc3rtyaxc5" path="res://assets/swishes/swish-2.wav" id="3_xivc1"]
 [ext_resource type="AudioStream" uid="uid://dugjmjv7a553c" path="res://assets/swishes/swish-3.wav" id="4_5jyph"]
 [ext_resource type="AudioStream" uid="uid://xqn5jp3ig3d7" path="res://assets/swishes/swish-4.wav" id="5_yom6r"]
@@ -40,10 +40,13 @@ grow_vertical = 2
 script = ExtResource("1_m3uou")
 
 [node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1152.0
+offset_bottom = 648.0
 texture = ExtResource("2_nsqp6")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="WimiSettingsMenu" parent="." instance=ExtResource("20_menu")]
 layout_mode = 1

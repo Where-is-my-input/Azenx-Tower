@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://brveyty5032lc"]
 
 [ext_resource type="Script" path="res://code/world/floor_exit.gd" id="1_ymutr"]
-[ext_resource type="Texture2D" uid="uid://btgafsadnb0qp" path="res://assets/sprites/door.png" id="2_ngihv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/door.png" id="2_ngihv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6pjve"]
 size = Vector2(50, 50)
@@ -16,7 +16,7 @@ shape = SubResource("RectangleShape2D_6pjve")
 debug_color = Color(0.75933, 0.224415, 0.958206, 0.42)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.170732, 0.170732)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_ngihv")
 
 [connection signal="body_entered" from="a2dExit" to="." method="_on_a_2d_exit_body_entered"]

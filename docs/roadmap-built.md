@@ -310,3 +310,38 @@ Fixed with N8, since a run could not be played through without them:
     The background, the logo and the portrait are as they were.
   - Checked: 50 game tests pass, among them that every screen fits the window; each screen looked at in a windowed screenshot,
     before and after in `docs/references/n23/`. Not checked in a browser.
+
+### N24. Characters and items in one style
+
+- N24. **Characters and items in one style (L).** Added 22 December 2026.
+  - **Your answer (22 December 2026):** "All assets should be redrawn, you redraw them or use codex to draw them."
+  - Climber, boss, enemies, items, spells, spikes, door, bonfire and the teleport icon as one pixel art, drawn by
+    Codex from the old pictures, so everyone stays who they are.
+  - **Done when:** they look drawn by one hand, in screenshots before and after.
+  - **Built (22 December 2026, drawn by Codex, cut and placed by Claude on Opus):** every sprite is redrawn as one
+    pixel art from the old pictures: climber, boss, zombie, wolf, goblin, axe, sword, heart, scroll, three bombs,
+    fireball, claws, swing, spikes, door, bonfire and a winged boot for the teleport.
+    - Codex's sheets are in `art/`; `tools/sprites.gd` cuts them onto a true pixel grid and writes `assets/sprites/`.
+      The old pictures are in `art/old/`, out of the game.
+    - `tests/sprites_test.gd`: no figure is taller or wider than its frame.
+    - [Before and after](references/n24/characters.png), [every sprite at its size](references/n24/every_sprite.png).
+    - Checked by the game's 51 tests and windowed screenshots, not in a browser nor by hand.
+
+### N25. Backgrounds, logo and portrait redrawn
+
+- N25. **Backgrounds, logo and portrait redrawn (M, after N24).** Added 22 December 2026, from the same answer.
+  - **Done when:** the menus and the end screens match the game, before and after.
+  - **Built (22 December 2026, drawn by Codex, cut and placed by Claude on Opus):** the menu's room, the forge behind
+    the settings, the logo and the climber's portrait, in the same pixel art. The game's icon is the logo's tower.
+    The studio card (`wimiProductions.png`) is not part of this.
+    - [Before and after](references/n25/menus.png).
+
+### N26. Our own stone tiles
+
+- N26. **Our own stone tiles (M, after N24).** Added 22 December 2026, from the same answer.
+  - The floors, walls and torches still come from the CC0 dungeon tileset.
+  - **Done when:** no floor uses it, and the walls and floors read as well as now.
+  - **Built (22 December 2026, drawn by Codex, cut and placed by Claude on Opus):** floors, brick walls, their lit
+    edges and the torches come from our own `assets/tilesets/stone.png`. The CC0 tileset is left only in the hidden
+    collision maps, so it stays in the credits.
+    - [Before and after](references/n26/stone.png).

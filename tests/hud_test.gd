@@ -34,7 +34,7 @@ func test_it_shows_the_climber() -> void:
 	check(not hud.spell_slot.visible, "no spell, no slot")
 	body.equipSpell(BOMB)
 	check(hud.spell_slot.visible, "a spell gets one")
-	check_eq(hud.spell_slot.icon.texture.resource_path, "res://assets/sprites/items/16_bit_bomb3.png", "with its picture")
+	check_eq(hud.spell_slot.icon.texture.resource_path, "res://assets/sprites/items/bomb1.png", "with its picture")
 
 
 func test_everything_fits_and_nothing_overlaps() -> void:

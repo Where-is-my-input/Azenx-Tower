@@ -4,8 +4,8 @@
 [ext_resource type="Script" path="res://code/player/cb_2_player.gd" id="1_2deyc"]
 [ext_resource type="Script" path="res://code/player/player.gd" id="1_311vf"]
 [ext_resource type="PackedScene" uid="uid://cbc48nnocleha" path="res://code/weapon/weapon.tscn" id="3_1aakv"]
-[ext_resource type="Texture2D" uid="uid://wc4yl75k2jap" path="res://assets/sprites/sprite_main2.png" id="3_gmpgg"]
-[ext_resource type="Texture2D" uid="uid://bshnfbnvdeny2" path="res://assets/sprites/slash.png" id="4_08wmr"]
+[ext_resource type="Texture2D" path="res://assets/sprites/climber.png" id="3_gmpgg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/slash.png" id="4_08wmr"]
 [ext_resource type="AudioStream" uid="uid://g4ck264ke0e7" path="res://assets/sfx/RPG Voice Starter Pack/Type 3/attack1.wav" id="8_7lfva"]
 [ext_resource type="AudioStream" uid="uid://dneot66j3o3g7" path="res://assets/sfx/RPG Voice Starter Pack/Type 3/attack2.wav" id="9_vx5dt"]
 [ext_resource type="AudioStream" uid="uid://0iekq7hxsgog" path="res://assets/sfx/RPG Voice Starter Pack/Type 3/attack3.wav" id="10_0un55"]
@@ -18,51 +18,51 @@ size = Vector2(60, 60)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p2et3"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(0, 0, 265, 265)
+region = Rect2(0, 0, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bmmny"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(530, 0, 265, 265)
+region = Rect2(456, 0, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ape1i"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(265, 0, 265, 265)
+region = Rect2(228, 0, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cv8c7"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(0, 795, 265, 265)
+region = Rect2(0, 684, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mloud"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(265, 795, 265, 265)
+region = Rect2(228, 684, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wcdak"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(530, 795, 265, 265)
+region = Rect2(456, 684, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m12dn"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(0, 530, 265, 265)
+region = Rect2(0, 456, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8lec0"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(265, 530, 265, 265)
+region = Rect2(228, 456, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xmp62"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(530, 530, 265, 265)
+region = Rect2(456, 456, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xd8km"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(0, 265, 265, 265)
+region = Rect2(0, 228, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_msb5r"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(265, 265, 265, 265)
+region = Rect2(228, 228, 228, 228)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xab4"]
 atlas = ExtResource("3_gmpgg")
-region = Rect2(530, 265, 265, 265)
+region = Rect2(456, 228, 228, 228)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6g7i2"]
 animations = [{
@@ -224,7 +224,7 @@ shape = SubResource("RectangleShape2D_yalc6")
 
 [node name="asPlayer" type="AnimatedSprite2D" parent="cb2Player"]
 z_index = 5
-position = Vector2(0, -15)
+position = Vector2(0, -18)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_6g7i2")
 animation = &"up"
@@ -237,7 +237,7 @@ weaponType = 4
 
 [node name="sprHit" type="Sprite2D" parent="cb2Player"]
 visible = false
-scale = Vector2(0.0949555, 0.0949555)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("4_08wmr")
 
 [node name="aim" type="Node2D" parent="cb2Player"]

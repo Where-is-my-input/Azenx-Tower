@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://ba8ft4ib4c3re"]
 
 [ext_resource type="Script" path="res://code/spell/spell.gd" id="1_mfrcm"]
-[ext_resource type="Texture2D" uid="uid://q3gbk2ch1tm6" path="res://assets/sprites/fireball.png" id="2_3wyb5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fireball.png" id="2_3wyb5"]
 [ext_resource type="AudioStream" uid="uid://dvh28uehfprie" path="res://assets/sfx/foom_0.wav" id="3_wdm3j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_icwjo"]
@@ -17,7 +17,7 @@ shape = SubResource("RectangleShape2D_icwjo")
 debug_color = Color(0.845168, 0, 0.255065, 0.42)
 
 [node name="sprSpell" type="Sprite2D" parent="."]
-scale = Vector2(0.0949555, 0.0949555)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_3wyb5")
 
 [node name="aspSpell" type="AudioStreamPlayer2D" parent="."]

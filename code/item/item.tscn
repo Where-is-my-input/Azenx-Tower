@@ -1,12 +1,12 @@
 [gd_scene load_steps=10 format=3 uid="uid://cmai67pboveuv"]
 
 [ext_resource type="Script" path="res://code/item/item.gd" id="1_mondr"]
-[ext_resource type="Texture2D" uid="uid://crd7t3jv3j2t8" path="res://assets/sprites/items/axe.png" id="1_rv18i"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/axe.png" id="1_rv18i"]
 [ext_resource type="PackedScene" uid="uid://ba8ft4ib4c3re" path="res://code/spell/spell.tscn" id="2_fo5vn"]
-[ext_resource type="Texture2D" uid="uid://dtt2lnvxlgo7t" path="res://assets/sprites/items/sword.png" id="2_icy3x"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/sword.png" id="2_icy3x"]
 [ext_resource type="PackedScene" uid="uid://ddmo8fvsadupj" path="res://code/spell/bomb.tscn" id="3_clqao"]
-[ext_resource type="Texture2D" uid="uid://cxc5ib0lud5g8" path="res://assets/sprites/items/16_bit_bomb3.png" id="5_wx16b"]
-[ext_resource type="Texture2D" uid="uid://b7wjwgq1fmlxx" path="res://assets/sprites/items/fire-scroll.png" id="6_u7hwo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/bomb1.png" id="5_wx16b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/scroll.png" id="6_u7hwo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wnasd"]
 size = Vector2(32, 32)
@@ -58,7 +58,7 @@ shape = SubResource("RectangleShape2D_wnasd")
 debug_color = Color(0.713981, 0.258197, 1, 0.42)
 
 [node name="asItem" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.218115, 0.218115)
+scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_l734c")
 animation = &"bomb"
 

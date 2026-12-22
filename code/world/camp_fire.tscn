@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://code/world/camp_fire.gd" id="1_x5sxx"]
 [ext_resource type="PackedScene" uid="uid://bh2fb1qlrsyii" path="res://code/tile_set/tile_set.tscn" id="1_xbuhe"]
-[ext_resource type="Texture2D" uid="uid://b82nn6nvhac5i" path="res://assets/sprites/bonfire.png" id="2_ckprf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bonfire.png" id="2_ckprf"]
 [ext_resource type="PackedScene" uid="uid://cfofqdy6jgjoe" path="res://code/HUD/in_game_hud.tscn" id="4_46thh"]
 [ext_resource type="PackedScene" uid="uid://brveyty5032lc" path="res://code/world/floor_exit.tscn" id="5_3eb88"]
 
@@ -21,6 +21,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAAAAAAAAAA
 
 [node name="sprBonfire" type="Sprite2D" parent="bonfire"]
 position = Vector2(544, 288)
+scale = Vector2(1.3333, 1.3333)
 texture = ExtResource("2_ckprf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="bonfire"]

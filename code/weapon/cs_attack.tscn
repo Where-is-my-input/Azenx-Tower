@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://d1irf1eylk16h"]
 
 [ext_resource type="Script" path="res://code/weapon/cs_attack.gd" id="1_yfi0i"]
-[ext_resource type="Texture2D" uid="uid://cj0ijgsy1de1v" path="res://assets/sprites/swipe.png" id="3_3jva5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/swipe.png" id="3_3jva5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c14rp"]
 size = Vector2(64, 64)
@@ -104,8 +104,8 @@ libraries = {
 }
 
 [node name="sprSwipe" type="Sprite2D" parent="."]
-modulate = Color(0.75, 0.88, 1, 0.9)
+
 position = Vector2(21, 0)
 rotation = 0.714815
-scale = Vector2(0.106164, 0.106164)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("3_3jva5")

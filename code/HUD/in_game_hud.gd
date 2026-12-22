@@ -6,8 +6,8 @@ const LBL_ANIMATED_LOG: PackedScene = preload("res://code/HUD/lbl_animated_log.t
 const PICTURES: Dictionary[int, Texture2D] = {
 	Global.weaponType.SWORD: preload("res://assets/sprites/items/sword.png"),
 	Global.weaponType.AXE: preload("res://assets/sprites/items/axe.png"),
-	Global.weaponType.FIREBALL: preload("res://assets/sprites/items/fire-scroll.png"),
-	Global.weaponType.BOMB: preload("res://assets/sprites/items/16_bit_bomb3.png"),
+	Global.weaponType.FIREBALL: preload("res://assets/sprites/items/scroll.png"),
+	Global.weaponType.BOMB: preload("res://assets/sprites/items/bomb1.png"),
 }
 ## More lines than this would reach the slots below.
 const LOG_LINES: int = 12

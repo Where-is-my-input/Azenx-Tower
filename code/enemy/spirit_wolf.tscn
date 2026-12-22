@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://bjrq5jrxiwxpi"]
 
 [ext_resource type="PackedScene" uid="uid://c3wkbrky7csoc" path="res://code/enemy/enemy.tscn" id="1_31m3u"]
-[ext_resource type="Texture2D" uid="uid://d3qebj6pg3vo" path="res://assets/sprites/mobs/GreatoDoggo.png" id="2_yhqpl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mobs/wolf.png" id="2_yhqpl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u840u"]
 resource_local_to_scene = true

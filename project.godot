@@ -11,12 +11,12 @@ config_version=5
 [application]
 
 config/name="Azenx Tower"
-config/version="0.1.20"
+config/version="0.1.21"
 run/main_scene="res://code/HUD/main_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/image="res://assets/sprites/wimiProductions.png"
-config/icon="res://assets/sprites/AzentTower.png"
+config/icon="res://assets/sprites/icon.png"
 
 [autoload]
 

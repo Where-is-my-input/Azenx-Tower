@@ -26,6 +26,15 @@ taken in. So save, then say so.
 - [N22](docs/roadmap-built.md#n22-a-hud-of-one-piece) (the new HUD). [Before and after](docs/references/n22/hud.png). One choice:
   - Health moved from the top middle to the top left and is red, not green. Keep it so?
 
+- [N24](docs/roadmap-built.md#n24-characters-and-items-in-one-style) (everyone redrawn). [Before and after](docs/references/n24/characters.png),
+  [every sprite](docs/references/n24/every_sprite.png). Two choices:
+  - Is everyone still who they were, or should any one be drawn again?
+  - The sword was rainbow-coloured and is now steel. Keep the steel, or bring the colours back?
+- [N25](docs/roadmap-built.md#n25-backgrounds-logo-and-portrait-redrawn) (menu room, forge, logo, portrait). [Before and after](docs/references/n25/menus.png). One choice:
+  - Are the new logo and portrait right for the game?
+- [N26](docs/roadmap-built.md#n26-our-own-stone-tiles) (our own stone). [Before and after](docs/references/n26/stone.png). One choice:
+  - Are the floors too busy with cracks and specks, or right?
+
 **Tier D**
 
 **Tier E**

@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://cfofqdy6jgjoe"]
 
 [ext_resource type="Script" path="res://code/HUD/in_game_hud.gd" id="1_hud"]
-[ext_resource type="Texture2D" path="res://assets/sprites/dashUpgrade.png" id="2_dash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/teleport.png" id="2_dash"]
 [ext_resource type="Theme" path="res://code/HUD/stone.tres" id="3_stone"]
 [ext_resource type="PackedScene" uid="uid://bgp0runia386e" path="res://code/HUD/hb_resource.tscn" id="5_slot"]
 [ext_resource type="PackedScene" path="res://code/HUD/pause_menu.tscn" id="6_pause"]

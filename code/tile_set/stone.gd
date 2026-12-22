@@ -2,15 +2,19 @@ extends Node2D
 ## What a floor looks like: paving, brick walls with a lit rim, and torches.
 ## It only draws. What is wall and what is floor is up to the tile maps.
 
-## The sheet's tiles are 16 px, a cell of the game is 64.
-const SHEET: Texture2D = preload("res://assets/tilesets/dungeon_tiles.png")
-const PIXEL: float = 4.0
+## The sheet's tiles are 32 px, a cell of the game is 64. tools/sprites.gd makes it.
+const SHEET: Texture2D = preload("res://assets/tilesets/stone.png")
+const PIXEL: float = 2.0
+const TILE: float = 32.0
+## How thick the lit cap of a wall is.
+const CAP: float = 8.0
 const CELL: float = 64.0
 
-const PLAIN: Array[Vector2] = [Vector2(48, 64), Vector2(64, 64), Vector2(48, 80)]
-const WORN: Array[Vector2] = [Vector2(80, 48), Vector2(48, 48), Vector2(64, 48)]
-const DRAIN: Vector2 = Vector2(192, 56)
-const TORCH: Rect2 = Rect2(192, 131, 7, 20)
+## Places in the sheet, in tiles.
+const PLAIN: Array[Vector2] = [Vector2(0, 0), Vector2(0, 0), Vector2(1, 0)]
+const WORN: Vector2 = Vector2(2, 0)
+const DRAIN: Vector2 = Vector2(3, 0)
+const TORCH: Vector2 = Vector2(3, 1)
 const JOINT: Color = Color(0.1, 0.09, 0.14, 0.35)
 const SHADE: Color = Color(0.06, 0.05, 0.1, 0.4)
 const FIRELIGHT: Color = Color(1.0, 0.55, 0.2, 0.34)
@@ -94,7 +98,7 @@ func _draw() -> void:
 	for cell: Vector2i in open: drawFloor(cell)
 	for cell: Vector2i in faces: drawFace(cell)
 	for cell: Vector2i in torches:
-		piece(cell, TORCH, Vector2(4.5, -2))
+		piece(cell, Rect2(TORCH * TILE, Vector2(TILE, TILE)), Vector2(0, 2))
 
 
 ## Part of the sheet, `at` sheet pixels into the cell.
@@ -105,23 +109,21 @@ func piece(cell: Vector2i, region: Rect2, at: Vector2 = Vector2.ZERO, tint: Colo
 func drawFloor(cell: Vector2i) -> void:
 	var from: Vector2 = Vector2(cell) * CELL
 	var at: Vector2 = PLAIN[chance(cell, PLAIN.size())]
-	if chance(cell + Vector2i(5, 3), 11) == 0: at = WORN[chance(cell, WORN.size())]
+	if chance(cell + Vector2i(5, 3), 11) == 0: at = WORN
 	if chance(cell + Vector2i(13, 17), 120) == 0: at = DRAIN
 	var light: float = 1.0 + 0.035 * (chance(cell + Vector2i(31, 7), 5) - 2)
-	piece(cell, Rect2(at, Vector2(16, 16)), Vector2.ZERO, Color(light, light, light))
+	piece(cell, Rect2(at * TILE, Vector2(TILE, TILE)), Vector2.ZERO, Color(light, light, light))
 	# The joints between the slabs show the steps.
-	draw_rect(Rect2(from, Vector2(CELL, PIXEL)), JOINT)
-	draw_rect(Rect2(from, Vector2(PIXEL, CELL)), JOINT)
+	draw_rect(Rect2(from, Vector2(CELL, PIXEL * 2)), JOINT)
+	draw_rect(Rect2(from, Vector2(PIXEL * 2, CELL)), JOINT)
 	if !open.has(cell + Vector2i.UP):
-		draw_rect(Rect2(from, Vector2(CELL, PIXEL * 2)), SHADE)
 		draw_rect(Rect2(from, Vector2(CELL, PIXEL * 4)), SHADE)
+		draw_rect(Rect2(from, Vector2(CELL, PIXEL * 8)), SHADE)
 
 
 ## The front of a wall: its lit edge, the bricks and their foot.
 func drawFace(cell: Vector2i) -> void:
-	var x: float = 32 + 16 * posmod(cell.x, 3)
-	piece(cell, Rect2(x, 188, 16, 11))
-	piece(cell, Rect2(x, 203, 16, 5), Vector2(0, 11))
+	piece(cell, Rect2(Vector2(posmod(cell.x, 5) % 3, 1) * TILE, Vector2(TILE, TILE)))
 
 
 func drawSolid() -> void:
@@ -137,11 +139,11 @@ func drawSolid() -> void:
 
 ## The lit edges of the walls beside and below a cell of floor.
 func drawRims(cell: Vector2i) -> void:
-	var across: float = 48 + 16 * posmod(cell.x, 3)
-	var along: float = 48 + 16 * posmod(cell.y, 3)
+	var across: float = TILE * (posmod(cell.x, 5) % 3)
+	var along: float = TILE * (posmod(cell.y, 5) % 3)
 	var right: Vector2i = cell + Vector2i.RIGHT
 	var left: Vector2i = cell + Vector2i.LEFT
 	var below: Vector2i = cell + Vector2i.DOWN
-	if !open.has(right) && !faces.has(right): piece(right, Rect2(32, along, 5, 16), Vector2.ZERO, Color.WHITE, solid)
-	if !open.has(left) && !faces.has(left): piece(left, Rect2(107, along, 5, 16), Vector2(11, 0), Color.WHITE, solid)
-	if !open.has(below) && !faces.has(below): piece(below, Rect2(across, 32, 16, 5), Vector2.ZERO, Color.WHITE, solid)
+	if !open.has(right) && !faces.has(right): piece(right, Rect2(along, TILE * 2, CAP, TILE), Vector2.ZERO, Color.WHITE, solid)
+	if !open.has(left) && !faces.has(left): piece(left, Rect2(along, TILE * 3, CAP, TILE), Vector2(TILE - CAP, 0), Color.WHITE, solid)
+	if !open.has(below) && !faces.has(below): piece(below, Rect2(across, TILE, TILE, CAP), Vector2.ZERO, Color.WHITE, solid)

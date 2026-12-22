@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://orvbd257sfrn"]
 
 [ext_resource type="PackedScene" uid="uid://c3wkbrky7csoc" path="res://code/enemy/enemy.tscn" id="1_c1xqx"]
-[ext_resource type="Texture2D" uid="uid://b01e403yehysc" path="res://assets/sprites/mobs/orc.png" id="2_05lbf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mobs/goblin.png" id="2_05lbf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_77cbf"]
 resource_local_to_scene = true

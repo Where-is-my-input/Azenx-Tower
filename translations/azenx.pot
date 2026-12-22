@@ -49,6 +49,9 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
+msgid "Drawn with Codex (AI) from the\ngame's first sprites"
+msgstr ""
+
 msgid "Dungeon tileset - Buch"
 msgstr ""
 
@@ -59,9 +62,6 @@ msgid "Female RPG Voice Starter Pack - cicifyre"
 msgstr ""
 
 msgid "Final time:"
-msgstr ""
-
-msgid "Fire/Flame - KerteX_\nPapers - Kutejnikov\n16-bit animated bomb - victordelimaw"
 msgstr ""
 
 msgid "Fireball"
@@ -127,6 +127,9 @@ msgstr ""
 msgid "Programming"
 msgstr ""
 
+msgid "Redrawn pictures"
+msgstr ""
+
 msgid "Resume"
 msgstr ""
 
@@ -140,9 +143,6 @@ msgid "Spirit Wolf"
 msgstr ""
 
 msgid "Sprites"
-msgstr ""
-
-msgid "Sprites from OpenGameArt"
 msgstr ""
 
 msgid "Swishes Sound Pack - artisticdude\nSpell 4 (fire) - Bart K. (CC BY 3.0)\nLevel up, power up, Coin get (13 Sounds) - wobbleboxx"
