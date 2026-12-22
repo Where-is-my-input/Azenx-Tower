@@ -4,8 +4,8 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	floorGenerated()
 	tile_set.signalSize()
+	floorGenerated()
 	Global.soundTrack.playBoss()
 
 func floorGenerated():
@@ -20,10 +20,11 @@ func gameOver():
 
 func floorOver():
 	Global.soundTrack.playRandom()
+	if Global.currentGameMode == Global.gameMode.ARCADE: Global.timing = false
 	for c in get_children():
 		for cc in c.get_children():
 			if cc.is_in_group("Player"):
-				cc.leaveFloor()
+				cc.leaveFloor.call_deferred()
 	await get_tree().create_timer(1).timeout
 	match Global.currentGameMode:
 		Global.gameMode.ARCADE:

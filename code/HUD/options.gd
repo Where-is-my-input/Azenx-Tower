@@ -1,48 +1,30 @@
 extends Control
+## The options, opened from the main menu as a screen or from the pause menu on
+## top of the floor.
 
-@onready var master: HSlider = $VBoxContainer/master
-@onready var bgm: HSlider = $VBoxContainer/bgm
-@onready var sfx: HSlider = $VBoxContainer/sfx
-@onready var va: HSlider = $VBoxContainer/va
+signal closed
+
+@onready var menu: WimiSettingsMenu = $WimiSettingsMenu
 @onready var aspsfx: AudioStreamPlayer = $sfx
 @onready var aspva: AudioStreamPlayer = $va
-@onready var button: Button = $Button
 
-const DB_MAX = 6
-const DB_MIN = -24
-
-@onready var masterBus = AudioServer.get_bus_index("Master")
-@onready var sfxBus = AudioServer.get_bus_index("sfx")
-@onready var vaBus = AudioServer.get_bus_index("va")
-@onready var bgmBus = AudioServer.get_bus_index("bgm")
-
+func _enter_tree() -> void:
+	($WimiSettingsMenu as WimiSettingsMenu).show_display = !OS.has_feature("web")
 
 func _ready() -> void:
-	GetBaseVolume()
-	button.grab_focus()
-	
-func GetBaseVolume() -> void:
-	master.value = db_to_linear(AudioServer.get_bus_volume_db(masterBus))
-	bgm.value = db_to_linear(AudioServer.get_bus_volume_db(bgmBus))
-	sfx.value = db_to_linear(AudioServer.get_bus_volume_db(sfxBus))
-	va.value = db_to_linear(AudioServer.get_bus_volume_db(vaBus))
+	Settings.setting_changed.connect(sample)
+	menu.closed.connect(leave)
+	menu.open()
 
+## Lets the player hear the volume they are setting.
+func sample(section: String, key: String, _value: Variant) -> void:
+	if section != "audio": return
+	if key == "sfx" && !aspsfx.playing: aspsfx.play()
+	if key == "va" && !aspva.playing: aspva.play()
 
-func _on_master_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(masterBus, linear_to_db(value))
-
-
-func _on_bgm_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(bgmBus, linear_to_db(value))
-
-
-func _on_sfx_value_changed(value: float) -> void:
-	aspsfx.play()
-	AudioServer.set_bus_volume_db(sfxBus, linear_to_db(value))
-
-func _on_va_value_changed(value: float) -> void:
-	aspva.play()
-	AudioServer.set_bus_volume_db(vaBus, linear_to_db(value))
-
-func _on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://code/HUD/main_menu.tscn")
+func leave() -> void:
+	if closed.get_connections().is_empty():
+		get_tree().change_scene_to_file("res://code/HUD/main_menu.tscn")
+	else:
+		closed.emit()
+		queue_free()

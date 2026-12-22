@@ -96,3 +96,85 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
     - **Tests:** `tests/run_test.gd`.
     - **Try by hand:** win or lose an Arcade run, start another; then start Endless.
     - **For you to decide:** whether Endless should start over too.
+
+### N8. Play on a controller
+
+- N8. **Play on a controller (M).** Added 21 December 2026, from the survey.
+  - The d-pad moves through the menu, but A does nothing: the project's own "accept" and "cancel"
+    have keys only. No game action has a pad button.
+  - Use `wimi_input` for rebinding and for prompts that follow the device in use. Today a pickup
+    always shows both "Press numpad 8" and "Press V", and no screen lists the controls.
+  - **Done when:** a run from the menu to the win screen can be played on a pad alone.
+  - ✅ **Built (21 December 2026).** The whole game plays on a pad: d-pad or left stick to walk, A attack, X spell, B teleport, LB/RB its range, Y pick up, Start pause; A and B in the menus.
+    - The Controls page of the options lists every key and button, and each can be changed (`wimi_settings` 1.7.1 with `wimi_input` 1.2.0).
+    - A pickup says "Press V" or "Press Y", after the device used last.
+    - A stick walks in four directions; keys still aim diagonally.
+    - **Tests:** `tests/controls_test.gd` plays with sent pad events: menu, attack, spell, teleport range, pause, options, leaving, credits, doors.
+    - **Not verified:** a real pad in hand, and a whole run from floor 0 to the win on one.
+    - **For you to decide:** the button layout.
+
+### N9. No way to pause or leave a run
+
+- N9. **No way to pause or leave a run (S, after N8).** Added 21 December 2026, from the survey.
+  - Once a run starts, the only ways out are winning, dying or closing the window. The volume
+    options open only from the main menu.
+  - A pause menu: resume, options, main menu (`wimi_ui`). It stops the run timer.
+  - P is set to both "pause" (a debug tool that no scene uses) and "spell": settle that here.
+  - **Done when:** Esc or Start pauses, and the player can go back to the menu.
+  - ✅ **Built (21 December 2026).** Esc or Start pauses: Resume, Options, Main Menu. The run timer waits; the music goes on.
+    - Leaving a run keeps the highest floor for Endless. P is now only the spell key.
+    - **Tests:** `tests/controls_test.gd`; a screenshot of the menu was looked at.
+
+### N10. The seed box traps the keyboard
+
+- N10. **The seed box traps the keyboard (S).** Added 21 December 2026, from the survey.
+  - Moving down to the seed box in the main menu, up doesn't come back out, and Enter types a line
+    break into the seed.
+  - Make it a one-line box.
+  - **Done when:** the keyboard can go in and out of it, and Enter never changes the seed.
+  - ✅ **Built (21 December 2026).** The seed is a one-line box: up and down leave it, also while typing, and Enter never changes it.
+    - On a pad the box can be reached but not typed in.
+    - **Tests:** `tests/controls_test.gd`.
+
+### N11. Options and the Endless floor are forgotten on exit
+
+- N11. **Options and the Endless floor are forgotten on exit (S).** Added 21 December 2026, from the survey.
+  - The game saves nothing. The volumes and the floor Endless continues from last only until it
+    closes.
+  - Use `wimi_settings` for the volumes and `wimi_storage` for the floor.
+  - Opening the options screen also plays the test sounds by itself.
+  - **Done when:** both are still there after closing and opening the game.
+  - ✅ **Built (21 December 2026).** Volumes, window options and changed controls are kept (`user://settings.cfg`), and so are the highest floor and the climber who got there (`user://climb.json`, `wimi_storage` 1.8.0). A broken file starts over.
+    - The climb is saved at every new highest floor, not only when the run ends.
+    - Opening the options is silent; changing a volume plays its sound.
+    - The music's 100% is the level the jam version started with.
+    - **Tests:** `tests/saves_test.gd`.
+    - **Try by hand:** close and open the game in the browser version, which was not tried.
+
+### N12. The run timer shows wrong digits
+
+- N12. **The run timer shows wrong digits (S).** Added 21 December 2026, from the survey.
+  - The final time shows hundredths as if they were thousandths (`20.056` for 20.56 s), and an hour
+    is counted only after 60.
+  - On a loss it also counts the fade to the game over screen.
+  - **Done when:** a test checks times under a minute, over a minute and over an hour.
+  - ✅ **Built (21 December 2026).** The time reads hours:minutes:seconds.thousandths and counts only play: it stops at the death, at the Arcade win and while paused.
+    - **Tests:** `tests/saves_test.gd`, from 7 ms to over an hour.
+
+### N13. A white glare beside small maps
+
+- N13. **A white glare beside small maps (S).** Added 21 December 2026, from the survey.
+  - On a floor narrower than the window, the fog picture behind the map shows as a bright white
+    shape at the sides.
+  - **Done when:** a screenshot of a 5×5 floor has a dark surround.
+  - ✅ **Built (21 December 2026).** The fog behind the map is a dark blue instead of white.
+    - **Checked:** a screenshot of a 6×5 floor.
+
+### Found on the way, 21 December 2026
+
+Fixed with N8, since a run could not be played through without them:
+
+- **A new floor could be skipped, or hurt, on arrival.** For one step the physics still had the player where they stood on the last floor. A door there opened, a spike there hit. In the test, 3 of 3 such floors were skipped before the fix, none after.
+- **The boss room after a very small floor** could put the player in the corner instead of before the boss.
+- **Every door and every death logged an engine error on 4.8.** N1's check had not walked through a door, so its "clean log" was too early.
+- A second hit in the same moment as the killing one no longer logs a script error.

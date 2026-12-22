@@ -102,16 +102,17 @@ func openCorner(room: Dictionary[Vector2i, bool]) -> void:
 		elif cell.y < goal.y: cell.y += 1
 
 ## A cell of the room whose noise is in the range: mostly one of the first, as
-## the floors always were. Any cell of the room when none is in the range.
+## the floors always were, and never the corner. Any cell of the room when none is in the range.
 func pick(room: Dictionary[Vector2i, bool], low: float, high: float, taken: Vector2i) -> Vector2i:
 	var last: Vector2i = taken
 	for cell: Vector2i in cells:
-		if !room.has(cell) || cell == taken || cells[cell] <= low || cells[cell] >= high: continue
+		if !room.has(cell) || cell == taken || cell == Vector2i.ZERO || cells[cell] <= low || cells[cell] >= high: continue
 		last = cell
 		if randf() < 0.1: break
 	if last != taken: return last
 	var free: Array = room.keys()
 	free.erase(taken)
+	if free.size() > 1: free.erase(Vector2i.ZERO)
 	return free[randi_range(0, free.size() - 1)]
 
 func layTiles() -> void:

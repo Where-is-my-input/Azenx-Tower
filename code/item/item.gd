@@ -25,8 +25,7 @@ func _ready() -> void:
 
 func _on_a_item_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		Global.manaLog.emit("Press numpad 8 to pick up the " + weaponName)
-		Global.manaLog.emit("Press V to pick up the " + weaponName)
+		Global.manaLog.emit(tr("Press %s to pick up the %s") % [Settings.prompt("collect"), tr(weaponName)])
 		player = body
 		body.connect("collectItem", collect)
 

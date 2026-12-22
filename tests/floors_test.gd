@@ -46,3 +46,49 @@ func test_levelling_up() -> void:
 	check_eq(body.atk, before["atk"] + 1, "and one attack")
 	check_gt(body.maxHP, before["maxHP"], "and more health")
 	check_eq(body.xp, 0, "the XP is spent")
+
+
+func test_nothing_happens_before_the_first_step() -> void:
+	for i: int in 30:
+		Global.seed = "still %d" % i
+		var scene: Node = await Play.open_floor(self, 0)
+		var body: CharacterBody2D = Play.body()
+		await physics_frames(3)
+		check_eq([Global.floor, body.hp, body.global_position], [0, 25, scene.playerStart], "seed %d" % i)
+		await Play.leave(self)
+	Global.seed = "azenx"
+
+
+func test_the_boss_room_after_a_tiny_floor() -> void:
+	await Play.open_floor(self, 0)
+	Play.body().limitCamera(-128, 448, -128, 448)
+	var room: Node = (load("res://code/boss/boss_phase_one.tscn") as PackedScene).instantiate()
+	Global.player.get_parent().remove_child(Global.player)
+	add_child(room)
+	await physics_frames(2)
+	check_eq(Play.body().global_position, Vector2(608, 544), "the player stands before the boss")
+
+
+## Where the player stood on the last floor must not matter on the next one,
+## even when its door is right there.
+func test_the_old_place_opens_no_door() -> void:
+	var tried: int = 0
+	for i: int in 200:
+		if tried == 3: break
+		Global.seed = "old %d" % i
+		var scene: Node = await Play.open_floor(self, 0)
+		var door: Vector2i = scene.tile.exit
+		await Play.leave(self)
+		if door.x < 11 or door.x > 14 or door.y < 3 or door.y > 6: continue
+		tried += 1
+		await Play.open_floor(self, 1)   # the campfire, whose floor is open there
+		Play.body().global_position = Vector2(door) * 64.0 + Vector2(32, 32)
+		await physics_frames(3)
+		Global.player.get_parent().remove_child(Global.player)
+		Global.floor = 0
+		await Play.enter(self, "res://code/debug/debug.tscn")
+		await physics_frames(3)
+		check_eq(Global.floor, 0, "still on the floor just entered (%s)" % Global.seed)
+		await Play.leave(self)
+	Global.seed = "azenx"
+	check_eq(tried, 3, "three such floors were found")

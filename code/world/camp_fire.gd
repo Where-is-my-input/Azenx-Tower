@@ -4,11 +4,11 @@ var player = null
 @onready var tile_set: Node2D = $tileSet
 
 func _ready():
+	tile_set.signalSize(true)
 	Global.player.get_child(0).global_position = Vector2(224,160)
+	Global.player.enterFloor()
 	add_child(Global.player)
 	Global.connect("nextTurn", nextTurn)
-	Global.player.enterFloor()
-	tile_set.signalSize(true)
 
 func _on_bonfire_body_entered(body: Node2D) -> void:
 	player = body

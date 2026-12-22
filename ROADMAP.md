@@ -54,14 +54,8 @@ test-only changes don't bump.
 The queue at a glance, in its order. "after N..." items wait for that one to land first.
 
 **Tier A**
-- N8 (M) - play on a controller
-- N9 (S) - no way to pause or leave a run (after N8)
-- N10 (S) - the seed box traps the keyboard
 
 **Tier B**
-- N11 (S) - options and the Endless floor are forgotten on exit
-- N12 (S) - the run timer shows wrong digits
-- N13 (S) - a white glare beside small maps
 - N14 (S) - a tidy repo with a CREDITS.md
 
 **Tier C**
@@ -69,7 +63,7 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 **Tier D**
 
 **Tier E**
-- N15 (M) - text ready for translation, typed code (after N8)
+- N15 (M) - text ready for translation, typed code
 - N16 (L) - the turn rules in a model of their own (after N15)
 
 #### Added, by date
@@ -89,40 +83,14 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 - <a id="n5"></a>N5. Some floors wall off the exit. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n5-some-floors-wall-off-the-exit)).
 - <a id="n6"></a>N6. The same seed gives a different floor. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n6-the-same-seed-gives-a-different-floor)).
 - <a id="n7"></a>N7. A new run keeps the last run's level and gear. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n7-a-new-run-keeps-the-last-runs-level-and-gear)).
-- <a id="n8"></a>N8. **Play on a controller (M).** Added 21 December 2026, from the survey.
-  - The d-pad moves through the menu, but A does nothing: the project's own "accept" and "cancel"
-    have keys only. No game action has a pad button.
-  - Use `wimi_input` for rebinding and for prompts that follow the device in use. Today a pickup
-    always shows both "Press numpad 8" and "Press V", and no screen lists the controls.
-  - **Done when:** a run from the menu to the win screen can be played on a pad alone.
-- <a id="n9"></a>N9. **No way to pause or leave a run (S, after N8).** Added 21 December 2026, from the survey.
-  - Once a run starts, the only ways out are winning, dying or closing the window. The volume
-    options open only from the main menu.
-  - A pause menu: resume, options, main menu (`wimi_ui`). It stops the run timer.
-  - P is set to both "pause" (a debug tool that no scene uses) and "spell": settle that here.
-  - **Done when:** Esc or Start pauses, and the player can go back to the menu.
-- <a id="n10"></a>N10. **The seed box traps the keyboard (S).** Added 21 December 2026, from the survey.
-  - Moving down to the seed box in the main menu, up doesn't come back out, and Enter types a line
-    break into the seed.
-  - Make it a one-line box.
-  - **Done when:** the keyboard can go in and out of it, and Enter never changes the seed.
+- <a id="n8"></a>N8. Play on a controller. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n8-play-on-a-controller)).
+- <a id="n9"></a>N9. No way to pause or leave a run. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n9-no-way-to-pause-or-leave-a-run)).
+- <a id="n10"></a>N10. The seed box traps the keyboard. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n10-the-seed-box-traps-the-keyboard)).
 
 #### B. Small improvements
-- <a id="n11"></a>N11. **Options and the Endless floor are forgotten on exit (S).** Added 21 December 2026, from the survey.
-  - The game saves nothing. The volumes and the floor Endless continues from last only until it
-    closes.
-  - Use `wimi_settings` for the volumes and `wimi_storage` for the floor.
-  - Opening the options screen also plays the test sounds by itself.
-  - **Done when:** both are still there after closing and opening the game.
-- <a id="n12"></a>N12. **The run timer shows wrong digits (S).** Added 21 December 2026, from the survey.
-  - The final time shows hundredths as if they were thousandths (`20.056` for 20.56 s), and an hour
-    is counted only after 60.
-  - On a loss it also counts the fade to the game over screen.
-  - **Done when:** a test checks times under a minute, over a minute and over an hour.
-- <a id="n13"></a>N13. **A white glare beside small maps (S).** Added 21 December 2026, from the survey.
-  - On a floor narrower than the window, the fog picture behind the map shows as a bright white
-    shape at the sides.
-  - **Done when:** a screenshot of a 5×5 floor has a dark surround.
+- <a id="n11"></a>N11. Options and the Endless floor are forgotten on exit. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n11-options-and-the-endless-floor-are-forgotten-on-exit)).
+- <a id="n12"></a>N12. The run timer shows wrong digits. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n12-the-run-timer-shows-wrong-digits)).
+- <a id="n13"></a>N13. A white glare beside small maps. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n13-a-white-glare-beside-small-maps)).
 - <a id="n14"></a>N14. **A tidy repo with a CREDITS.md (S).** Added 21 December 2026, from the survey.
   - The credits screen names the authors, but no file lists the licences. The voice pack's readme
     states none: its page has to be checked. The `qubodup` pack (CC BY-SA 3.0) is not credited, and
@@ -157,9 +125,6 @@ None: the game is being polished, not grown. Any feature is yours to add.
 ### Loose ends
 Found in the survey, not ranked.
 
-- A second hit in the same moment as the one that kills logs a script error (`player.gd`, `dead()`:
-  the player is already out of the scene). The game over screen still opens. Forced by the test
-  script, not seen in play.
 - In Endless, the boss looks the same strength on floors 20, 30 and on: `cb_boss.gd` has a
   `levelScale()` that nothing calls. Read in the code, not played.
 - Two directions held together aim diagonally but walk only sideways, and a fireball's picture

@@ -7,11 +7,7 @@ extends Control
 func _ready() -> void:
 	button.grab_focus()
 	lbl_floor_number.text = str(Global.floor)
-	var time = "%02d:" % Global.hours
-	time += "%02d:" % Global.minutes
-	time += "%02d." % Global.seconds
-	time += "%03d" % Global.msec
-	igt.text = str(time)
+	igt.text = Global.timeText()
 	match Global.currentGameMode:
 		Global.gameMode.ENDLESS:
 			mode.text = "Endless Mode"

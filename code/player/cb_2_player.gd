@@ -80,7 +80,7 @@ func finished(value):
 	queue_free()
 
 func _physics_process(delta):
-	direction = Vector2(Input.get_axis("left", "right"), Input.get_axis("up", "down"))
+	direction = steer(Input.get_axis("left", "right"), Input.get_axis("up", "down"))
 	if direction && tmr_movement_cooldown.is_stopped() && !blockMovement:
 		if direction == dirLooking:
 			move = true
@@ -130,6 +130,13 @@ func _physics_process(delta):
 		pos = global_position
 		#audio_move.play()
 		#swap = false
+
+## Whole steps only: keys and the d-pad may hold two directions, a stick goes
+## where it leans most.
+static func steer(x: float, y: float) -> Vector2:
+	if absf(x) == 1.0 && absf(y) == 1.0: return Vector2(x, y)
+	if x == 0.0 && y == 0.0: return Vector2.ZERO
+	return Vector2(signf(x), 0) if absf(x) >= absf(y) else Vector2(0, signf(y))
 
 func flip():
 	aim.global_position = global_position + (Vector2(64, 64) * teleportRange ) * dirLooking
@@ -219,6 +226,7 @@ func spellFinished():
 #func _on_tmr_movement_timeout() -> void:
 	#as_player.stop()
 func getHit(damage:int = 1):
+	if hp <= 0: return
 	if !Global.godMode: hp -= damage
 	Global.damageLog.emit("You were hit for " + str(damage) + " damage")
 	Global.damageAnimLog.emit(0, damage, global_position)
@@ -226,8 +234,13 @@ func getHit(damage:int = 1):
 	animation_player.play("getHit")
 	if hp <= 0:
 		hp = 0
-		dead.emit()
-		get_parent().dead()
+		Global.timing = false
+		die.call_deferred()   # hits come from collisions, where nothing may leave the tree
+
+func die() -> void:
+	if get_parent().get_parent() == null: return
+	get_parent().dead()
+	dead.emit()
 
 func leaveFloor():
 	get_parent().process_mode = Node.PROCESS_MODE_DISABLED

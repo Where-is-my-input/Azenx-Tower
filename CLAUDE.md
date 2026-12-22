@@ -23,8 +23,12 @@ game polished, not grown (21 December 2026): the queue is
   campfire plays the enemies and emits `Global.enemyTurn`, which unblocks the
   player.
 - Tiles are 64 px, and actors stand at tile centres (32 px in).
-- Controls (`project.godot`): move WASD/arrows; attack Z/I/numpad 4; teleport
+- Controls (`project.godot`, changed by the player through `Settings`): move WASD/arrows; attack Z/I/numpad 4; teleport
   X/O/numpad 5, its range Q/E; spell C/P/numpad 6; pick up V/numpad 8.
+- `code/system/settings.gd` (autoload `Settings`, a `WimiSettings`): volumes, window, controls,
+  and `prompt(action)` for the key or button to show.
+- Nothing may leave the tree inside a collision signal: use `call_deferred`, as the
+  doors do. Set the player's position, call `enterFloor()`, then `add_child`.
 - `code/main.tscn` and `code/system/debugger.tscn` are leftover debug tools:
   nothing in the game opens them.
 

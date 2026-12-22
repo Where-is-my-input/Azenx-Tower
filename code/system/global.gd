@@ -33,12 +33,16 @@ var seed = "azenx"
 var floor = 0
 var endlessFloor = 0
 var endlessClimber: Dictionary = {}
+## Where the highest floor and its climber are kept between sessions.
+var savePath: String = "user://climb.json"
 
 var player:Node2D = null
 var soundTrack = null
 
 func _ready() -> void:
+	loadClimb()
 	soundTrack = ASP_GLOBAL.instantiate()
+	soundTrack.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(soundTrack)
 	instantiatePlayer()
 	RenderingServer.set_default_clear_color(Color.BLACK)#DARK_SLATE_GRAY
@@ -58,7 +62,8 @@ func startRun(mode: gameMode) -> void:
 	if mode == gameMode.ENDLESS:
 		floor = endlessFloor
 		player.get_child(0).becomeClimber(endlessClimber)
-	resetIGT()
+	runtime = 0.0
+	timing = true
 
 ## Called when a run ends, however it ends.
 func rememberClimb() -> void:
@@ -66,6 +71,22 @@ func rememberClimb() -> void:
 	if !further || !is_instance_valid(player): return
 	endlessFloor = floor
 	endlessClimber = player.get_child(0).climber()
+	var error: Error = WimiStorage.write_json(savePath, {"floor": endlessFloor, "climber": endlessClimber})
+	if error != OK: push_warning("The climb was not saved: %s" % error_string(error))
+
+func loadClimb() -> void:
+	var saved: Dictionary = WimiStorage.read_json_dict(savePath)
+	var reached: Variant = saved.get("floor", 0)
+	var who: Variant = saved.get("climber", {})
+	if !(reached is float || reached is int) || !(who is Dictionary): return
+	endlessFloor = maxi(0, int(reached))
+	endlessClimber = who
+
+## Back to the main menu in the middle of a run.
+func leaveRun() -> void:
+	timing = false
+	if player.get_parent() != null: player.get_parent().remove_child(player)
+	get_tree().change_scene_to_file("res://code/HUD/main_menu.tscn")
 
 func _input(event: InputEvent) -> void:
 	return
@@ -88,6 +109,7 @@ func isPrime(number: int) -> bool:
 	return true
 
 func changeFloor():
+	rememberClimb()
 	get_tree().change_scene_to_file(floorScene(floor))
 
 # Every 10th floor is the boss, prime floors (and floor 1) a campfire.
@@ -104,24 +126,14 @@ func instantiatePlayer():
 	add_child(player)
 	remove_child(player)
 
-var showTimer = false
-var timed = false
-var time: float = 0.0
-var hours: int = 0
-var minutes: int = 0
-var seconds: int = 0
-var msec: int = 0
+## Seconds of play in this run; the pause and the screens after it don't count.
+var runtime: float = 0.0
+var timing: bool = false
 
-func _process(delta):
-	time += delta
-	msec = fmod(time, 1) * 100
-	seconds = fmod(time, 60)
-	minutes = fmod(time, 3600) / 60
-	hours = floor(time / 60 / 60 / 60)
+func _process(delta: float) -> void:
+	if timing: runtime += delta
 
-func resetIGT():
-	time = 0.0
-	hours = 0
-	minutes = 0
-	seconds = 0
-	msec = 0
+## The run time as hours:minutes:seconds.thousandths.
+func timeText() -> String:
+	var msec: int = roundi(runtime * 1000)
+	return "%02d:%02d:%02d.%03d" % [msec / 3600000, msec / 60000 % 60, msec / 1000 % 60, msec % 1000]

@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://d30p504o6g18j" path="res://code/HUD/in_game_hud.tres" id="2_yi6h1"]
 [ext_resource type="StyleBox" uid="uid://e0h5xy8wlvwl" path="res://code/HUD/in_game_hud2.tres" id="3_1mj26"]
 [ext_resource type="PackedScene" uid="uid://bgp0runia386e" path="res://code/HUD/hb_resource.tscn" id="5_uiim1"]
+[ext_resource type="PackedScene" path="res://code/HUD/pause_menu.tscn" id="6_pause"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xoo2"]
 bg_color = Color(0.342494, 0.401906, 0.516298, 1)
@@ -190,3 +191,5 @@ offset_top = 12.0
 offset_right = -13.0
 offset_bottom = 52.0
 grow_horizontal = 0
+
+[node name="pause_menu" parent="." instance=ExtResource("6_pause")]
