@@ -12,7 +12,7 @@ come from search results about each page: **open each page once to confirm befor
 | Asset | Author | Licence | In the game |
 |---|---|---|---|
 | [The Slimeking's Tower OST (Retro like)](https://opengameart.org/content/the-slimekings-tower-ost-retro-like) | CodeManu | CC0 | `assets/soundtracks/BGM_*.mp3` |
-| [Approaching the Tower](https://opengameart.org/content/approaching-the-tower) | Viktor Kraus | CC BY 3.0, credit required | `assets/soundtracks/Viktor Kraus - Approaching the Tower.*` |
+| [Approaching the Tower](https://opengameart.org/content/approaching-the-tower) | Viktor Kraus | CC BY 3.0, credit required | `assets/soundtracks/Viktor Kraus - Approaching the Tower.mp3` |
 | Highly Volcanic Stakes | EggsAndBakeyGJ | **Not found** | `assets/soundtracks/boss/highlyvolcanicstakes.ogg` |
 | [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) | artisticdude | CC0 | `assets/swishes/` |
 | [Spell 4 (fire)](https://opengameart.org/content/spell-4-fire) | Bart K. | CC BY 3.0, CC BY-SA 3.0, OGA-BY 3.0 or GPL, credit required | spell sound in `assets/sfx/` |
@@ -22,7 +22,5 @@ come from search results about each page: **open each page once to confirm befor
 | [Fire/Flame](https://opengameart.org/node/55885) | KerteX_ | CC0 | fire sprites |
 | [Papers](https://opengameart.org/content/papers) | Kutejnikov | CC0 | scroll sprite in `assets/sprites/items/` |
 | [16-bit animated bomb](https://opengameart.org/content/16-bit-animated-bomb) | victordelimaw | CC0 | `assets/sprites/items/16*bomb*.png` |
-| Elemental spell sounds | Iwan 'qubodup' Gabovitch | CC BY-SA 3.0 (`license.txt` beside them) | not used |
-| Godot Wild Jam 73 cards | Godot Wild Jam | not looked up | `assets/GWJ/`, not used |
 
 The `addons/wimi_*` modules are our own.

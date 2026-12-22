@@ -56,7 +56,6 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 **Tier A**
 
 **Tier B**
-- N14a (S) - delete the unused files (waits on your answer)
 
 **Tier C**
 
@@ -93,9 +92,7 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 - <a id="n13"></a>N13. A white glare beside small maps. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n13-a-white-glare-beside-small-maps)).
 - <a id="n14"></a>N14. A tidy repo with a CREDITS.md. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n14-a-tidy-repo-with-a-creditsmd)).
 
-- <a id="n14a"></a>N14a. **Delete the unused files (S, waits on your answer).** Added 21 December 2026, split from N14.
-  - The 52 MB WAV of "Approaching the Tower" (the game plays the MP3), the `qubodup` sounds and the jam cards.
-  - **Done when:** they are gone, and `CREDITS.md` no longer lists them.
+- <a id="n14a"></a>N14a. **Delete the unused files.** ✅ Built (21 December 2026), [notes](docs/roadmap-built.md#n14a-delete-the-unused-files).
 
 #### C. Bigger improvements
 None for now: N15 and N16 moved to E with your answer.

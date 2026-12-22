@@ -2,7 +2,7 @@
 
 A 2D top-down, turn-based tower climber: every step, attack, spell or teleport
 is a turn, then the enemies act. Made in September 2024 for Godot Wild Jam 73
-(theme: Tower; its cards are in `assets/GWJ/`). Keyboard and pad, GL
+(theme: Tower). Keyboard and pad, GL
 Compatibility, one export preset (Web). The jam is over and the owner wants the
 game polished, not grown (21 December 2026): the queue is
 [ROADMAP.md](ROADMAP.md), the open questions [QUESTIONS.md](QUESTIONS.md).

@@ -170,6 +170,12 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
   - ✅ **Built (21 December 2026).** The fog behind the map is a dark blue instead of white.
     - **Checked:** a screenshot of a 6×5 floor.
 
+### N14a. Delete the unused files
+
+- **Delete the unused files (S).** Added 21 December 2026, split from N14.
+  - ✅ **Built (21 December 2026).** You said to delete them: the 52 MB WAV of "Approaching the Tower" (the game plays the MP3), the `qubodup` sounds and the jam cards.
+    - Nothing in the game used them. They stay in the git history, so a clone is no smaller.
+
 ### Found on the way, 21 December 2026
 
 Fixed with N8, since a run could not be played through without them:
