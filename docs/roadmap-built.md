@@ -21,3 +21,16 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
     - **A correction:** the survey said the boss's animations point at nodes that don't exist. They do exist; the warnings came only from animating a boss that had just been removed.
     - **Tests:** a scripted run in a window (menu, options, credits, normal floors, campfire, boss, win, second run, game over) logged no error while playing. Quitting still logs a few "leaked at exit" lines, which the player never sees.
     - **Try by hand:** open the project in the 4.8 editor. A Web export was not tried.
+
+### N2. A test runner and the first tests
+
+- N2. **A test runner and the first tests (S, after N1).** Added 21 December 2026, from the survey.
+  - The project has no tests. Install `wimi_test`.
+  - First tests: every scene opens without an error; which scene each floor number leads to
+    (normal, campfire, boss); levelling up.
+  - **Done when:** `run_tests.sh` passes, and fails on a script error.
+  - ✅ **Built (21 December 2026).** `wimi_test` 1.9.0 is installed, with the first suite.
+    - `tests/floors_test.gd` checks which scene each floor number leads to, that every menu screen and each kind of floor opens, and what a level gives. `tests/play.gd` puts a player on a floor for the suites.
+    - `Global.floorScene()` says where a floor number leads without going there.
+    - The player is freed when the game closes, so quitting logs less.
+    - **Tests:** 4 pass, 35 checks, in about 2 seconds (`--test=res://tests/`). `wimi_test` itself fails a run on a script error.

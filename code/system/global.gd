@@ -42,6 +42,11 @@ func _ready() -> void:
 	instantiatePlayer()
 	RenderingServer.set_default_clear_color(Color.BLACK)#DARK_SLATE_GRAY
 
+# The player is out of the tree between floors, so nothing else frees it.
+func _exit_tree() -> void:
+	if is_instance_valid(player) && !player.is_inside_tree():
+		player.free()
+
 func healPlayer():
 	player.fullHeal()
 
@@ -57,24 +62,24 @@ func _input(event: InputEvent) -> void:
 		floorMobLevel = floor - sqrt(floor) * 2 + 2
 		print(floorMobLevel, " - ", floor)
 
-func primeTest():
-	var tester = 2
-	if Global.floor % tester == 0: return false
-	tester += 1
-	while tester <= sqrt(Global.floor):
-		if Global.floor % tester == 0:
-			return false
+func isPrime(number: int) -> bool:
+	if number % 2 == 0: return false
+	var tester: int = 3
+	while tester * tester <= number:
+		if number % tester == 0: return false
 		tester += 2
 	return true
 
 func changeFloor():
-	if floor % 10 == 0: 
-		get_tree().change_scene_to_file("res://code/boss/boss_phase_one.tscn")
-		return
-	if primeTest():
-		get_tree().change_scene_to_file("res://code/world/camp_fire.tscn")
-	else:
-		get_tree().change_scene_to_file("res://code/debug/debug.tscn")
+	get_tree().change_scene_to_file(floorScene(floor))
+
+# Every 10th floor is the boss, prime floors (and floor 1) a campfire.
+func floorScene(number: int) -> String:
+	if number % 10 == 0:
+		return "res://code/boss/boss_phase_one.tscn"
+	if isPrime(number):
+		return "res://code/world/camp_fire.tscn"
+	return "res://code/debug/debug.tscn"
 
 func instantiatePlayer():
 	#if player == null || player.is_empty(): 

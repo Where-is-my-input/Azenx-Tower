@@ -54,7 +54,6 @@ test-only changes don't bump.
 The queue at a glance, in its order. "after N..." items wait for that one to land first.
 
 **Tier A**
-- N2 (S) - a test runner and the first tests
 - N3 (S) - the boss gets stuck on one attack
 - N4 (S) - the boss's bombs outlive the fight (after N3)
 - N5 (M) - some floors wall off the exit
@@ -76,7 +75,7 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 
 **Tier E**
 - N15 (M) - text ready for translation, typed code (after N8)
-- N16 (L) - the turn rules in a model of their own (after N2, N15)
+- N16 (L) - the turn rules in a model of their own (after N15)
 
 #### Added, by date
 
@@ -89,11 +88,7 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 
 #### A. Top priority: performance, bugs and broken controls
 - <a id="n1"></a>N1. Move the project to Godot 4.8, with a clean log. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n1-move-the-project-to-godot-48-with-a-clean-log)).
-- <a id="n2"></a>N2. **A test runner and the first tests (S, after N1).** Added 21 December 2026, from the survey.
-  - The project has no tests. Install `wimi_test`.
-  - First tests: every scene opens without an error; which scene each floor number leads to
-    (normal, campfire, boss); levelling up.
-  - **Done when:** `run_tests.sh` passes, and fails on a script error.
+- <a id="n2"></a>N2. A test runner and the first tests. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n2-a-test-runner-and-the-first-tests)).
 - <a id="n3"></a>N3. **The boss gets stuck on one attack (S).** Added 21 December 2026, from the survey.
   - Once the boss picks the rain of fire, it repeats it to the end of the fight: 40 turns in a row
     in the test run. Its bombs and its hundred swings are never seen again.

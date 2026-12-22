@@ -49,7 +49,9 @@ game polished, not grown (21 December 2026): the queue is
 
 ## Tests
 
-None yet; N2 brings in `wimi_test`. After that:
+`wimi_test` runs them. For the game's own suites only (seconds, not minutes), use
+`--test=res://tests/`; without it the installed modules' own suites run too. `tests/play.gd`
+puts a new player on a floor and takes it off again.
 
 ```
 bash addons/wimi_test/run_tests.sh                 # import + compile check + every suite
@@ -62,7 +64,7 @@ bash addons/wimi_test/run_tests.sh --test=<name>   # one suite
 
 ## Shared modules
 
-None installed yet. `addons/wimi_*` come from the shared library at
+`addons/wimi_*` come from the shared library at
 `J:\GitHub Repositories\wimi-components`:
 
 ```
