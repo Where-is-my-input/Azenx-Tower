@@ -14,6 +14,16 @@ taken in. So save, then say so.
 
 **Tier C**
 
+- [N20](docs/roadmap-built.md#n20-the-tower-is-made-of-stone) (the tower in stone). Before and after:
+  [a normal floor](docs/references/n20/floor.png), [the campfire](docs/references/n20/campfire.png) and
+  [the boss room](docs/references/n20/boss.png). Two choices:
+  - Is this the look for the whole tower? The menus and the HUD (N22, N23) will follow it.
+  - Is the light right, or should it be darker with stronger torches?
+- [N24](ROADMAP.md#n24) (characters and items in one style). The climber and the boss are pixel art; the wolf
+  and the zombie are painted, as [this floor](docs/references/n20/floor.png) shows. Two choices:
+  - Which ones change: only the enemies and items, to match the climber and the boss, or all of them?
+  - Who draws them: you (or an artist), or Claude, as simple pixel art to judge first?
+
 **Tier D**
 
 **Tier E**

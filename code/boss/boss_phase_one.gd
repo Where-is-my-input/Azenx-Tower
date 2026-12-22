@@ -4,6 +4,7 @@ extends Node2D
 
 func _ready() -> void:
 	tile_set.signalSize()
+	tile_set.layStone(tile_set.openCells())
 	Global.player.get_child(0).global_position = Vector2(608, 544)
 	Global.player.get_child(0).dead.connect(gameOver)
 	Global.player.enterFloor()

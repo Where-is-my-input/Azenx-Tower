@@ -7,6 +7,7 @@ var player: Node2D = null
 
 func _ready() -> void:
 	tile_set.signalSize(true)
+	tile_set.layStone(tile_set.openCells())
 	Global.player.get_child(0).global_position = Vector2(224, 160)
 	Global.player.enterFloor()
 	add_child(Global.player)

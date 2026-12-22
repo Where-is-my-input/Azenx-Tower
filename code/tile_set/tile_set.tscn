@@ -1,5 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://bh2fb1qlrsyii"]
 
+[ext_resource type="Script" path="res://code/tile_set/stone.gd" id="9_stone"]
 [ext_resource type="Texture2D" uid="uid://fc1xe2musrtl" path="res://assets/tilesets/tileset.png" id="1_6fdlu"]
 [ext_resource type="Script" path="res://code/tile_set/tile_set.gd" id="1_lu7qs"]
 [ext_resource type="Texture2D" uid="uid://dnhyvy4rf0nrr" path="res://assets/tilesets/dungeon_tiles.png" id="3_vdidq"]
@@ -617,3 +618,6 @@ script = ExtResource("1_lu7qs")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 tile_set = SubResource("TileSet_sx5t8")
+
+[node name="stone" type="Node2D" parent="."]
+script = ExtResource("9_stone")

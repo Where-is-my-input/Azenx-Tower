@@ -256,3 +256,18 @@ Fixed with N8, since a run could not be played through without them:
   - **Tests:** `tests/rules_test.gd`, `tests/controls_test.gd`.
   - **Not tested:** the pause in the middle of the enemies' turn, the swing cut short by the boss's death, and the goblin's facing.
   - **Reviewed and built by** Opus 5.6.
+
+### N20. The tower is made of stone
+
+- N20. **The tower is made of stone (M).** Added 22 December 2026.
+  - Normal floors, campfires and the boss room get paved floors, brick walls and torches, instead of flat
+    blue on black. The tiles are the ones already in `assets/tilesets/dungeon_tiles.png` (CC0).
+  - What is wall and what is floor stays exactly as it is.
+  - **Done when:** the three kinds of floor look like one place, in screenshots before and after.
+  - **Built (22 December 2026, Claude Opus 5.6):** `code/tile_set/stone.gd` draws every floor: paving with joints
+    that show the steps, brick walls, lit rims, and torches with a flickering light that stays out of the walls.
+    It only draws: the tile maps still decide what is wall, and are hidden. The flat fog picture behind the
+    normal floors and the boss is gone from the scenes.
+  - The same seed gives the same floor, stones and torches (`tests/stone_test.gd`).
+  - Checked: 42 game tests pass; the three kinds of floor looked at in windowed screenshots, before and after in
+    `docs/references/n20/`. Not checked in a browser.

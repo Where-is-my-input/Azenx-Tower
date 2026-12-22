@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://code/boss/boss_phase_one.gd" id="1_ditlh"]
 [ext_resource type="PackedScene" uid="uid://bh2fb1qlrsyii" path="res://code/tile_set/tile_set.tscn" id="1_kso1n"]
 [ext_resource type="PackedScene" uid="uid://dub0lxn7o2p35" path="res://code/boss/boss.tscn" id="3_mumtr"]
-[ext_resource type="Texture2D" uid="uid://e4vxvfnad5kc" path="res://assets/backgrounds/fog.png" id="4_7hmyd"]
 [ext_resource type="PackedScene" uid="uid://cfofqdy6jgjoe" path="res://code/HUD/in_game_hud.tscn" id="5_v5anb"]
 
 [node name="boss_phase_one" type="Node2D"]
@@ -16,14 +15,6 @@ tile_map_data = PackedByteArray("AAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD///7/AAAAAAA
 
 [node name="boss" parent="." instance=ExtResource("3_mumtr")]
 position = Vector2(608, 288)
-
-[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
-
-[node name="TextureRect" type="TextureRect" parent="ParallaxBackground"]
-modulate = Color(0.08, 0.08, 0.14, 1)
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("4_7hmyd")
 
 [node name="in_game_HUD" parent="." instance=ExtResource("5_v5anb")]
 

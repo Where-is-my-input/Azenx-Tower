@@ -45,6 +45,10 @@ func generate() -> void:
 	spawnRest()
 	randomize()
 	tile_set.setBorder(Vector2i(size))
+	var paved: Array[Vector2i] = []
+	paved.assign(cells.keys())
+	tile_set.layStone(paved)
+	for layer: TileMapLayer in [tile_map_layer, tile_map_layer_2, tile_map_layer_3]: layer.self_modulate.a = 0.0
 	Global.floorGenerated.emit()
 
 func readNoise(floorSeed: int) -> void:

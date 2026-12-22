@@ -54,7 +54,7 @@ func _ready() -> void:
 	soundTrack.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(soundTrack)
 	instantiatePlayer()
-	RenderingServer.set_default_clear_color(Color.BLACK)
+	RenderingServer.set_default_clear_color(Color8(24, 22, 30))   # the inside of the walls (stone.gd)
 
 func _process(delta: float) -> void:
 	if timing: runtime += delta
