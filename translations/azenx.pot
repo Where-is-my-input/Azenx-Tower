@@ -28,13 +28,16 @@ msgstr ""
 msgid "Arcade Mode"
 msgstr ""
 
+msgid "Arturcs\nDarrenvile"
+msgstr ""
+
 msgid "Attack %d"
 msgstr ""
 
 msgid "Axe"
 msgstr ""
 
-msgid "BGM\n\nThe Slimeking's Tower OST (Retro like) - CodeManu\nApproaching the Tower - Viktor Kraus (CC BY 3.0)\nHighly Volcanic Stakes - EggsAndBakeyGJ\n\nSFX\n\nSwishes Sound Pack - artisticdude\nSpell 4 (fire) - Bart K. (CC BY 3.0)\nLevel up, power up, Coin get (13 Sounds) - wobbleboxx\n\nVoice Acting\n\nFemale RPG Voice Starter Pack - cicifyre\n"
+msgid "Back"
 msgstr ""
 
 msgid "Bare Hands"
@@ -46,10 +49,19 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
+msgid "Dungeon tileset - Buch"
+msgstr ""
+
 msgid "Endless Mode"
 msgstr ""
 
+msgid "Female RPG Voice Starter Pack - cicifyre"
+msgstr ""
+
 msgid "Final time:"
+msgstr ""
+
+msgid "Fire/Flame - KerteX_\nPapers - Kutejnikov\n16-bit animated bomb - victordelimaw"
 msgstr ""
 
 msgid "Fireball"
@@ -58,19 +70,19 @@ msgstr ""
 msgid "Floor %d"
 msgstr ""
 
-msgid "Floor: "
-msgstr ""
-
 msgid "Gained %d XP"
 msgstr ""
 
-msgid "Game Over - "
+msgid "Game Over"
 msgstr ""
 
 msgid "Goblin"
 msgstr ""
 
 msgid "Healed for %d HP"
+msgstr ""
+
+msgid "Ikkisoad"
 msgstr ""
 
 msgid "Legendary %s"
@@ -88,10 +100,13 @@ msgstr ""
 msgid "Main Menu"
 msgstr ""
 
-msgid "Not enough mana"
+msgid "Makaai\nIkkisoad"
 msgstr ""
 
-msgid "OpenGameArt Assets"
+msgid "Music"
+msgstr ""
+
+msgid "Not enough mana"
 msgstr ""
 
 msgid "Options"
@@ -103,13 +118,13 @@ msgstr ""
 msgid "Paused"
 msgstr ""
 
-msgid "Play Testing:\nArturcs\nDarrenvile"
+msgid "Play Testing"
 msgstr ""
 
 msgid "Press %s to pick up the %s"
 msgstr ""
 
-msgid "Programming:\nIkkisoad"
+msgid "Programming"
 msgstr ""
 
 msgid "Resume"
@@ -118,10 +133,19 @@ msgstr ""
 msgid "Seed:"
 msgstr ""
 
+msgid "Sound effects"
+msgstr ""
+
 msgid "Spirit Wolf"
 msgstr ""
 
-msgid "Sprites:\nMakaai\nIkkisoad"
+msgid "Sprites"
+msgstr ""
+
+msgid "Sprites from OpenGameArt"
+msgstr ""
+
+msgid "Swishes Sound Pack - artisticdude\nSpell 4 (fire) - Bart K. (CC BY 3.0)\nLevel up, power up, Coin get (13 Sounds) - wobbleboxx"
 msgstr ""
 
 msgid "Sword"
@@ -130,10 +154,16 @@ msgstr ""
 msgid "Teleport is in cooldown"
 msgstr ""
 
-msgid "Thank you for playing! - "
+msgid "Thank you for playing!"
 msgstr ""
 
-msgid "Tileset\n\nDungeon tileset - Buch\n\nSprites\n\nFire/Flame - KerteX_\nPapers - Kutejnikov\n16-bit animated bomb - victordelimaw"
+msgid "The Slimeking's Tower OST (Retro like) - CodeManu\nApproaching the Tower - Viktor Kraus (CC BY 3.0)\nHighly Volcanic Stakes - EggsAndBakeyGJ"
+msgstr ""
+
+msgid "Tileset"
+msgstr ""
+
+msgid "Voices"
 msgstr ""
 
 msgid "You were hit for %d damage"

@@ -7,119 +7,130 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 script = ExtResource("1_dg7n1")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="dim" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
 
-[node name="wimi" type="Control" parent="."]
-anchors_preset = 0
-offset_left = -93.0
-offset_top = -38.0
-offset_right = -53.0
-offset_bottom = 2.0
+[node name="centre" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 
-[node name="Label" type="Label" parent="wimi"]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 192.0
-offset_right = 303.0
-offset_bottom = 241.0
-text = "Programming:
-Ikkisoad"
+[node name="panel" type="PanelContainer" parent="centre"]
+layout_mode = 2
+
+[node name="rows" type="VBoxContainer" parent="centre/panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="title" type="Label" parent="centre/panel/rows"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 28
+text = "Credits"
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="wimi"]
-layout_mode = 0
-offset_left = 214.0
-offset_top = 288.0
-offset_right = 279.0
-offset_bottom = 363.0
-text = "Sprites:
-Makaai
+[node name="columns" type="HBoxContainer" parent="centre/panel/rows"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="team" type="VBoxContainer" parent="centre/panel/rows/columns"]
+layout_mode = 2
+
+[node name="programming" type="Label" parent="centre/panel/rows/columns/team"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Programming"
+
+[node name="programmingNames" type="Label" parent="centre/panel/rows/columns/team"]
+layout_mode = 2
+text = "Ikkisoad"
+
+[node name="sprites" type="Label" parent="centre/panel/rows/columns/team"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Sprites"
+
+[node name="spritesNames" type="Label" parent="centre/panel/rows/columns/team"]
+layout_mode = 2
+text = "Makaai
 Ikkisoad"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Label3" type="Label" parent="wimi"]
-layout_mode = 0
-offset_left = 184.0
-offset_top = 418.0
-offset_right = 303.0
-offset_bottom = 493.0
-text = "Play Testing:
-Arturcs
+[node name="testing" type="Label" parent="centre/panel/rows/columns/team"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Play Testing"
+
+[node name="testingNames" type="Label" parent="centre/panel/rows/columns/team"]
+layout_mode = 2
+text = "Arturcs
 Darrenvile"
-horizontal_alignment = 1
 
-[node name="Control" type="Control" parent="."]
-anchors_preset = 0
-offset_left = 343.0
-offset_top = 67.0
-offset_right = 383.0
-offset_bottom = 107.0
+[node name="sound" type="VBoxContainer" parent="centre/panel/rows/columns"]
+layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="Control"]
-layout_mode = 0
-offset_left = -13.0
-offset_top = 11.0
-offset_right = 29.0
-offset_bottom = 51.0
-scale = Vector2(18.6323, 11.2837)
-color = Color(0.244776, 0.244776, 0.244776, 1)
+[node name="music" type="Label" parent="centre/panel/rows/columns/sound"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Music"
 
-[node name="OpenGameArt" type="Label" parent="Control"]
-layout_mode = 0
-offset_left = 306.0
-offset_top = -21.0
-offset_right = 471.0
-offset_bottom = 2.0
-text = "OpenGameArt Assets"
-
-[node name="Label" type="Label" parent="Control"]
-layout_mode = 0
-offset_top = 32.0
-offset_right = 65.0
-offset_bottom = 55.0
-text = "BGM
-
-The Slimeking's Tower OST (Retro like) - CodeManu
+[node name="musicNames" type="Label" parent="centre/panel/rows/columns/sound"]
+layout_mode = 2
+text = "The Slimeking's Tower OST (Retro like) - CodeManu
 Approaching the Tower - Viktor Kraus (CC BY 3.0)
-Highly Volcanic Stakes - EggsAndBakeyGJ
+Highly Volcanic Stakes - EggsAndBakeyGJ"
 
-SFX
+[node name="effects" type="Label" parent="centre/panel/rows/columns/sound"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Sound effects"
 
-Swishes Sound Pack - artisticdude
+[node name="effectsNames" type="Label" parent="centre/panel/rows/columns/sound"]
+layout_mode = 2
+text = "Swishes Sound Pack - artisticdude
 Spell 4 (fire) - Bart K. (CC BY 3.0)
-Level up, power up, Coin get (13 Sounds) - wobbleboxx
+Level up, power up, Coin get (13 Sounds) - wobbleboxx"
 
-Voice Acting
+[node name="voices" type="Label" parent="centre/panel/rows/columns/sound"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Voices"
 
-Female RPG Voice Starter Pack - cicifyre
-"
-horizontal_alignment = 1
+[node name="voicesNames" type="Label" parent="centre/panel/rows/columns/sound"]
+layout_mode = 2
+text = "Female RPG Voice Starter Pack - cicifyre"
 
-[node name="Label2" type="Label" parent="Control"]
-layout_mode = 0
-offset_left = 442.0
-offset_top = 131.0
-offset_right = 737.0
-offset_bottom = 362.0
-text = "Tileset
+[node name="pictures" type="VBoxContainer" parent="centre/panel/rows/columns"]
+layout_mode = 2
 
-Dungeon tileset - Buch
+[node name="tileset" type="Label" parent="centre/panel/rows/columns/pictures"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Tileset"
 
-Sprites
+[node name="tilesetNames" type="Label" parent="centre/panel/rows/columns/pictures"]
+layout_mode = 2
+text = "Dungeon tileset - Buch"
 
-Fire/Flame - KerteX_
+[node name="opengameart" type="Label" parent="centre/panel/rows/columns/pictures"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Sprites from OpenGameArt"
+
+[node name="opengameartNames" type="Label" parent="centre/panel/rows/columns/pictures"]
+layout_mode = 2
+text = "Fire/Flame - KerteX_
 Papers - Kutejnikov
 16-bit animated bomb - victordelimaw"
-horizontal_alignment = 1
+
+[node name="back" type="Button" parent="centre/panel/rows"]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Back"

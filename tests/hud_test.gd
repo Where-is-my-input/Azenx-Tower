@@ -56,3 +56,16 @@ func test_everything_fits_and_nothing_overlaps() -> void:
 		check(window.grow(-8).encloses(panel.get_global_rect()), "%s is inside: %s" % [panel.name, panel.get_global_rect()])
 		for other: Control in all:
 			if other != panel: check(not panel.get_global_rect().intersects(other.get_global_rect()), "%s is clear of %s" % [panel.name, other.name])
+
+
+func test_the_screens_fit_the_window() -> void:
+	for path: String in ["main_menu", "credits", "you_win", "game_over"]:
+		var screen: Control = (load("res://code/HUD/%s.tscn" % path) as PackedScene).instantiate()
+		add_child(screen)
+		await settle()
+		var window: Rect2 = screen.get_viewport_rect()
+		for node: Node in screen.find_children("*", "Control", true, false):
+			if node is Label or node is Button or node is LineEdit or node is PanelContainer:
+				check(window.encloses((node as Control).get_global_rect()), "%s: %s is inside" % [path, node.name])
+		screen.queue_free()
+		await settle()

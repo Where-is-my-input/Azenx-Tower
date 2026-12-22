@@ -298,3 +298,15 @@ Fixed with N8, since a run could not be played through without them:
   - Checked: 49 game tests pass (`tests/hud_test.gd`: true numbers, nothing off the edges or overlapping, with very long names and
     numbers); looked at in windowed screenshots at 1152x648 and 1600x648, where the picture keeps its shape. Before and after in
     `docs/references/n22/hud.png`. Not checked in a browser.
+
+### N23. Menus and screens in the same look
+
+- N23. **Menus and screens in the same look (M, after N22).** Added 22 December 2026.
+  - Main menu, options, pause, credits, win and game over share one theme.
+  - **Done when:** each has a screenshot beside its old one.
+  - **Built (22 December 2026, Claude Opus 5.6):** `code/HUD/stone.tres` is now the whole project's theme, so the main
+    menu, the options (the shared `wimi_settings` menu, unchanged), pause, credits and end screens share it. The
+    credits are sorted in columns, the end screens have a panel, and game over is darker than the win.
+    The background, the logo and the portrait are as they were.
+  - Checked: 50 game tests pass, among them that every screen fits the window; each screen looked at in a windowed screenshot,
+    before and after in `docs/references/n23/`. Not checked in a browser.

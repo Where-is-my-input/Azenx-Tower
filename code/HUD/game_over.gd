@@ -1,12 +1,12 @@
 extends Control
-@onready var igt: Label = $VBoxContainer/HBoxContainer3/igt
-@onready var lbl_floor_number: Label = $VBoxContainer/HBoxContainer/lblFloorNumber
-@onready var mode: Label = $VBoxContainer/HBoxContainer2/mode
-@onready var button: Button = $Button
+@onready var igt: Label = $panel/rows/time/igt
+@onready var lbl_floor: Label = $panel/rows/floor
+@onready var mode: Label = $panel/rows/mode
+@onready var button: Button = $panel/rows/button
 
 func _ready() -> void:
 	button.grab_focus()
-	lbl_floor_number.text = str(Global.floor)
+	lbl_floor.text = tr("Floor %d") % Global.floor
 	igt.text = Global.timeText()
 	match Global.currentGameMode:
 		Global.gameMode.ENDLESS:

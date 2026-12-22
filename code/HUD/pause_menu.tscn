@@ -25,7 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.65)
 
-[node name="buttons" type="VBoxContainer" parent="screen"]
+[node name="buttons" type="PanelContainer" parent="screen"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -38,26 +38,31 @@ offset_right = 90.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="rows" type="VBoxContainer" parent="screen/buttons"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="title" type="Label" parent="screen/buttons"]
+[node name="title" type="Label" parent="screen/buttons/rows"]
 layout_mode = 2
+theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 25
 text = "Paused"
 horizontal_alignment = 1
 
-[node name="btnResume" type="Button" parent="screen/buttons"]
+[node name="btnResume" type="Button" parent="screen/buttons/rows"]
 layout_mode = 2
 text = "Resume"
 
-[node name="btnOptions" type="Button" parent="screen/buttons"]
+[node name="btnOptions" type="Button" parent="screen/buttons/rows"]
 layout_mode = 2
 text = "Options"
 
-[node name="btnMainMenu" type="Button" parent="screen/buttons"]
+[node name="btnMainMenu" type="Button" parent="screen/buttons/rows"]
 layout_mode = 2
 text = "Main Menu"
 
-[connection signal="pressed" from="screen/buttons/btnResume" to="." method="resume"]
-[connection signal="pressed" from="screen/buttons/btnOptions" to="." method="_on_btn_options_pressed"]
-[connection signal="pressed" from="screen/buttons/btnMainMenu" to="." method="_on_btn_main_menu_pressed"]
+[connection signal="pressed" from="screen/buttons/rows/btnResume" to="." method="resume"]
+[connection signal="pressed" from="screen/buttons/rows/btnOptions" to="." method="_on_btn_options_pressed"]
+[connection signal="pressed" from="screen/buttons/rows/btnMainMenu" to="." method="_on_btn_main_menu_pressed"]

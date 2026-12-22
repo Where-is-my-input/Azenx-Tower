@@ -4,9 +4,9 @@ extends CanvasLayer
 const OPTIONS: PackedScene = preload("res://code/HUD/options.tscn")
 
 @onready var screen: Control = $screen
-@onready var buttons: VBoxContainer = $screen/buttons
-@onready var btn_resume: Button = $screen/buttons/btnResume
-@onready var btn_options: Button = $screen/buttons/btnOptions
+@onready var buttons: PanelContainer = $screen/buttons
+@onready var btn_resume: Button = $screen/buttons/rows/btnResume
+@onready var btn_options: Button = $screen/buttons/rows/btnOptions
 
 var options: Control = null
 

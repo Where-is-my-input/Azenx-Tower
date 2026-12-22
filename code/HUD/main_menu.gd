@@ -1,6 +1,6 @@
 extends Control
 @onready var btn_arcade: Button = $BoxContainer/VBoxContainer/btnArcade
-@onready var txt_seed: LineEdit = $BoxContainer/VBoxContainer/txtSeed
+@onready var txt_seed: LineEdit = $BoxContainer/VBoxContainer/seed/txtSeed
 const CREDITS: PackedScene = preload("res://code/HUD/credits.tscn")
 
 func _ready() -> void:

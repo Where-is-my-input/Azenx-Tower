@@ -61,7 +61,6 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 - N19 (S) - a smaller browser build (needs an export, so not while the PC is busy)
 
 **Tier C**
-- N23 (M) - menus and screens in the same look
 - N24 (M) - characters and items in one style (waits on your answer)
 
 **Tier D**
@@ -115,9 +114,7 @@ in the repo, or drawn by the game.
 - <a id="n20"></a>N20. The tower is made of stone. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n20-the-tower-is-made-of-stone)).
 - <a id="n21"></a>N21. Fights that read at a glance. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n21-fights-that-read-at-a-glance)).
 - <a id="n22"></a>N22. A HUD of one piece. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n22-a-hud-of-one-piece)).
-- <a id="n23"></a>N23. **Menus and screens in the same look (M, after N22).** Added 22 December 2026.
-  - Main menu, options, pause, credits, win and game over share one theme.
-  - **Done when:** each has a screenshot beside its old one.
+- <a id="n23"></a>N23. Menus and screens in the same look. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n23-menus-and-screens-in-the-same-look)).
 - <a id="n24"></a>N24. **Characters and items in one style (M, waits on your answer).** Added 22 December 2026.
   - The climber and the boss are pixel art, the wolf and the zombie are painted, and the items are both.
   - Your answer decides it: which ones to redraw, and who draws them.

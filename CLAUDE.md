@@ -29,6 +29,8 @@ game polished, not grown (21 December 2026): the queue is
   and `prompt(action)` for the key or button to show.
 - Nothing may leave the tree inside a collision signal: use `call_deferred`, as the
   doors do. Set the player's position, call `enterFloor()`, then `add_child`.
+- The look: `code/tile_set/stone.gd` draws the floors over the hidden tile maps, `code/hazards/danger.gd` marks
+  tiles that hurt next turn (every new boss attack shows its own), and `code/HUD/stone.tres` is the project theme.
 - Text: everything the player reads goes through `tr()` or is a scene's text, and is listed in
   `translations/azenx.pot`. After changing any, run `tools/strings.gd` (its head says how);
   `tests/strings_test.gd` fails until then. A language is a `<language>.po` made from that file.
