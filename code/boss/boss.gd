@@ -23,6 +23,7 @@ func spawnFirehell():
 		add_child(newFireball)
 		newFireball.global_position = c.global_position
 	Global.enemyTurn.emit()
+	cb_boss.attacking = false
 	cb_boss.prepareAttack()
 
 func bombShelling():
@@ -34,6 +35,7 @@ func bombShelling():
 		add_child(newFireball)
 		newFireball.global_position = c.global_position
 	Global.enemyTurn.emit()
+	cb_boss.attacking = false
 	cb_boss.prepareAttack()
 
 func oneHundredSwings():

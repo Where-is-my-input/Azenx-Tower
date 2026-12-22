@@ -34,3 +34,24 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
     - `Global.floorScene()` says where a floor number leads without going there.
     - The player is freed when the game closes, so quitting logs less.
     - **Tests:** 4 pass, 35 checks, in about 2 seconds (`--test=res://tests/`). `wimi_test` itself fails a run on a script error.
+
+### N3. The boss gets stuck on one attack
+
+- N3. **The boss gets stuck on one attack (S).** Added 21 December 2026, from the survey.
+  - Once the boss picks the rain of fire, it repeats it to the end of the fight: 40 turns in a row
+    in the test run. Its bombs and its hundred swings are never seen again.
+  - The cause: `cb_boss.gd` keeps `attacking` on after the rain, so no new attack is chosen.
+  - **Done when:** a test plays 100 boss turns and sees all three attacks.
+  - ✅ **Built (21 December 2026).** After the rain of fire the boss picks a new attack, as it does after the others.
+    - **Tests:** `tests/boss_test.gd` plays 100 boss turns and sees all three attacks, each more than 3 times.
+    - **Try by hand:** the floor 10 fight; it is harder to predict now.
+
+### N4. The boss's bombs outlive the fight
+
+- N4. **The boss's bombs outlive the fight (S, after N3).** Added 21 December 2026, from the survey.
+  - They are added outside the boss scene. After the boss fell, 7 were still in the game on the win
+    screen, still counting turns, so they could go off on a later floor.
+  - **Done when:** nothing from the fight is left after it is won or lost.
+  - ✅ **Built (21 December 2026).** The boss's bombs lie in its room and go when the room does. An exploded bomb is removed; before, it stayed, unseen.
+    - **Tests:** `tests/boss_test.gd` checks that nothing lands outside the room and that all bombs are gone once they went off.
+    - **Try by hand:** beat the boss in Endless while bombs are on the floor, then climb on.

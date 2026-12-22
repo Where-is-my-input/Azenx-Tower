@@ -54,8 +54,6 @@ test-only changes don't bump.
 The queue at a glance, in its order. "after N..." items wait for that one to land first.
 
 **Tier A**
-- N3 (S) - the boss gets stuck on one attack
-- N4 (S) - the boss's bombs outlive the fight (after N3)
 - N5 (M) - some floors wall off the exit
 - N6 (S) - the same seed gives a different floor (after N5)
 - N7 (S) - a new run keeps the last run's level and gear
@@ -89,15 +87,8 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 #### A. Top priority: performance, bugs and broken controls
 - <a id="n1"></a>N1. Move the project to Godot 4.8, with a clean log. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n1-move-the-project-to-godot-48-with-a-clean-log)).
 - <a id="n2"></a>N2. A test runner and the first tests. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n2-a-test-runner-and-the-first-tests)).
-- <a id="n3"></a>N3. **The boss gets stuck on one attack (S).** Added 21 December 2026, from the survey.
-  - Once the boss picks the rain of fire, it repeats it to the end of the fight: 40 turns in a row
-    in the test run. Its bombs and its hundred swings are never seen again.
-  - The cause: `cb_boss.gd` keeps `attacking` on after the rain, so no new attack is chosen.
-  - **Done when:** a test plays 100 boss turns and sees all three attacks.
-- <a id="n4"></a>N4. **The boss's bombs outlive the fight (S, after N3).** Added 21 December 2026, from the survey.
-  - They are added outside the boss scene. After the boss fell, 7 were still in the game on the win
-    screen, still counting turns, so they could go off on a later floor.
-  - **Done when:** nothing from the fight is left after it is won or lost.
+- <a id="n3"></a>N3. The boss gets stuck on one attack. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n3-the-boss-gets-stuck-on-one-attack)).
+- <a id="n4"></a>N4. The boss's bombs outlive the fight. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n4-the-bosss-bombs-outlive-the-fight)).
 - <a id="n5"></a>N5. **Some floors wall off the exit (M).** Added 21 December 2026, from the survey.
   - In 200 generated floors, 15 (7.5%) had no walkable path from the player to the exit. Teleport
     may cross some of those walls; how many was not measured.

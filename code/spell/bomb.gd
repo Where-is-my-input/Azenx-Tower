@@ -21,10 +21,11 @@ func _ready() -> void:
 	Global.connect("nextTurn", turnEnd)
 	damage = damage
 	parent = get_parent()
-	var pParent = get_parent().get_parent()
+	# It lies on the floor, not on who dropped it, and goes when the floor goes.
+	var dropper = parent if enemyBomb else parent.get_parent()
 	parent.spellFinished()
 	parent.remove_child(self)
-	pParent.add_sibling(self)
+	dropper.add_sibling(self)
 	global_position = parent.global_position
 
 func turnEnd():
@@ -45,6 +46,7 @@ func explode():
 		explosion.direction = directions[c]
 		explosion.manaDamage = manaDamage
 		explosion.damage = damage
+		if enemyBomb: explosion.tree_exited.connect(spellFinished)
 		add_child(explosion)
 
 func spellFinished():
