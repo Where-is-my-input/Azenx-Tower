@@ -58,7 +58,6 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 **Tier A**
 
 **Tier B**
-- N19 (S) - a smaller browser build (needs an export, so not while the PC is busy)
 
 **Tier C**
 
@@ -100,10 +99,7 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 - <a id="n17"></a>N17. **The Endless boss grows with the floors.** ✅ Built (21 December 2026), [notes](docs/roadmap-built.md#n17-the-endless-boss-grows-with-the-floors).
 
 - <a id="n18"></a>N18. What the review found. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n18-what-the-review-found)).
-- <a id="n19"></a>N19. **A smaller browser build (S).** Added 22 December 2026, from the review.
-  - The export ships everything: the tests, the modules' tests and demos, and 9 MB of voices the game never plays.
-  - Leave those out in `export_presets.cfg`, then export and play a floor in the browser.
-  - **Done when:** the exported game runs without them.
+- <a id="n19"></a>N19. A smaller browser build. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n19-a-smaller-browser-build)).
 
 #### C. Bigger improvements
 The five below split one request: **"Rework all the visuals, make them release ready"**

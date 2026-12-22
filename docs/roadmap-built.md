@@ -345,3 +345,17 @@ Fixed with N8, since a run could not be played through without them:
     edges and the torches come from our own `assets/tilesets/stone.png`. The CC0 tileset is left only in the hidden
     collision maps, so it stays in the credits.
     - [Before and after](references/n26/stone.png).
+
+### N19. A smaller browser build
+
+- N19. **A smaller browser build (S).** Added 22 December 2026, from the review.
+  - The export ships everything: the tests, the modules' tests and demos, and 9 MB of voices the game never plays.
+  - Leave those out in `export_presets.cfg`, then export and play a floor in the browser.
+  - **Done when:** the exported game runs without them.
+  - **Built (22 December 2026, Claude Opus 5.6):** the browser build leaves out the tests, the tools, the docs, the
+    modules' tests and demos, and every voice the game never plays (`exclude_filter` in `export_presets.cfg`).
+    - The game's data went from 25.9 MB to 21.0 MB. The engine adds 32 MB either way. The boss music is 9.9 MB of what is left.
+    - `tests/export_test.gd` follows every file the game names and fails if one is left out: a new voice from the
+      pack must come off the filter.
+    - Checked: 53 game tests pass; the exported build ran in a browser on this PC (menu, a floor, walking, the
+      teleport, enemies' turns), with no errors. Its sound was not listened to, nor the boss reached.

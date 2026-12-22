@@ -69,6 +69,7 @@ bash addons/wimi_test/run_tests.sh --test=<name>   # one suite
 ```
 
 - Suites are `tests/*_test.gd` extending `WimiTestCase`.
+- `tests/export_test.gd` fails when the game uses a file that `export_presets.cfg` leaves out: take it off the filter there.
 - A SCRIPT ERROR or timeout fails the test.
 - Tests never read or write the player's real saves or settings.
 
