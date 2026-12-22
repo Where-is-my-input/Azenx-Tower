@@ -176,6 +176,16 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
   - ✅ **Built (21 December 2026).** You said to delete them: the 52 MB WAV of "Approaching the Tower" (the game plays the MP3), the `qubodup` sounds and the jam cards.
     - Nothing in the game used them. They stay in the git history, so a clone is no smaller.
 
+### N17. The Endless boss grows with the floors
+
+- **The Endless boss grows with the floors (S).** Added 21 December 2026, from a loose end.
+  - **Your answer (21 December 2026):** "it should grow stronger"
+  - **Done when:** the boss on floor 20 is stronger than on floor 10, and the one on 30 stronger still.
+  - ✅ **Built (21 December 2026).** Its attack, health and XP grow by the other enemies' formula, counted from floor 10, so the Arcade boss is unchanged.
+    - Attack / health / XP: floor 10: 5 / 50 / 50, floor 20: 12 / 64 / 99, floor 30: 20 / 80 / 156.
+    - **Tests:** `tests/boss_test.gd`, floors 10, 20, 30 and 50.
+    - **Not verified:** how hard it feels; nobody has played to floor 20 with it.
+
 ### Found on the way, 21 December 2026
 
 Fixed with N8, since a run could not be played through without them:

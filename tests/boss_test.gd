@@ -50,3 +50,24 @@ func test_bombs_stay_in_the_room_and_are_cleared() -> void:
 
 func bombs() -> Array[Node]:
 	return room.get_children().filter(func(node: Node) -> bool: return node.scene_file_path.ends_with("spell/bomb.tscn"))
+
+
+func test_the_boss_grows_with_the_floors() -> void:
+	var last: Array = []
+	for number: int in [10, 20, 30, 50]:
+		await Play.leave(self)
+		room = await Play.open_floor(self, number)
+		boss = room.get_node("boss/cbBoss") as CharacterBody2D
+		check_eq([boss.pb_hp.max_value, boss.pb_hp.value], [float(boss.hp), float(boss.hp)], "a full bar on floor %d" % number)
+		var now: Array = [boss.atk, boss.hp, boss.xp]
+		if number == 10:
+			check_eq(now, [5, 50, 50], "the Arcade boss is as it was")
+		else:
+			for i: int in 3: check_gt(now[i], last[i], "%s on floor %d after %s" % [now, number, last])
+		last = now
+	boss.nextAttack = 0
+	boss.turnsStandBy = 1
+	Global.nextTurn.emit()
+	var thrown: Array[Node] = room.get_node("boss").get_children().filter(func(node: Node) -> bool: return node.scene_file_path.ends_with("enemy_spell.tscn"))
+	check_gt(thrown.size(), 0, "fire rains")
+	for fire: Node in thrown: check_eq(fire.damage, boss.atk, "and hits as hard as the boss")

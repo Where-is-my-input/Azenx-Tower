@@ -9,7 +9,6 @@ enum attacks { FIREHELL, BOMBSHELLING, ONEHUNDREDSWINGS}
 @export var maxHP = 50
 @export var atk = 5
 var hp = maxHP
-@onready var level = Global.floor - sqrt(Global.floor) * 2 + 1
 
 var turnsStandBy = 2
 
@@ -18,12 +17,20 @@ var nextAttack:attacks = attacks.FIREHELL
 
 var attacking = false
 
-func levelScale():
-	atk = atk + level
-	hp = hp + (level * 2)
-	xp = xp + sqrt(xp) * level
+## Grows as the other enemies do (debug.gd), counted from floor 10, whose boss
+## is the one Arcade is won by.
+func levelScale() -> void:
+	var growth: int = roundi(maxf(0.0, enemyLevel(Global.floor) - enemyLevel(10)))
+	atk += growth
+	maxHP += growth * 2
+	hp = maxHP
+	xp += roundi(sqrt(xp) * growth)
+
+func enemyLevel(number: int) -> float:
+	return number - sqrt(number) * 2 + 1
 
 func _ready() -> void:
+	levelScale()
 	pb_hp.max_value = maxHP
 	pb_hp.value = hp
 	Global.connect("nextTurn", playTurn)

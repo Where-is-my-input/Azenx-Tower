@@ -15,6 +15,8 @@ What's waiting on you, then the work queue, ranked in tiers A to E.
 **Your decision (21 December 2026):** "A game to polish, the jam is over." So the work is tiers A and
 B: fix and finish what is there. The two big code changes (N15, N16) wait in tier E.
 
+**Your decision (21 December 2026):** "browser only", as in the jam. No Windows or Steam version.
+
 **You said to start (21 December 2026),** so the queue is worked in the drafted order. N1 to N14 were built the same day. Every item comes from a
 survey on 21 December 2026: the code was read, and the game was run on Godot 4.8 in a scratch copy
 by a script (nobody played it by hand).
@@ -94,6 +96,8 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 
 - <a id="n14a"></a>N14a. **Delete the unused files.** ✅ Built (21 December 2026), [notes](docs/roadmap-built.md#n14a-delete-the-unused-files).
 
+- <a id="n17"></a>N17. **The Endless boss grows with the floors.** ✅ Built (21 December 2026), [notes](docs/roadmap-built.md#n17-the-endless-boss-grows-with-the-floors).
+
 #### C. Bigger improvements
 None for now: N15 and N16 moved to E with your answer.
 
@@ -118,8 +122,6 @@ None: the game is being polished, not grown. Any feature is yours to add.
 ### Loose ends
 Found in the survey, not ranked.
 
-- In Endless, the boss looks the same strength on floors 20, 30 and on: `cb_boss.gd` has a
-  `levelScale()` that nothing calls. Read in the code, not played.
 - Two directions held together aim diagonally but walk only sideways, and a fireball's picture
   points the wrong way on some diagonals. Read in the code, not played.
 - The Web export was not tried on 4.8.
