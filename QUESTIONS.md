@@ -9,10 +9,8 @@ committed: the questions of items landed meanwhile wait, and are added once your
 taken in. So save, then say so.
 
 **The game**
-- [The whole roadmap](ROADMAP.md) (what Azenx Tower is meant to become). This decides the rest:
-  - Is it a jam entry to polish and leave finished, or a game to grow? Polishing is tiers A and B; growing adds N15, N16 and the features you name.
-  - If it grows: what should a player find that isn't there today?
-  - Where should it be played: the browser, as in the jam, or also Windows and Steam?
+- [Where it is played](ROADMAP.md#n1) (the game is being polished, your answer of 21 December 2026). Your choice:
+  - The browser only, as in the jam, or also Windows and Steam?
 - [The draft order](ROADMAP.md#open-items) (16 items, ranked by Claude). Your choices:
   - Is the order right, and does anything go? Nothing is built until you say.
 

@@ -12,7 +12,10 @@ What is planned for Azenx Tower, roughly in order. This file is updated as items
 
 What's waiting on you, then the work queue, ranked in tiers A to E.
 
-**This is a first draft, not ranked by you yet: nothing is being built.** Every item comes from a
+**Your decision (21 December 2026):** "A game to polish, the jam is over." So the work is tiers A and
+B: fix and finish what is there. The two big code changes (N15, N16) wait in tier E.
+
+**The order is still Claude's draft: nothing is being built until you say so.** Every item comes from a
 survey on 21 December 2026: the code was read, and the game was run on Godot 4.8 in a scratch copy
 by a script (nobody played it by hand).
 
@@ -69,12 +72,12 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 - N14 (S) - a tidy repo with a CREDITS.md
 
 **Tier C**
-- N15 (M) - text ready for translation, typed code (after N8)
-- N16 (L) - the turn rules in a model of their own (after N2, N15)
 
 **Tier D**
 
 **Tier E**
+- N15 (M) - text ready for translation, typed code (after N8)
+- N16 (L) - the turn rules in a model of their own (after N2, N15)
 
 #### Added, by date
 
@@ -82,6 +85,8 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 requests of yours. Bugs and controls are in A, small things in B, the two code changes in C.
 Tiers D and E are empty on purpose: new features and where the game goes are yours to say
 ([QUESTIONS.md](QUESTIONS.md)).
+
+**Your answer, 21 December 2026:** polish the game, don't grow it. N15 and N16 went from C to E.
 
 #### A. Top priority: performance, bugs and broken controls
 - <a id="n1"></a>N1. **Move the project to Godot 4.8, with a clean log (S).** Added 21 December 2026, from the survey.
@@ -171,6 +176,12 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
     files are gone.
 
 #### C. Bigger improvements
+None for now: N15 and N16 moved to E with your answer.
+
+#### D. New features (last)
+None: the game is being polished, not grown. Any feature is yours to add.
+
+#### E. Lower priority for now
 - <a id="n15"></a>N15. **Text ready for translation, typed code (M, after N8).** Added 21 December 2026, from the survey.
   - The text built in code is fixed English. Pass it through `tr()`, in one file per language.
   - Type the scripts, and remove the code that is commented out or never reached.
@@ -184,11 +195,6 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
   - Worth it only if the game grows; not needed to polish the jam version.
   - **Done when:** a test plays a whole floor with no scene, and the same seed and moves give the
     same result.
-
-#### D. New features (last)
-None: they are yours to add.
-
-#### E. Lower priority for now
 
 ### Loose ends
 Found in the survey, not ranked.
