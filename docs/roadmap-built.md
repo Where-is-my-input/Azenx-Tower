@@ -359,3 +359,4 @@ Fixed with N8, since a run could not be played through without them:
       pack must come off the filter.
     - Checked: 53 game tests pass; the exported build ran in a browser on this PC (menu, a floor, walking, the
       teleport, enemies' turns), with no errors. Its sound was not listened to, nor the boss reached.
+    - **Your answer (22 December 2026):** the boss music stays at its quality and size ("Leave it").
