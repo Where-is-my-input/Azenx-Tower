@@ -1,0 +1,140 @@
+# Every text of Azenx Tower. Made by tools/strings.gd: don't edit it.
+# To translate: copy it to <language>.po, fill in each msgstr, and add the file
+# to Project Settings > Localization. The words of the options menu are in
+# addons/wimi_settings.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%d mana regenerated"
+msgstr ""
+
+msgid "%d mana used"
+msgstr ""
+
+msgid "%d required"
+msgstr ""
+
+msgid "%d turns left"
+msgstr ""
+
+msgid "%d xp"
+msgstr ""
+
+msgid "%s was hit for %d damage"
+msgstr ""
+
+msgid "Arcade Mode"
+msgstr ""
+
+msgid "Atk: "
+msgstr ""
+
+msgid "Axe"
+msgstr ""
+
+msgid "BGM\n\nThe Slimeking's Tower OST (Retro like) - CodeManu\nApproaching the Tower - Viktor Kraus (CC BY 3.0)\nHighly Volcanic Stakes - EggsAndBakeyGJ\n\nSFX\n\nSwishes Sound Pack - artisticdude\nSpell 4 (fire) - Bart K. (CC BY 3.0)\nLevel up, power up, Coin get (13 Sounds) - wobbleboxx\n\nVoice Acting\n\nFemale RPG Voice Starter Pack - cicifyre\n"
+msgstr ""
+
+msgid "Bare Hands"
+msgstr ""
+
+msgid "Bomb"
+msgstr ""
+
+msgid "Credits"
+msgstr ""
+
+msgid "Endless Mode"
+msgstr ""
+
+msgid "Final time:"
+msgstr ""
+
+msgid "Fireball"
+msgstr ""
+
+msgid "Floor: "
+msgstr ""
+
+msgid "Gained %d XP"
+msgstr ""
+
+msgid "Game Over - "
+msgstr ""
+
+msgid "Goblin"
+msgstr ""
+
+msgid "Healed for %d HP"
+msgstr ""
+
+msgid "Legendary %s"
+msgstr ""
+
+msgid "Level up!"
+msgstr ""
+
+msgid "Level: "
+msgstr ""
+
+msgid "Leveled up to level %d"
+msgstr ""
+
+msgid "Main Menu"
+msgstr ""
+
+msgid "Not enough mana"
+msgstr ""
+
+msgid "OpenGameArt Assets"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Path obstructed"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Play Testing:\nArturcs\nDarrenvile"
+msgstr ""
+
+msgid "Press %s to pick up the %s"
+msgstr ""
+
+msgid "Programming:\nIkkisoad"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Seed:"
+msgstr ""
+
+msgid "Spirit Wolf"
+msgstr ""
+
+msgid "Sprites:\nMakaai\nIkkisoad"
+msgstr ""
+
+msgid "Sword"
+msgstr ""
+
+msgid "Teleport is in cooldown"
+msgstr ""
+
+msgid "Thank you for playing! - "
+msgstr ""
+
+msgid "Tileset\n\nDungeon tileset - Buch\n\nSprites\n\nFire/Flame - KerteX_\nPapers - Kutejnikov\n16-bit animated bomb - victordelimaw"
+msgstr ""
+
+msgid "You were hit for %d damage"
+msgstr ""
+
+msgid "Zombie"
+msgstr ""
