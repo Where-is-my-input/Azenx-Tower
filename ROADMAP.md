@@ -64,7 +64,6 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 **Tier D**
 
 **Tier E**
-- N16 (L) - the turn rules in a model of their own (waiting on your answer: build it or drop it?)
 
 #### Added, by date
 
@@ -120,13 +119,8 @@ None: the game is being polished, not grown. Any feature is yours to add.
 
 #### E. Lower priority for now
 - <a id="n15"></a>N15. Text ready for translation, typed code. ✅ Built 22 December 2026 ([notes](docs/roadmap-built.md#n15-text-ready-for-translation-typed-code)).
-- <a id="n16"></a>N16. **The turn rules in a model of their own (L, after N2, N15).** Added 21 December 2026, from the survey.
-  - Turns run on physics overlaps and short waits, so what happens in a turn can depend on the
-    frame rate and is hard to test. A model on the grid would decide moves, hits, spells and
-    bombs, and the scenes would play the result.
-  - Worth it only if the game grows; not needed to polish the jam version.
-  - **Done when:** a test plays a whole floor with no scene, and the same seed and moves give the
-    same result.
+- <a id="n16"></a>N16. The turn rules in a model of their own. ❌ Dropped 22 December 2026, your answer ("Drop it"): the game is being
+  polished, not grown. Turns keep running on physics overlaps and short waits. Worth asking again only if the game gets new enemies, items or attacks.
 
 ### Loose ends
 Found in the survey, not ranked.

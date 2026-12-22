@@ -38,8 +38,3 @@ taken in. So save, then say so.
 **Tier D**
 
 **Tier E**
-
-- [N16](ROADMAP.md#n16) (the turn rules in a model of their own). A rewrite of moves, hits, spells, bombs, enemies and the
-  boss. The player would see nothing new, and it could break what works now. It pays off only if the game grows (new
-  enemies, items, attacks). One choice:
-  - Drop it, as the game is being polished and not grown (suggested), or build it anyway?
