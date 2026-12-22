@@ -7,7 +7,6 @@ func _ready() -> void:
 	Global.soundTrack.playMainMenu()
 	btn_arcade.grab_focus()
 	txt_seed.text = Global.seed
-	Global.rememberClimb()
 
 func start(mode: Global.gameMode) -> void:
 	Global.soundTrack.playRandom()

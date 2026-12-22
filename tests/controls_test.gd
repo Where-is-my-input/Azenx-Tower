@@ -9,8 +9,6 @@ const ACTIONS: Array[String] = ["up", "down", "left", "right", "attack", "telepo
 func before_each() -> void:
 	Settings.device.focus_override = 1
 	Settings.device.use_pad(false)
-	Global.endlessFloor = 0
-	Global.endlessClimber = {}
 	Global.seed = "azenx"
 
 

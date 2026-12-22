@@ -82,7 +82,7 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
   - ✅ **Built (21 December 2026).** The same seed and floor number give the same floor: size, walls, start, exit, enemies, spikes and items. Fights still roll their own dice.
     - Floors of the seed "azenx" are not the ones of the jam version.
     - **Tests:** `tests/generation_test.gd` lays a floor twice and compares everything on it.
-    - **For you to decide:** whether enemies and items should follow the seed too, as they do now, or only the map.
+    - **Your answer (21 December 2026):** the seed fixes the enemies and items too: "Fine."
 
 ### N7. A new run keeps the last run's level and gear
 
@@ -95,7 +95,15 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
     - Endless still goes on from the highest floor reached, and now with the level and gear of the climber who got there, whatever Arcade runs came after. A level 1 climber would have no chance on those floors.
     - **Tests:** `tests/run_test.gd`.
     - **Try by hand:** win or lose an Arcade run, start another; then start Endless.
-    - **For you to decide:** whether Endless should start over too.
+    - **Your answer (21 December 2026):** Arcade at level 1, bare-handed: "Fine." Endless: "start over", built as N7a below.
+
+### N7a. Endless starts over too
+
+- **Endless starts over too (S).** Added 21 December 2026, from your answer on N7.
+  - **Your answer (21 December 2026):** "start over"
+  - **Done when:** a new Endless run starts on floor 0 with a level 1, bare-handed climber.
+  - ✅ **Built (21 December 2026).** Every run, Arcade or Endless, starts with a new climber on floor 0. This replaces the Endless part of N7 and N11: the game no longer keeps the highest floor or its climber, only the options.
+    - **Tests:** `tests/run_test.gd`, both modes.
 
 ### N8. Play on a controller
 
@@ -111,7 +119,7 @@ The notes of every finished item of [the roadmap](../ROADMAP.md), word for word.
     - A stick walks in four directions; keys still aim diagonally.
     - **Tests:** `tests/controls_test.gd` plays with sent pad events: menu, attack, spell, teleport range, pause, options, leaving, credits, doors.
     - **Not verified:** a real pad in hand, and a whole run from floor 0 to the win on one.
-    - **For you to decide:** the button layout.
+    - **Your answer (21 December 2026):** the button layout: "Fine."
 
 ### N9. No way to pause or leave a run
 

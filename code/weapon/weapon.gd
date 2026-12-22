@@ -9,16 +9,7 @@ extends Node2D
 
 var level:int = 1
 
-## True for a weapon carried over from an earlier run: it is not scaled again.
-var kept: bool = false
-
-func keepAs(called: String, strength: int) -> void:
-	kept = true
-	weaponName = called
-	atk = strength
-
 func _ready() -> void:
-	if kept: return
 	level = Global.floor - sqrt(Global.floor)
 	if level < 1: level = 1
 	scaleLevel()

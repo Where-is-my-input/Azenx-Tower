@@ -2,47 +2,8 @@ extends WimiNodeTestCase
 ## What the game remembers between sessions, and the run timer.
 
 
-func before_each() -> void:
-	Global.savePath = temp_dir().path_join("climb.json")
-	WimiStorage.delete(Global.savePath)
-	Global.endlessFloor = 0
-	Global.endlessClimber = {}
-
-
 func after_each() -> void:
 	await Play.leave(self)
-	Global.savePath = "user://climb.json"
-	Global.endlessFloor = 0
-	Global.endlessClimber = {}
-
-
-func restart() -> void:
-	Global.endlessFloor = 0
-	Global.endlessClimber = {}
-	Global.loadClimb()
-
-
-func test_the_climb_is_kept() -> void:
-	Global.startRun(Global.gameMode.ARCADE)
-	await Play.enter(self, "res://code/debug/debug.tscn")
-	Play.body().getXP(200)
-	Play.body().equipWeapon((load("res://code/weapon/axe.tscn") as PackedScene).instantiate())
-	var climber: Dictionary = Play.body().climber()
-	Global.floor = 14
-	Global.rememberClimb()
-	await Play.leave(self)
-	restart()
-	Global.startRun(Global.gameMode.ENDLESS)
-	check_eq(Global.floor, 14, "the floor after a restart")
-	await Play.enter(self, "res://code/debug/debug.tscn")
-	check_eq(Play.body().climber(), climber, "and the climber")
-
-
-func test_a_broken_save_starts_over() -> void:
-	for text: String in ["", "nonsense", "[]", "{\"floor\": \"ten\"}", "{\"floor\": 3, \"climber\": 5}"]:
-		WimiStorage.write_text(Global.savePath, text, false)
-		restart()
-		check_eq(Global.endlessFloor, 0, "%s is not a climb" % text)
 
 
 func test_the_volume_is_kept() -> void:

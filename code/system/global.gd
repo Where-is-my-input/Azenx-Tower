@@ -31,16 +31,11 @@ enum weaponType { AXE, SWORD, FIREBALL, BOMB, HANDS }
 var currentGameMode = gameMode.ARCADE
 var seed = "azenx"
 var floor = 0
-var endlessFloor = 0
-var endlessClimber: Dictionary = {}
-## Where the highest floor and its climber are kept between sessions.
-var savePath: String = "user://climb.json"
 
 var player:Node2D = null
 var soundTrack = null
 
 func _ready() -> void:
-	loadClimb()
 	soundTrack = ASP_GLOBAL.instantiate()
 	soundTrack.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(soundTrack)
@@ -52,35 +47,15 @@ func _exit_tree() -> void:
 	if is_instance_valid(player) && !player.is_inside_tree():
 		player.free()
 
-## Arcade starts with a new climber on floor 0. Endless goes on from the highest
-## floor reached, with the climber who got there.
+## Both modes start with a new climber on floor 0. Arcade ends with the floor 10
+## boss; Endless has no end.
 func startRun(mode: gameMode) -> void:
 	currentGameMode = mode
 	if is_instance_valid(player): player.queue_free()
 	instantiatePlayer()
 	floor = 0
-	if mode == gameMode.ENDLESS:
-		floor = endlessFloor
-		player.get_child(0).becomeClimber(endlessClimber)
 	runtime = 0.0
 	timing = true
-
-## Called when a run ends, however it ends.
-func rememberClimb() -> void:
-	var further: bool = floor > endlessFloor || (currentGameMode == gameMode.ENDLESS && floor == endlessFloor)
-	if !further || !is_instance_valid(player): return
-	endlessFloor = floor
-	endlessClimber = player.get_child(0).climber()
-	var error: Error = WimiStorage.write_json(savePath, {"floor": endlessFloor, "climber": endlessClimber})
-	if error != OK: push_warning("The climb was not saved: %s" % error_string(error))
-
-func loadClimb() -> void:
-	var saved: Dictionary = WimiStorage.read_json_dict(savePath)
-	var reached: Variant = saved.get("floor", 0)
-	var who: Variant = saved.get("climber", {})
-	if !(reached is float || reached is int) || !(who is Dictionary): return
-	endlessFloor = maxi(0, int(reached))
-	endlessClimber = who
 
 ## Back to the main menu in the middle of a run.
 func leaveRun() -> void:
@@ -109,7 +84,6 @@ func isPrime(number: int) -> bool:
 	return true
 
 func changeFloor():
-	rememberClimb()
 	get_tree().change_scene_to_file(floorScene(floor))
 
 # Every 10th floor is the boss, prime floors (and floor 1) a campfire.

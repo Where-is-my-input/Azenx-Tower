@@ -84,6 +84,7 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 - <a id="n5"></a>N5. Some floors wall off the exit. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n5-some-floors-wall-off-the-exit)).
 - <a id="n6"></a>N6. The same seed gives a different floor. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n6-the-same-seed-gives-a-different-floor)).
 - <a id="n7"></a>N7. A new run keeps the last run's level and gear. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n7-a-new-run-keeps-the-last-runs-level-and-gear)).
+- <a id="n7a"></a>N7a. **Endless starts over too.** ✅ Built (21 December 2026), [notes](docs/roadmap-built.md#n7a-endless-starts-over-too).
 - <a id="n8"></a>N8. Play on a controller. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n8-play-on-a-controller)).
 - <a id="n9"></a>N9. No way to pause or leave a run. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n9-no-way-to-pause-or-leave-a-run)).
 - <a id="n10"></a>N10. The seed box traps the keyboard. ✅ Built 21 December 2026 ([notes](docs/roadmap-built.md#n10-the-seed-box-traps-the-keyboard)).

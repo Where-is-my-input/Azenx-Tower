@@ -10,11 +10,6 @@ extends CharacterBody2D
 signal dead
 signal collectItem
 
-const WEAPONS: Dictionary[int, String] = {
-	Global.weaponType.AXE: "res://code/weapon/axe.tscn",
-	Global.weaponType.SWORD: "res://code/weapon/sword.tscn",
-}
-const SPELLS: Array[String] = ["res://code/spell/spell.tscn", "res://code/spell/bomb.tscn"]
 const SPEED = 64.0
 const JUMP_VELOCITY = -400.0
 @onready var tmr_movement_cooldown = $"../tmrMovement"
@@ -298,31 +293,6 @@ func scaleStats():
 	maxMana = maxMana + level + sqrt(level)
 	heal(maxHP / 2)
 	atk = atk + 1
-
-## What a climber takes into the next Endless run.
-func climber() -> Dictionary:
-	return {
-		"level": level, "xp": xp, "atk": atk, "maxHP": maxHP, "maxMana": maxMana,
-		"weapon": weapon.weaponType, "weaponName": weapon.weaponName, "weaponAtk": weapon.atk,
-		"spell": spell.resource_path if spell != null else "",
-	}
-
-func becomeClimber(saved: Dictionary) -> void:
-	level = saved.get("level", level)
-	xp = saved.get("xp", xp)
-	atk = saved.get("atk", atk)
-	maxHP = saved.get("maxHP", maxHP)
-	maxMana = saved.get("maxMana", maxMana)
-	hp = maxHP
-	mana = maxMana
-	calculateXpNeeded()
-	var kind: int = saved.get("weapon", Global.weaponType.HANDS)
-	if WEAPONS.has(kind):
-		var kept: Node2D = (load(WEAPONS[kind]) as PackedScene).instantiate()
-		kept.keepAs(saved.get("weaponName", kept.weaponName), saved.get("weaponAtk", kept.atk))
-		equipWeapon(kept)
-	var spellPath: String = saved.get("spell", "")
-	if spellPath in SPELLS: spell = load(spellPath)
 
 func equipWeapon(w):
 	if weapon.weaponType == Global.weaponType.AXE:

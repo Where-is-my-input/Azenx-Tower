@@ -18,7 +18,7 @@ game polished, not grown (21 December 2026): the queue is
 - `Global.changeFloor()` picks the next scene: every 10th floor is the boss
   (`code/boss/`), prime floors (and floor 1) are a campfire that heals, the
   rest are normal. Arcade starts at floor 0 and is won by beating the floor 10
-  boss; Endless goes on from the highest floor reached.
+  boss; Endless has no end. Every run starts with a new climber on floor 0.
 - A turn: the player emits `Global.nextTurn`; `debug.gd`, the boss or the
   campfire plays the enemies and emits `Global.enemyTurn`, which unblocks the
   player.
