@@ -25,13 +25,6 @@ taken in. So save, then say so.
   - Bombs mark most of the room, as their blasts fly until a wall. Keep that, or should they reach only a few tiles?
 - [N22](docs/roadmap-built.md#n22-a-hud-of-one-piece) (the new HUD). [Before and after](docs/references/n22/hud.png). One choice:
   - Health moved from the top middle to the top left and is red, not green. Keep it so?
-- [N23](docs/roadmap-built.md#n23-menus-and-screens-in-the-same-look) (menus and screens). Before and after:
-  [the menus](docs/references/n23/menus.png), [the other screens](docs/references/n23/screens.png). One choice:
-  - The hand-drawn background, logo and portrait stayed. Do they fit the pixel stone, or should they change too?
-- [N24](ROADMAP.md#n24) (characters and items in one style). The climber and the boss are pixel art; the wolf
-  and the zombie are painted, as [this floor](docs/references/n20/floor.png) shows. Two choices:
-  - Which ones change: only the enemies and items, to match the climber and the boss, or all of them?
-  - Who draws them: you (or an artist), or Claude, as simple pixel art to judge first?
 
 **Tier D**
 
