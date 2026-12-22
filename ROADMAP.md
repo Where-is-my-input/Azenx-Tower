@@ -58,13 +58,15 @@ The queue at a glance, in its order. "after N..." items wait for that one to lan
 **Tier A**
 
 **Tier B**
+- N18 (M) - what the review found (parked on `typed-code-and-review`, waits for your go)
+- N19 (S) - a smaller browser build (needs an export; waits for your go)
 
 **Tier C**
 
 **Tier D**
 
 **Tier E**
-- N15 (M) - text ready for translation, typed code
+- N15 (M) - text ready for translation, typed code (parked on `typed-code-and-review` with N18)
 - N16 (L) - the turn rules in a model of their own (after N15)
 
 #### Added, by date
@@ -99,6 +101,22 @@ Tiers D and E are empty on purpose: new features and where the game goes are you
 
 - <a id="n17"></a>N17. **The Endless boss grows with the floors.** ✅ Built (21 December 2026), [notes](docs/roadmap-built.md#n17-the-endless-boss-grows-with-the-floors).
 
+- <a id="n18"></a>N18. **What the review found (M).** Added 22 December 2026: a second agent read all of the code.
+  - The main ones: picking up a weapon during a swing freezes the game; a long teleport leaves the map on
+    small floors; one bomb can count two or three times on an enemy or the boss; the boss's hundred swings miss a
+    player who attacks; a climber who dies on the way out climbs on with 0 health; X and Backspace close the seed box.
+  - **Written, not tested (22 December 2026):** the fixes are on the branch `typed-code-and-review`, in one commit
+    with N15, on top of the typed code. The branch was never imported, compiled or run: the PC was full.
+  - **Still to do there, one Godot at a time:** import; run `tools/strings.gd` to make `translations/azenx.pot`
+    and commit it; then the game's suites (`--test=res://tests/`), `rules_test`, `strings_test` and the new
+    checks in `controls_test` above all. Merge into main when all pass, and take N15 and N18 off this list.
+  - Not covered by a test: pausing in the enemies' turn, a swing cut short by the boss's death, the goblin's facing.
+  - **For you to try after it lands:** the boss is harder for who stands beside it, and its bombs burst in eight directions.
+  - **Done when:** the suites pass on main with the fixes in.
+- <a id="n19"></a>N19. **A smaller browser build (S).** Added 22 December 2026, from the review. Nothing written yet.
+  - The export ships the tests, the modules' tests and demos, and 9 MB of voices the game never plays.
+  - **Done when:** an export without them runs in the browser.
+
 #### C. Bigger improvements
 None for now: N15 and N16 moved to E with your answer.
 
@@ -107,6 +125,7 @@ None: the game is being polished, not grown. Any feature is yours to add.
 
 #### E. Lower priority for now
 - <a id="n15"></a>N15. **Text ready for translation, typed code (M, after N8).** Added 21 December 2026, from the survey.
+  - **Written, not tested (22 December 2026):** on the branch `typed-code-and-review`. N18 says which tests still have to pass.
   - The text built in code is fixed English. Pass it through `tr()`, in one file per language.
   - Type the scripts, and remove the code that is commented out or never reached.
   - Give the floor scene a name that isn't `debug`.
